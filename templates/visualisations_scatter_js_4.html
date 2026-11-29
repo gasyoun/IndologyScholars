@@ -1,0 +1,113 @@
+;
+
+            function drawForest() {
+                const svg = document.getElementById('forest-svg');
+                if (!svg || !FOREST_DATA.scholars) return;
+                svg.innerHTML = '';
+                
+                const width = 800;
+                const height = 800;
+                const padding = { top: 40, right: 30, bottom: 40, left: 160 };
+                
+                const years = FOREST_DATA.years;
+                const minYear = Math.min(...years);
+                const maxYear = Math.max(...years);
+                const scholars = FOREST_DATA.scholars;
+                
+                const cellW = (width - padding.left - padding.right) / (maxYear - minYear);
+                const rowH = (height - padding.top - padding.bottom) / scholars.length;
+                
+                // Draw X Axis (Years)
+                for (let y = minYear; y <= maxYear; y++) {
+                    const x = padding.left + (y - minYear) * cellW;
+                    if (y % 2 === 0) {
+                        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                        text.setAttribute('x', x);
+                        text.setAttribute('y', padding.top - 10);
+                        text.setAttribute('text-anchor', 'middle');
+                        text.setAttribute('fill', 'var(--muted)');
+                        text.setAttribute('font-size', '10px');
+                        text.textContent = y;
+                        svg.appendChild(text);
+                        
+                        // Grid line
+                        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                        line.setAttribute('x1', x);
+                        line.setAttribute('y1', padding.top);
+                        line.setAttribute('x2', x);
+                        line.setAttribute('y2', height - padding.bottom);
+                        line.setAttribute('stroke', 'rgba(255,255,255,0.05)');
+                        line.setAttribute('stroke-dasharray', '4,4');
+                        svg.appendChild(line);
+                    }
+                }
+                
+                const tooltip = document.getElementById('forest-tooltip');
+                
+                // Draw rows
+                scholars.forEach((scholar, idx) => {
+                    const cy = padding.top + idx * rowH + rowH / 2;
+                    
+                    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    label.setAttribute('x', padding.left - 10);
+                    label.setAttribute('y', cy + 4);
+                    label.setAttribute('text-anchor', 'end');
+                    label.setAttribute('fill', 'rgba(255,255,255,0.7)');
+                    label.setAttribute('font-size', '11px');
+                    // simple truncation if too long
+                    label.textContent = scholar.length > 25 ? scholar.substring(0,22) + '...' : scholar;
+                    svg.appendChild(label);
+                    
+                    // Base line
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', padding.left);
+                    line.setAttribute('y1', cy);
+                    line.setAttribute('x2', width - padding.right);
+                    line.setAttribute('y2', cy);
+                    line.setAttribute('stroke', 'rgba(255,255,255,0.05)');
+                    svg.appendChild(line);
+                    
+                    // Draw activity points
+                    const points = FOREST_DATA.data.filter(d => d.s === scholar);
+                    let pathD = `M ${padding.left} ${cy}`;
+                    
+                    for (let y = minYear; y <= maxYear; y++) {
+                        const pt = points.find(p => p.y === y);
+                        const count = pt ? pt.c : 0;
+                        const x = padding.left + (y - minYear) * cellW;
+                        
+                        if (count > 0) {
+                            const r = Math.min(rowH * 0.8, 3 + count * 2);
+                            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                            circle.setAttribute('cx', x);
+                            circle.setAttribute('cy', cy);
+                            circle.setAttribute('r', r);
+                            circle.setAttribute('fill', 'var(--accent)');
+                            circle.setAttribute('fill-opacity', '0.6');
+                            circle.setAttribute('cursor', 'pointer');
+                            circle.style.transition = 'all 0.2s';
+                            
+                            circle.addEventListener('mouseenter', () => {
+                                circle.setAttribute('fill-opacity', '1');
+                                circle.setAttribute('stroke', '#fff');
+                                tooltip.style.opacity = '1';
+                                tooltip.innerHTML = `<strong>${scholar}</strong><br/>Год: ${y}<br/>Докладов: ${count}`;
+                            });
+                            circle.addEventListener('mousemove', (e) => {
+                                const container = document.getElementById('forest-wrapper').getBoundingClientRect();
+                                tooltip.style.left = (e.clientX - container.left + 15) + 'px';
+                                tooltip.style.top = (e.clientY - container.top - 30) + 'px';
+                            });
+                            circle.addEventListener('mouseleave', () => {
+                                circle.setAttribute('fill-opacity', '0.6');
+                                circle.removeAttribute('stroke');
+                                tooltip.style.opacity = '0';
+                            });
+                            
+                            svg.appendChild(circle);
+                        }
+                    }
+                });
+            }
+
+            const ALLUVIAL_DATA = 

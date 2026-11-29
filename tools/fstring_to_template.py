@@ -15,7 +15,8 @@ uses this tool). The mechanism is byte-identical by construction:
 
 The tool REFUSES (exit 2, nothing written) whenever verbatim cannot be promised:
 
-* the literal text contains `{{`, `}}`, `{%` or `{#` (Jinja would read it as syntax);
+* the literal text contains `{{`, `{%` or `{#` (Jinja would read it as syntax; a lone
+  `}}` is plain text for Jinja and is kept);
 * the literal text carries a CR or ends with a newline (the environment strips a
   trailing newline, `keep_trailing_newline` is False for `_JINJA_ENV`);
 * an interpolation's source is not single-line (multi-line expressions), or its
@@ -32,6 +33,9 @@ Usage (dry-run by default; --apply writes):
 
 --at LINE selects the f-string that STARTS on that line (AST line, 1-based).
 --largest-in FUNCTION selects the longest f-string of that function.
+--const-at LINE selects a PLAIN string constant (no interpolation) that starts on that
+line: static HTML/JS/CSS blocks. Its template has no values; the call is
+`_JINJA_ENV.get_template(…).render()`. A docstring is refused.
 """
 from __future__ import annotations
 
@@ -41,7 +45,7 @@ import sys
 from pathlib import Path
 
 MIN_LITERAL_LINES = 40  # census threshold: smaller f-strings are not worth a template
-JINJA_SYNTAX = ("{{", "}}", "{%", "{#")
+JINJA_SYNTAX = ("{{", "{%", "{#")  # a lone `}}` is plain text for Jinja
 CONVERSIONS = {-1: "str", ord("s"): "str", ord("r"): "repr", ord("a"): "ascii"}
 
 
@@ -85,31 +89,72 @@ def iter_fstrings(tree):
             stack.append((child, name))
 
 
+def _docstring_constants(tree):
+    """ids of the constants that are docstrings (module / class / function)."""
+    found = set()
+
+    def visit(node):
+        body = getattr(node, "body", None)
+        if isinstance(body, list) and body:
+            first = body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                found.add(id(first.value))
+        for child in ast.iter_child_nodes(node):
+            visit(child)
+
+    visit(tree)
+    return found
+
+
+def iter_constants(tree):
+    """Yield (node, enclosing_function_name) for every long PLAIN string constant."""
+    docstrings = _docstring_constants(tree)
+    # literal parts of an f-string belong to the f-string path
+    docstrings.update(id(v) for n in ast.walk(tree) if isinstance(n, ast.JoinedStr) for v in n.values)
+    stack = [(tree, None)]
+    while stack:
+        node, func = stack.pop()
+        for child in ast.iter_child_nodes(node):
+            name = child.name if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)) else func
+            if (
+                isinstance(child, ast.Constant)
+                and isinstance(child.value, str)
+                and child.end_lineno - child.lineno + 1 >= MIN_LITERAL_LINES
+                and id(child) not in docstrings
+            ):
+                yield child, name
+            stack.append((child, name))
+
+
 def literal_text(node):
+    if isinstance(node, ast.Constant):  # a plain string constant
+        return node.value
     return "".join(v.value for v in node.values if isinstance(v, ast.Constant))
 
 
 def fstring_census(source):
+    """Every f-string and every plain string constant at or above the threshold."""
     tree = ast.parse(source)
     rows = []
-    for node, func in iter_fstrings(tree):
-        span = node.end_lineno - node.lineno + 1
-        if span < MIN_LITERAL_LINES:
-            continue
-        text = literal_text(node)
-        rows.append(
-            {
-                "function": func,
-                "line": node.lineno,
-                "end": node.end_lineno,
-                "span": span,
-                "interpolations": sum(isinstance(v, ast.FormattedValue) for v in node.values),
-                "literal_bytes": len(text.encode("utf-8")),
-                "jinja_syntax": any(tok in text for tok in JINJA_SYNTAX),
-                "cr": "\r" in text,
-                "trailing_nl": text.endswith("\n"),
-            }
-        )
+    for kind, items in (("f-string", iter_fstrings(tree)), ("const", iter_constants(tree))):
+        for node, func in items:
+            if node.end_lineno - node.lineno + 1 < MIN_LITERAL_LINES:
+                continue
+            text = literal_text(node)
+            rows.append(
+                {
+                    "kind": kind,
+                    "function": func,
+                    "line": node.lineno,
+                    "end": node.end_lineno,
+                    "span": node.end_lineno - node.lineno + 1,
+                    "interpolations": sum(isinstance(v, ast.FormattedValue) for v in getattr(node, "values", [])),
+                    "literal_bytes": len(text.encode("utf-8")),
+                    "jinja_syntax": any(tok in text for tok in JINJA_SYNTAX),
+                    "cr": "\r" in text,
+                    "trailing_nl": text.endswith("\n"),
+                }
+            )
     rows.sort(key=lambda r: (-r["span"], r["line"]))
     return rows
 
@@ -118,11 +163,13 @@ def build_template(node, source):
     """Return (template_text, [(name, replacement_expr)]) or raise Refused."""
     text = literal_text(node)
     if any(tok in text for tok in JINJA_SYNTAX):
-        raise Refused("literal text contains a Jinja delimiter ({{, }}, {% or {#)")
+        raise Refused("literal text contains a Jinja delimiter ({{, {% or {#)")
     if "\r" in text:
         raise Refused("literal text carries a CR")
     if text.endswith("\n"):
         raise Refused("literal text ends with a newline (the environment strips it)")
+    if isinstance(node, ast.Constant):  # a plain constant: no values to interpolate
+        return text, []
     parts = []
     args = []
     constants = iter(v.value for v in node.values if isinstance(v, ast.Constant))
@@ -163,7 +210,9 @@ def format_spec_source(spec, index):
 
 
 def render_call(template_rel, args, indent):
-    """Python source of the render call that replaces the f-string."""
+    """Python source of the render call that replaces the literal."""
+    if not args:  # a plain constant: one line, valid anywhere an expression is
+        return f"_JINJA_ENV.get_template({template_rel!r}).render()"
     pad = " " * (indent + 4)
     lines = ['_JINJA_ENV.get_template(', pad + repr(template_rel), pad[:-4] + ").render("]
     for i, (name, rendered) in enumerate(args):
@@ -176,6 +225,16 @@ def render_call(template_rel, args, indent):
 def convert(source, node, template_rel):
     """Return (new_source, template_text) or raise Refused."""
     template_text, args = build_template(node, source)
+    if isinstance(node, ast.Constant):
+        # the replaced source must evaluate to exactly this constant (implicit
+        # concatenation and prefixes included) — else the splice range is wrong
+        segment = _segment(source, node)
+        try:
+            same = segment[:1] in "\"'" and ast.literal_eval(segment) == node.value
+        except (ValueError, SyntaxError):
+            same = False
+        if not same:
+            raise Refused("the literal's source does not evaluate to the constant")
     raw = source.encode("utf-8")
     starts = _line_starts(raw)
     begin = _abs_offset(starts, node.lineno, node.col_offset)
@@ -188,7 +247,12 @@ def convert(source, node, template_rel):
     return new_source, template_text
 
 
-def select_node(tree, source, at=None, largest_in=None):
+def select_node(tree, source, at=None, largest_in=None, const_at=None):
+    if const_at is not None:
+        hits = [n for n, _ in iter_constants(tree) if n.lineno == const_at]
+        if len(hits) != 1:
+            sys.exit(f"REFUSED: no unique plain string constant starting on line {const_at} (found {len(hits)})")
+        return hits[0]
     candidates = list(iter_fstrings(tree))
     if at is not None:
         hits = [n for n, _ in candidates if n.lineno == at]
@@ -206,21 +270,22 @@ def main(argv=None):
     parser.add_argument("src", type=Path)
     parser.add_argument("--census", action="store_true", help="list f-strings >= the threshold and exit")
     parser.add_argument("--at", type=int, help="line the f-string starts on")
+    parser.add_argument("--const-at", type=int, help="line a plain string constant starts on")
     parser.add_argument("--largest-in", help="function to pick the longest f-string from")
     parser.add_argument("--template", help="template path relative to the repo root, e.g. templates/x_body.html")
     parser.add_argument("--apply", action="store_true", help="write the template and rewrite the source")
     args = parser.parse_args(argv)
     source = args.src.read_text(encoding="utf-8")
     if args.census:
-        print("span\tinterp\tlit_bytes\tfn\tline-end\tflags")
+        print("kind\tspan\tinterp\tlit_bytes\tfn\tline-end\tflags")
         for r in fstring_census(source):
             flags = ",".join(k for k in ("jinja_syntax", "cr", "trailing_nl") if r[k])
-            print(f"{r['span']}\t{r['interpolations']}\t{r['literal_bytes']}\t{r['function']}\t{r['line']}-{r['end']}\t{flags}")
+            print(f"{r['kind']}\t{r['span']}\t{r['interpolations']}\t{r['literal_bytes']}\t{r['function']}\t{r['line']}-{r['end']}\t{flags}")
         return 0
-    if not args.template or (args.at is None and not args.largest_in):
-        parser.error("need --template and a selector (--at LINE or --largest-in FUNCTION)")
+    if not args.template or (args.at is None and not args.largest_in and args.const_at is None):
+        parser.error("need --template and a selector (--at LINE, --const-at LINE or --largest-in FUNCTION)")
     tree = ast.parse(source)
-    node = select_node(tree, source, args.at, args.largest_in)
+    node = select_node(tree, source, args.at, args.largest_in, args.const_at)
     template_path = Path(args.template)
     try:
         new_source, template_text = convert(source, node, str(template_path.relative_to("templates")))
@@ -228,7 +293,8 @@ def main(argv=None):
         sys.exit(f"REFUSED: {exc}")
     func = next((f for n, f in iter_fstrings(tree) if n is node), None)
     n_interp = template_text.count("|safe")
-    print(f"{'APPLIED' if args.apply else 'DRY-RUN'}: {func} f-string lines {node.lineno}-{node.end_lineno} "
+    kind = "plain string constant" if isinstance(node, ast.Constant) else "f-string"
+    print(f"{'APPLIED' if args.apply else 'DRY-RUN'}: {func} {kind} lines {node.lineno}-{node.end_lineno} "
           f"({node.end_lineno - node.lineno + 1} LOC, {n_interp} interpolations) -> {args.template}")
     print(f"source LOC {source.count(chr(10))} -> {new_source.count(chr(10))}")
     if args.apply:

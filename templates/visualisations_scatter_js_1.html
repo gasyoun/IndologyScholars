@@ -1,0 +1,183 @@
+;
+
+            function getJitter(id, seed) {
+                let hash = 0;
+                const str = id + seed;
+                for (let i = 0; i < str.length; i++) {
+                    hash = str.charCodeAt(i) + ((hash << 5) - hash);
+                }
+                return ((Math.abs(hash) % 100) / 100) - 0.5; // [-0.5, 0.5]
+            }
+
+
+
+            function drawScatter() {
+                const svg = document.getElementById('scatter-svg');
+                if (!svg) return;
+                svg.innerHTML = '';
+
+                const width = 800;
+                const height = 480;
+                const padding = { top: 40, right: 40, bottom: 50, left: 60 };
+
+                // Find limits
+                let maxZ = 20;
+                let maxR = 20;
+
+                const xScale = (val) => padding.left + (val / maxZ) * (width - padding.left - padding.right);
+                const yScale = (val) => height - padding.bottom - (val / maxR) * (height - padding.top - padding.bottom);
+
+                // Add gridlines
+                for (let i = 0; i <= maxZ; i += 2) {
+                    const x = xScale(i);
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', x);
+                    line.setAttribute('y1', padding.top);
+                    line.setAttribute('x2', x);
+                    line.setAttribute('y2', height - padding.bottom);
+                    line.setAttribute('class', 'scatter-grid-line');
+                    svg.appendChild(line);
+
+                    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    label.setAttribute('x', x);
+                    label.setAttribute('y', height - padding.bottom + 20);
+                    label.setAttribute('text-anchor', 'middle');
+                    label.setAttribute('fill', 'var(--muted)');
+                    label.setAttribute('font-size', '11px');
+                    label.textContent = i;
+                    svg.appendChild(label);
+                }
+
+                for (let i = 0; i <= maxR; i += 2) {
+                    const y = yScale(i);
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', padding.left);
+                    line.setAttribute('y1', y);
+                    line.setAttribute('x2', width - padding.right);
+                    line.setAttribute('y2', y);
+                    line.setAttribute('class', 'scatter-grid-line');
+                    svg.appendChild(line);
+
+                    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    label.setAttribute('x', padding.left - 15);
+                    label.setAttribute('y', y + 4);
+                    label.setAttribute('text-anchor', 'end');
+                    label.setAttribute('fill', 'var(--muted)');
+                    label.setAttribute('font-size', '11px');
+                    label.textContent = i;
+                    svg.appendChild(label);
+                }
+
+                // Add diagonal reference line
+                const diag = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                diag.setAttribute('x1', xScale(0));
+                diag.setAttribute('y1', yScale(0));
+                diag.setAttribute('x2', xScale(Math.min(maxZ, maxR)));
+                diag.setAttribute('y2', yScale(Math.min(maxZ, maxR)));
+                diag.setAttribute('class', 'scatter-diagonal');
+                svg.appendChild(diag);
+
+                // Add Axes
+                const xAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                xAxis.setAttribute('x1', padding.left);
+                xAxis.setAttribute('y1', height - padding.bottom);
+                xAxis.setAttribute('x2', width - padding.right);
+                xAxis.setAttribute('y2', height - padding.bottom);
+                xAxis.setAttribute('class', 'scatter-axis');
+                svg.appendChild(xAxis);
+
+                const yAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                yAxis.setAttribute('x1', padding.left);
+                yAxis.setAttribute('y1', padding.top);
+                yAxis.setAttribute('x2', padding.left);
+                yAxis.setAttribute('y2', height - padding.bottom);
+                yAxis.setAttribute('class', 'scatter-axis');
+                svg.appendChild(yAxis);
+
+                // Axis Labels
+                const xLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                xLabel.setAttribute('x', padding.left + (width - padding.left - padding.right) / 2);
+                xLabel.setAttribute('y', height - padding.bottom + 42);
+                xLabel.setAttribute('text-anchor', 'middle');
+                xLabel.setAttribute('fill', '#fff');
+                xLabel.setAttribute('font-size', '12px');
+                xLabel.textContent = currentLang === 'ru' ? 'Докладов на Зографских чтениях' : 'Presentations at Zograf Readings';
+                svg.appendChild(xLabel);
+
+                const yLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                yLabel.setAttribute('x', 20);
+                yLabel.setAttribute('y', padding.top + (height - padding.top - padding.bottom) / 2);
+                yLabel.setAttribute('text-anchor', 'middle');
+                yLabel.setAttribute('fill', '#fff');
+                yLabel.setAttribute('font-size', '12px');
+                yLabel.setAttribute('transform', 'rotate(-90, 20, ' + (padding.top + (height - padding.top - padding.bottom) / 2) + ')');
+                yLabel.textContent = currentLang === 'ru' ? 'Докладов на Рериховских чтениях' : 'Presentations at Roerich Readings';
+                svg.appendChild(yLabel);
+
+                // Draw Dots
+                const tooltip = document.getElementById('scatter-tooltip');
+
+                BRIDGES_DATA.forEach(d => {
+                    const jX = getJitter(d.id, 'X') * 0.42;
+                    const jY = getJitter(d.id, 'Y') * 0.42;
+
+                    const cx = xScale(d.z + jX);
+                    const cy = yScale(d.r + jY);
+
+                    // Radius based on total presentations
+                    const r = 4 + Math.sqrt(d.total) * 1.5;
+
+                    // Color based on group
+                    let color = '#ff7b00'; // both
+                    if (d.g === 'zograf_only') color = '#2b82c9';
+                    else if (d.g === 'roerich_only') color = '#b83280';
+
+                    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    dot.setAttribute('cx', cx);
+                    dot.setAttribute('cy', cy);
+                    dot.setAttribute('r', r);
+                    dot.setAttribute('fill', color);
+                    dot.setAttribute('opacity', '0.75');
+                    dot.setAttribute('class', 'scatter-dot');
+
+                    dot.addEventListener('mouseenter', (e) => {
+                        dot.setAttribute('opacity', '1.0');
+                        tooltip.style.opacity = '1';
+                        
+                        const titleZ = currentLang === 'ru' ? 'Зограф' : 'Zograf';
+                        const titleR = currentLang === 'ru' ? 'Рерих' : 'Roerich';
+                        const labelAff = currentLang === 'ru' ? 'Аффилиация' : 'Affiliation';
+                        const labelClick = currentLang === 'ru' ? 'Нажмите для перехода к профилю' : 'Click to view profile';
+
+                        tooltip.innerHTML = 
+                            '<strong style="color:var(--accent2); font-size: 0.95rem;">' + d.name + '</strong><br>' +
+                            '<span style="font-size:0.8rem; color:var(--muted);">' + labelAff + ': ' + d.aff + '</span><br>' +
+                            '<span style="display:inline-block; margin-top:5px; font-weight:bold;">' + titleZ + ': ' + d.z + ' · ' + titleR + ': ' + d.r + '</span><br>' +
+                            '<small style="color:var(--accent); display:block; margin-top: 5px;">' + labelClick + '</small>';
+                    });
+
+                    dot.addEventListener('mousemove', (e) => {
+                        const rect = svg.getBoundingClientRect();
+                        const tooltipRect = tooltip.getBoundingClientRect();
+                        // Position relative to scatter container
+                        const x = e.clientX - rect.left + 15;
+                        const y = e.clientY - rect.top - tooltipRect.height - 10;
+                        tooltip.style.left = x + 'px';
+                        tooltip.style.top = y + 'px';
+                    });
+
+                    dot.addEventListener('mouseleave', () => {
+                        dot.setAttribute('opacity', '0.75');
+                        tooltip.style.opacity = '0';
+                    });
+
+                    dot.addEventListener('click', () => {
+                        window.location.href = '../s/' + d.slug + '.html';
+                    });
+
+                    svg.appendChild(dot);
+                });
+            }
+
+            
+            const HEATMAP_DATA = 

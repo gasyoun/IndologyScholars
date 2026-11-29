@@ -1,10 +1,10 @@
-# H7242 — Template extraction: slices 1–3 (visualisations, collaboration, generations, how-to-cite, fourteen more bodies)
+# H7242 — Template extraction: slices 1–4 (page bodies and static HTML/JS/CSS blocks out of the generator)
 
 _Created: 29-11-2026 · Last updated: 29-11-2026_
 
 _Dr. Mārcis Gasūns_
 
-_Part of the H7242 program (extract inline HTML from `generate_publication_pages.py` into Jinja2 templates). Slices 1–3 are landed; the full DoD (file <3k LOC) remains open — see «Where the DoD stands» at the end._
+_Part of the H7242 program (extract inline HTML from `generate_publication_pages.py` into Jinja2 templates). Slices 1–4 are landed; the full DoD (file <3k LOC) remains open — see «Where the DoD stands» at the end._
 
 ## What moved
 
@@ -98,7 +98,7 @@ Every f-string of **40 lines or more** in the generator moved — fourteen; none
 | `generate_gatekeeping_page` | 228 | 41 |
 | `generate_known_relationships_page` | 135 | 43 |
 
-**Proof — the whole generated tree.** On this branch a run changes only 11 generated files relative to `HEAD` (the committed artifacts are current), so hashing only the files that differ from `HEAD` would cover 11 files. Each run is instead hashed over the generator's own output enumeration — `generated_manifest_paths()`: 34 root files + 18 generated directories = **4,345 files** — sha256 over the bytes, by `tools/publication_tree_hashes.py`:
+**Proof — the generator's enumerated output (4,345 files; see the correction in slice 4).** On this branch a run changes only 11 generated files relative to `HEAD` (the committed artifacts are current), so hashing only the files that differ from `HEAD` would cover 11 files. Each run is instead hashed over the generator's own output enumeration — `generated_manifest_paths()`: 34 root files + 18 generated directories = **4,345 files** — sha256 over the bytes, by `tools/publication_tree_hashes.py`:
 
 ```
 # one worktree, one machine, Python 3.13.15, Jinja2 3.1.6, PYTHONHASHSEED=0
@@ -124,12 +124,62 @@ Two measurement facts, added to the two recorded in slice 2:
 - the first run in a fresh worktree differs from the next ones in three files — `analytics_output/publication_file_manifest.csv`, `analytics_output/publication_file_manifest.json`, `download-data.html`; discard the warm-up run;
 - `prepare_pages_artifact.py` is committed with CRLF bytes under `* text=auto eol=lf` (`git ls-files --eol` → `i/crlf w/crlf`), so it shows as modified in every fresh checkout. Not touched by this programme and not part of any comparison.
 
+## Slice 4 (29-11-2026): fifteen static blocks, by the same tool
+
+Slice 3 left every *f-string* of 40+ lines out of the generator; what remained were **plain string constants** — static HTML, JS and CSS with no interpolation. All fifteen of 40 lines or more moved (none is left), with `--const-at`: the constant becomes a template with no values and the call is `_JINJA_ENV.get_template(…).render()` on one line, valid anywhere an expression is. The tool refuses a docstring and checks that the source it replaces evaluates to exactly that constant (`ast.literal_eval`), so a wrong splice range cannot write.
+
+| Template | Where it was | Lines | Output page |
+| --- | --- | --- | --- |
+| `search_body.html` | `generate_search` — `body` | 69 | `search.html` |
+| `findings_style.html` | `generate_findings_page` — `findings_style` (CSS) | 134 | `findings/index.html` |
+| `findings_scatter_js_tail.html` | `generate_findings_page` — second half of `scatter_js` | 206 | `findings/index.html` |
+| `visualisations_style.html` | `generate_visualisations_page` — `findings_style` (CSS) | 189 | `findings/visualisations.html` |
+| `visualisations_scatter_js_1.html` … `_6.html` | `generate_visualisations_page` — six chunks of `scatter_js`, cut where the data constants are spliced in | 183, 319, 113, 105, 224, 225 | `findings/visualisations.html` |
+| `visualisations_gallery_js.html` | `generate_visualisations_page` — `gallery_js` | 968 | `findings/visualisations.html` |
+| `nlp_body.html` | `generate_nlp_page` — `body` (its `{topic_cards}` placeholder is still filled by `str.replace` in Python) | 286 | `nlp/index.html` |
+| `docs_body.html` | `generate_publication_docs` — `docs["docs.html"]` | 60 | `docs.html` |
+| `hypotheses_body.html` | `generate_publication_docs` — `docs["hypotheses.html"]` | 1,029 | `hypotheses.html` |
+| `known_limitations_body.html` | `generate_publication_docs` — `docs["known-limitations.html"]` | 44 | `known-limitations.html` |
+
+`generate_publication_pages.py`: **13,570 → 9,431 LOC** (4,154 lines of literal out, 15 call lines in). `templates/`: 21 → 36 files, 3,472 → 7,611 lines. Functions 165 → 165; names, signatures, CLI and public API unchanged.
+
+| Function | Before | After |
+| --- | --- | --- |
+| `generate_visualisations_page` | 4,173 | **1,855** |
+| `generate_publication_docs` | 1,317 | 187 |
+| `generate_findings_page` | 833 | 495 |
+| `generate_nlp_page` | 453 | 168 |
+| `generate_search` | 255 | 187 |
+
+**Correction to slice 3, found by this slice's negative control.** `generated_manifest_paths()` is the generator's manifest, not the set of files a run writes: a marker in `nlp_body.html` changed `nlp/index.html`, and `nlp/index.html` (like `collaboration/index.html`) is enumerated by neither the root list nor the directory list. Slice 3 touched neither page and its negative control listed all fifteen of its pages, so its conclusion stands — but «the whole generated tree» was wider than its evidence. From this slice on `tools/publication_tree_hashes.py` hashes the **union** of the enumeration and every path `git ls-files -c -o --exclude-standard` lists.
+
+**Proof — every file in the checkout.** One worktree, one machine, Python 3.13.15, Jinja2 3.1.6, `PYTHONHASHSEED=0`; 9,223 files per run on the reference tree (`c639529334`, generator sha256 `498528c2…`), 9,238 after (the fifteen new templates), three runs a side:
+
+```
+×3  restore tree, run the reference generator, hash  -> s4g2-1..3.txt
+×3  restore tree, run this tree,                hash  -> s4c2-1..3.txt   (generator sha256 17da2a41…)
+# the programme's own inputs are the only lines allowed to differ
+diff <(grep -v -e '  generate_publication_pages.py$' -e '  templates/' -e '  tools/' s4g2-1.txt) \
+     <(grep -v -e '  generate_publication_pages.py$' -e '  templates/' -e '  tools/' s4c2-N.txt)
+```
+
+Result: s4g2-1 = s4g2-2 = s4g2-3 and s4c2-1 = s4c2-2 = s4c2-3; unfiltered, exactly 18 lines differ between the sides — the generator, the fifteen templates, the two tools. **The other 9,220 files are sha256-identical, three runs over.** The first proof of this slice, run on the manifest enumeration alone, was also 4,345 / 4,345 identical — and would have missed `nlp/index.html`; the control below is what showed it.
+
+**Negative control.** A marker appended to all fifteen templates, one run: **9 files differ** — the seven pages of the table (`nlp/index.html` included) and the two publication-file manifests, which record the pages' hashes. Nothing else.
+
+**The tool reproduces the commit**: from the `origin/main` generator, the committed tool gives a generator and fifteen templates byte-identical to the committed ones.
+
+**Tests.** `python -m pytest`: 501 passed, 13 skipped. `python -m unittest discover -s tests`: 74 tests, OK.
+
 ### Where the DoD stands
 
-The DoD is `<3k LOC`. Three levers, in order of how mechanical they are:
+The DoD is `<3k LOC`. After four slices the generator is at 9,431 (16,553 when slice 1 started, 16,489 at the handoff's mint):
 
-1. **Long f-strings — done.** 14 → 0 of 40 lines or more. The 529 f-strings that remain hold 763 lines in total.
-2. **Plain string constants — next.** 15 string constants of 40 lines or more hold **4,154 lines** of static HTML/JS/CSS with no interpolation: a 1,029-line block in `generate_publication_docs`, eight in `generate_visualisations_page` (968, 319, 225, 224, 189, 183, 113, 105), a 286-line block in `generate_nlp_page`, two in `generate_findings_page` (206, 134). This is template text too, but most of these blocks end with a newline and some may carry `{{` in embedded JS: the tool needs a trailing-newline rule and `{% raw %}` blocks before it can take them. Ceiling of template work after that: about 9.4k LOC.
-3. **Data assembly — the rest.** `generate_visualisations_page()` alone is 4,173 lines and only 31 of them are inside an f-string; the remainder is Python that reads the analytics output and builds SVG/HTML row by row. Reaching `<3k LOC` means moving that Python into modules — code motion under the same hash proof, not template extraction.
+| Lever | State |
+| --- | --- |
+| f-strings of 40+ lines | **done** (slice 3): 14 → 0 |
+| plain string constants of 40+ lines | **done** (slice 4): 15 → 0 |
+| every remaining literal | 529 f-strings holding 763 lines in total, plus constants under 40 lines — at most a few hundred lines more |
+| Python data assembly | the remaining ~9k lines: reads the analytics output and builds SVG/HTML row by row (`generate_visualisations_page` alone is 1,855) |
 
-Whether the DoD stays `<3k LOC` (module split, lever 3) or is restated as «no page body in the generator» (met at the end of lever 2) is a ruling for MG; nothing here presumes it.
+Template extraction is therefore within a few hundred lines of its ceiling (about 9k LOC). Reaching `<3k LOC` means moving the data-assembly Python into modules — code motion under the same hash proof, not template extraction. Whether the DoD stays `<3k LOC` (module split) or is restated as «no literal of 40+ lines in the generator» (met now) is a ruling for MG (GTD row `YQO`); nothing here presumes it.

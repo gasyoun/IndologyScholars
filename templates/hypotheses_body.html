@@ -1,0 +1,1029 @@
+
+        <header style="text-align: center; margin-bottom: 2rem;">
+            <div class="lang-toggle-container" style="text-align: right; margin-bottom: 1.5rem;">
+                <button id="lang-toggle-btn" class="lang-toggle-btn" onclick="toggleLanguage()" style="background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 500; cursor: pointer; transition: all 0.2s ease;">English</button>
+            </div>
+
+            <h1 class="bilingual-text" data-ru="Реестр гипотез" data-en="Hypotheses Registry">Реестр гипотез</h1>
+            <p class="bilingual-text" data-ru="Каталог аналитических гипотез, проверенных на массиве данных архива" data-en="Catalog of analytical hypotheses tested on the archive dataset">Каталог аналитических гипотез, проверенных на массиве данных архива</p>
+            
+            <div class="academic-badges" style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; justify-content: center;">
+                <img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21360652-blue" alt="DOI" style="height: 20px;">
+                <img src="https://img.shields.io/badge/Open%20Access-Active-success" alt="Open Access" style="height: 20px;">
+                <img src="https://img.shields.io/badge/License-CC--BY--4.0-lightgrey" alt="License CC-BY-4.0" style="height: 20px;">
+                <img src="https://img.shields.io/badge/Data-FAIR-orange" alt="FAIR Data" style="height: 20px;">
+            </div>
+        </header>
+
+        <section class="structured-abstract-card" style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; backdrop-filter: blur(10px);">
+            <h3 class="bilingual-text" data-ru="📝 Аннотация реестра (Structured Abstract)" data-en="📝 Registry Abstract (Structured Abstract)" style="margin-top: 0; color: #3b82f6; font-size: 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; margin-bottom: 1rem;">📝 Аннотация реестра (Structured Abstract)</h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.95rem; line-height: 1.6; color: #cbd5e1;">
+                <div>
+                    <strong class="bilingual-text" data-ru="Контекст:" data-en="Context:">Контекст:</strong>
+                    <span class="bilingual-text" 
+                          data-ru="Настоящее исследование посвящено первичному наукометрическому картированию и дальнему чтению истории отечественной индологии за последние два десятилетия (2004–2026 гг.) на материале представительных научных серий «Зографские чтения» и «Рериховские чтения»." 
+                          data-en="This study presents a systematic scientometric mapping and distant reading of Russian Indology over two decades (2004–2026), analyzing structural dynamics within the 'Zograf Readings' and 'Roerich Readings' conference series.">Настоящее исследование посвящено первичному наукометрическому картированию и дальнему чтению истории отечественной индологии за последние два десятилетия (2004–2026 гг.) на материале представительных научных серий «Зографские чтения» и «Рериховские чтения».</span>
+                </div>
+                <div>
+                    <strong class="bilingual-text" data-ru="Методология:" data-en="Methodology:">Методология:</strong>
+                    <span class="bilingual-text" 
+                          data-ru="Применяется реляционное моделирование данных на базе SQLite, построение графов соавторства и институционального участия с помощью Gephi и NetworkX, пространственно-временной ГИС-анализ и тематическое моделирование с помощью методов NLP." 
+                          data-en="The workflow utilizes relational data modeling in SQLite, co-authorship and institutional network analysis via Gephi/NetworkX, spatiotemporal GIS mapping, and NLP-driven thematic modeling of paper topics.">Применяется реляционное моделирование данных на базе SQLite, построение графов соавторства и институционального участия с помощью Gephi и NetworkX, пространственно-временной ГИС-анализ и тематическое моделирование с помощью методов NLP.</span>
+                </div>
+                <div>
+                    <strong class="bilingual-text" data-ru="Результаты:" data-en="Results:">Результаты:</strong>
+                    <span class="bilingual-text" 
+                          data-ru="Сформирован реестр из 35 верифицированных гипотез, классифицированных по 12 многомерным шкалам наукометрии. Выявлена высокая концентрация участия (мезоуровни), высокая возвращаемость авторов и очерчены географические траектории академических центров." 
+                          data-en="We establish a formal registry of 35 verified hypotheses classified across 12 multi-dimensional scientometric scales, revealing high concentration profiles, stable core retention rates, and clear institutional pathways.">Сформирован реестр из 35 верифицированных гипотез, классифицированных по 12 многомерным шкалам наукометрии. Выявлена высокая концентрация участия (мезоуровни), высокая возвращаемость авторов и очерчены географические траектории академических центров.</span>
+                </div>
+                <div style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 0.75rem; margin-top: 0.25rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                    <div>
+                        <strong class="bilingual-text" data-ru="Ключевые слова:" data-en="Keywords:">Ключевые слова:</strong>
+                        <span class="bilingual-text" 
+                              data-ru="Дальнее чтение; Наукометрия; Сетевой анализ; Индология; Граф знаний; Открытые данные." 
+                              data-en="Distant Reading; Distant Bibliography; Scientometrics; Social Network Analysis; Indology; Knowledge Graph; Open Science.">Дальнее чтение; Наукометрия; Сетевой анализ; Индология; Граф знаний; Открытые данные.</span>
+                    </div>
+                    <div>
+                        <strong class="bilingual-text" data-ru="Дисциплинарные коды (OECD):" data-en="Disciplinary Codes (OECD):">Дисциплинарные коды (OECD):</strong>
+                        <span style="color: #60a5fa;">6.4 Art and Humanities (History, Linguistics, Religion); 1.2 Computer and Information Sciences (Digital Humanities).</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <style>
+            .filters-panel {
+                background: rgba(10, 14, 26, 0.6);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 12px;
+                padding: 1.5rem;
+                margin-bottom: 1.5rem;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+                backdrop-filter: blur(10px);
+            }
+
+            .filter-group {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .filter-group label {
+                font-size: 0.85rem;
+                color: #94a3b8;
+                font-weight: 500;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+
+            .filter-group select {
+                background: rgba(15, 23, 42, 0.8);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                color: #f8fafc;
+                padding: 0.75rem;
+                border-radius: 6px;
+                font-family: 'Inter', sans-serif;
+                font-size: 0.95rem;
+                cursor: pointer;
+                transition: border-color 0.2s ease;
+            }
+
+            .filter-group select:hover {
+                border-color: #3b82f6;
+            }
+
+            .export-panel {
+                display: flex;
+                gap: 1rem;
+                margin-bottom: 1.5rem;
+                justify-content: flex-end;
+                flex-wrap: wrap;
+            }
+
+            .btn-export {
+                padding: 0.6rem 1.2rem;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .btn-export:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(255,255,255,0.05);
+            }
+
+            #btn-export-csv {
+                background: rgba(16, 185, 129, 0.1);
+                border: 1px solid rgba(16, 185, 129, 0.3);
+                color: #6ee7b7;
+            }
+
+            #btn-export-csv:hover {
+                background: rgba(16, 185, 129, 0.2);
+                border-color: #10b981;
+            }
+
+            #btn-export-json {
+                background: rgba(59, 130, 246, 0.1);
+                border: 1px solid rgba(59, 130, 246, 0.3);
+                color: #93c5fd;
+            }
+
+            #btn-export-json:hover {
+                background: rgba(59, 130, 246, 0.2);
+                border-color: #3b82f6;
+            }
+
+            .hypotheses-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .hypothesis-card {
+                background: rgba(15, 23, 42, 0.5);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 12px;
+                padding: 1.5rem;
+                transition: all 0.3s ease;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .hypothesis-card:hover {
+                transform: translateY(-4px);
+                border-color: #3b82f6;
+                box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.2);
+            }
+
+            .hypothesis-card:target {
+                border-color: #3b82f6;
+                box-shadow: 0 0 25px rgba(59, 130, 246, 0.4);
+                background: rgba(59, 130, 246, 0.08);
+                transform: translateY(-4px);
+            }
+
+            .h-header {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .h-id {
+                background: #2563eb;
+                color: white;
+                padding: 0.25rem 0.5rem;
+                border-radius: 4px;
+                font-weight: 700;
+                font-size: 0.9rem;
+            }
+
+            .h-title {
+                font-size: 1.1rem;
+                font-weight: 600;
+                color: #f1f5f9;
+                margin: 0;
+                line-height: 1.4;
+                flex-grow: 1;
+            }
+
+            .anchor-link {
+                color: #64748b;
+                text-decoration: none;
+                font-size: 0.9rem;
+                opacity: 0.4;
+                transition: opacity 0.2s ease;
+                cursor: pointer;
+            }
+
+            .anchor-link:hover {
+                opacity: 1;
+                color: #3b82f6;
+            }
+
+            .h-desc {
+                color: #cbd5e1;
+                font-size: 0.95rem;
+                line-height: 1.6;
+                margin-bottom: 1.5rem;
+                flex-grow: 1;
+            }
+
+            .h-metrics {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                margin-top: auto;
+            }
+
+            .metric-badge {
+                font-size: 0.75rem;
+                padding: 0.3rem 0.6rem;
+                border-radius: 12px;
+                font-weight: 600;
+                text-transform: uppercase;
+            }
+
+            .metric-sig { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+            .metric-nov { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+            .metric-unx { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); }
+            .metric-evi { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+            .metric-sco { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.4); }
+            .metric-met { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.4); }
+            .metric-sta { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+            .metric-rep { background: rgba(79, 70, 229, 0.2); color: #c7d2fe; border: 1px solid rgba(79, 70, 229, 0.4); }
+            .metric-con { background: rgba(5, 150, 105, 0.2); color: #a7f3d0; border: 1px solid rgba(5, 150, 105, 0.4); }
+            .metric-dsc { background: rgba(180, 83, 9, 0.2); color: #fed7aa; border: 1px solid rgba(180, 83, 9, 0.4); }
+            .metric-int { background: rgba(109, 40, 217, 0.2); color: #ddd6fe; border: 1px solid rgba(109, 40, 217, 0.4); }
+            .metric-imp { background: rgba(190, 24, 74, 0.2); color: #fecdd3; border: 1px solid rgba(190, 24, 74, 0.4); }
+
+            .no-results {
+                grid-column: 1 / -1;
+                text-align: center;
+                padding: 4rem 2rem;
+                color: #94a3b8;
+                background: rgba(15, 23, 42, 0.3);
+                border-radius: 12px;
+                border: 1px dashed rgba(255,255,255,0.1);
+            }
+
+            .stats-summary-panel {
+                background: rgba(15, 23, 42, 0.4);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                border-radius: 12px;
+                padding: 1.25rem;
+                margin-bottom: 2rem;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 1rem;
+                text-align: center;
+                backdrop-filter: blur(10px);
+            }
+
+            .stat-metric-card {
+                padding: 0.75rem;
+                background: rgba(255, 255, 255, 0.02);
+                border-radius: 8px;
+                border: 1px solid rgba(255, 255, 255, 0.02);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .stat-metric-val {
+                font-size: 1.75rem;
+                font-weight: 700;
+                color: #3b82f6;
+                margin-bottom: 0.25rem;
+            }
+
+            .stat-metric-lbl {
+                font-size: 0.8rem;
+                color: #94a3b8;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+
+            .citation-tabs-container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                padding-bottom: 0.5rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .citation-tabs {
+                display: flex;
+                gap: 0.25rem;
+            }
+
+            .citation-tab {
+                background: transparent;
+                border: 1px solid transparent;
+                color: #94a3b8;
+                padding: 0.5rem 1rem;
+                border-radius: 6px;
+                cursor: pointer;
+                font-weight: 600;
+                transition: all 0.2s ease;
+                font-size: 0.85rem;
+            }
+
+            .citation-tab:hover {
+                color: #f1f5f9;
+                background: rgba(255, 255, 255, 0.02);
+            }
+
+            .citation-tab.active {
+                color: #3b82f6;
+                background: rgba(59, 130, 246, 0.1);
+                border-color: rgba(59, 130, 246, 0.2);
+            }
+
+            .citation-content {
+                display: none;
+                background: rgba(10, 14, 26, 0.6);
+                padding: 1.25rem;
+                border-radius: 8px;
+                font-family: 'Inter', sans-serif;
+                font-size: 0.9rem;
+                color: #cbd5e1;
+                line-height: 1.6;
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .citation-content.active {
+                display: block;
+            }
+
+            .btn-copy {
+                background: rgba(59, 130, 246, 0.1);
+                border: 1px solid rgba(59, 130, 246, 0.3);
+                color: #93c5fd;
+                padding: 0.5rem 1rem;
+                border-radius: 6px;
+                cursor: pointer;
+                font-weight: 600;
+                transition: all 0.2s ease;
+                font-size: 0.85rem;
+            }
+
+            .btn-copy:hover {
+                background: rgba(59, 130, 246, 0.2);
+                border-color: #3b82f6;
+                transform: translateY(-1px);
+            }
+
+            .btn-copy.success {
+                background: rgba(16, 185, 129, 0.1);
+                border-color: rgba(16, 185, 129, 0.3);
+                color: #6ee7b7;
+            }
+        </style>
+
+        <div class="filters-panel">
+            <div class="filter-group">
+                <label class="bilingual-text" data-ru="Эмпирическая подтвержденность (EVI)" data-en="Empirical Verification (EVI)">Эмпирическая подтвержденность (EVI)</label>
+                <select id="filter-evi">
+                    <option value="all" class="bilingual-text" data-ru="Все статусы" data-en="All Statuses">Все статусы</option>
+                    <option value="proven" class="bilingual-text" data-ru="Доказано (Proven)" data-en="Proven">Доказано (Proven)</option>
+                    <option value="partial" class="bilingual-text" data-ru="Частично (Partial)" data-en="Partial">Частично (Partial)</option>
+                    <option value="refuted" class="bilingual-text" data-ru="Опровергнуто (Refuted)" data-en="Refuted">Опровергнуто (Refuted)</option>
+                    <option value="inconclusive" class="bilingual-text" data-ru="Требует проверки (Inconclusive)" data-en="Inconclusive">Требует проверки (Inconclusive)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="bilingual-text" data-ru="Масштаб обобщения (SCO)" data-en="Argument Scope (SCO)">Масштаб обобщения (SCO)</label>
+                <select id="filter-sco">
+                    <option value="all" class="bilingual-text" data-ru="Все масштабы" data-en="All Scopes">Все масштабы</option>
+                    <option value="macro" class="bilingual-text" data-ru="Макро (G3 / Macro)" data-en="Macro (G3)">Макро (G3)</option>
+                    <option value="meso" class="bilingual-text" data-ru="Сетевой (G2 / Meso)" data-en="Meso Network (G2)">Сетевой (G2)</option>
+                    <option value="micro" class="bilingual-text" data-ru="Микрокейс (G1 / Micro)" data-en="Micro-case (G1)">Микрокейс (G1)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="bilingual-text" data-ru="Методология (MET)" data-en="Methodology (MET)">Методология (MET)</label>
+                <select id="filter-met">
+                    <option value="all" class="bilingual-text" data-ru="Все методы" data-en="All Methodologies">Все методы</option>
+                    <option value="prosopography" class="bilingual-text" data-ru="Просопография (Prosopography)" data-en="Prosopography">Просопография</option>
+                    <option value="network" class="bilingual-text" data-ru="Сетевая (Network)" data-en="Network Analysis">Сетевая</option>
+                    <option value="nlp" class="bilingual-text" data-ru="NLP" data-en="NLP Semantic">NLP</option>
+                    <option value="gis" class="bilingual-text" data-ru="GIS" data-en="GIS Spatiotemporal">GIS</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="bilingual-text" data-ru="Публикационный статус (STA)" data-en="Publication Status (STA)">Публикационный статус (STA)</label>
+                <select id="filter-sta">
+                    <option value="all" class="bilingual-text" data-ru="Все статусы" data-en="All Statuses">Все статусы</option>
+                    <option value="core" class="bilingual-text" data-ru="В статье (In Core Paper)" data-en="In Core Paper">В статье</option>
+                    <option value="supplementary" class="bilingual-text" data-ru="Дополнительно (Supplementary)" data-en="Supplementary">Дополнительно</option>
+                    <option value="future" class="bilingual-text" data-ru="В будущем (Future Work)" data-en="Future Work">В будущем</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="bilingual-text" data-ru="Значимость (SIG)" data-en="Significance (SIG)">Значимость (SIG)</label>
+                <select id="filter-sig">
+                    <option value="all" class="bilingual-text" data-ru="Все уровни" data-en="All Levels">Все уровни</option>
+                    <option value="fundamental" class="bilingual-text" data-ru="Фундаментальная (Fundamental)" data-en="Fundamental">Фундаментальная</option>
+                    <option value="structural" class="bilingual-text" data-ru="Структурная (Structural)" data-en="Structural">Структурная</option>
+                    <option value="niche" class="bilingual-text" data-ru="Нишевая (Niche)" data-en="Niche">Нишевая</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="bilingual-text" data-ru="Новизна (NOV)" data-en="Novelty (NOV)">Новизна (NOV)</label>
+                <select id="filter-nov">
+                    <option value="all" class="bilingual-text" data-ru="Все уровни" data-en="All Levels">Все уровни</option>
+                    <option value="discovery" class="bilingual-text" data-ru="Открытие (Discovery)" data-en="Discovery">Открытие</option>
+                    <option value="revision" class="bilingual-text" data-ru="Опровержение (Revision)" data-en="Revision">Опровержение</option>
+                    <option value="confirmation" class="bilingual-text" data-ru="Подтверждение (Confirmation)" data-en="Confirmation">Подтверждение</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="bilingual-text" data-ru="Неожиданность (UNX)" data-en="Unexpectedness (UNX)">Неожиданность (UNX)</label>
+                <select id="filter-unx">
+                    <option value="all" class="bilingual-text" data-ru="Все уровни" data-en="All Levels">Все уровни</option>
+                    <option value="paradoxical" class="bilingual-text" data-ru="Парадоксально (Paradoxical)" data-en="Paradoxical">Парадоксально</option>
+                    <option value="surprising" class="bilingual-text" data-ru="Удивительно (Surprising)" data-en="Surprising">Удивительно</option>
+                    <option value="expected" class="bilingual-text" data-ru="Ожидаемо (Expected)" data-en="Expected">Ожидаемо</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="bilingual-text" data-ru="Воспроизводимость (REP)" data-en="Reproducibility (REP)">Воспроизводимость (REP)</label>
+                <select id="filter-rep">
+                    <option value="all" class="bilingual-text" data-ru="Все типы" data-en="All Types">Все типы</option>
+                    <option value="computational" class="bilingual-text" data-ru="Вычислимая (Computational)" data-en="Computational (FAIR)">Вычислимая (Computational)</option>
+                    <option value="hybrid" class="bilingual-text" data-ru="Гибридная (Hybrid)" data-en="Hybrid">Гибридная (Hybrid)</option>
+                    <option value="qualitative" class="bilingual-text" data-ru="Экспертная (Qualitative)" data-en="Expert-based">Экспертная (Qualitative)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="bilingual-text" data-ru="Тип научного вклада (CON)" data-en="Contribution Type (CON)">Тип научного вклада (CON)</label>
+                <select id="filter-con">
+                    <option value="all" class="bilingual-text" data-ru="Все типы" data-en="All Types">Все типы</option>
+                    <option value="empirical" class="bilingual-text" data-ru="Эмпирический (Empirical)" data-en="Empirical">Эмпирический (Empirical)</option>
+                    <option value="methodological" class="bilingual-text" data-ru="Методологический (Methodological)" data-en="Methodological">Методологический (Methodological)</option>
+                    <option value="conceptual" class="bilingual-text" data-ru="Концептуальный (Conceptual)" data-en="Conceptual">Концептуальный (Conceptual)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="bilingual-text" data-ru="Охват доказательной базы (DSC)" data-en="Data Scope (DSC)">Охват доказательной базы (DSC)</label>
+                <select id="filter-dsc">
+                    <option value="all" class="bilingual-text" data-ru="Все охваты" data-en="All Scopes">Все охваты</option>
+                    <option value="whole_corpus" class="bilingual-text" data-ru="Полнокорпусный (Whole Corpus)" data-en="Whole Corpus">Полнокорпусный (Whole Corpus)</option>
+                    <option value="comparative" class="bilingual-text" data-ru="Сравнительный (Comparative)" data-en="Comparative">Сравнительный (Comparative)</option>
+                    <option value="cohort" class="bilingual-text" data-ru="Когортный (Cohort-based)" data-en="Cohort-based">Когортный (Cohort-based)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="bilingual-text" data-ru="Междисциплинарность (INT)" data-en="Interdisciplinarity (INT)">Междисциплинарность (INT)</label>
+                <select id="filter-int">
+                    <option value="all" class="bilingual-text" data-ru="Все уровни" data-en="All Levels">Все уровни</option>
+                    <option value="domain_specific" class="bilingual-text" data-ru="Монодисциплинарный (Domain-specific)" data-en="Domain-specific">Монодисциплинарный (Domain-specific)</option>
+                    <option value="interdisciplinary" class="bilingual-text" data-ru="Междисциплинарный (Interdisciplinary)" data-en="Interdisciplinary">Междисциплинарный (Interdisciplinary)</option>
+                    <option value="transdisciplinary" class="bilingual-text" data-ru="Трансдисциплинарный (Transdisciplinary)" data-en="Transdisciplinary">Трансдисциплинарный (Transdisciplinary)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="bilingual-text" data-ru="Потенциал цитируемости (IMP)" data-en="Impact Potential (IMP)">Потенциал цитируемости (IMP)</label>
+                <select id="filter-imp">
+                    <option value="all" class="bilingual-text" data-ru="Все уровни" data-en="All Levels">Все уровни</option>
+                    <option value="broad" class="bilingual-text" data-ru="Широкий (Broad)" data-en="Broad (Global)">Широкий (Broad)</option>
+                    <option value="regional" class="bilingual-text" data-ru="Региональный (Regional)" data-en="Regional">Региональный (Regional)</option>
+                    <option value="niche" class="bilingual-text" data-ru="Узкоспециальный (Niche)" data-en="Niche">Узкоспециальный (Niche)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="export-panel">
+            <button id="btn-export-csv" class="btn-export" title="Скачать отфильтрованную выборку в формате CSV для Excel/R/Python">
+                📊 Экспорт выборки в CSV
+            </button>
+            <button id="btn-export-json" class="btn-export" title="Открыть или скачать исходный JSON-файл базы данных гипотез">
+                📥 Скачать полную базу JSON
+            </button>
+        </div>
+
+        <div id="stats-summary-panel" class="stats-summary-panel">
+            <div class="stat-metric-card">
+                <div class="stat-metric-val" id="stat-total-val">0</div>
+                <div class="stat-metric-lbl bilingual-text" data-ru="Гипотез в выборке" data-en="Hypotheses in Selection">Гипотез в выборке</div>
+            </div>
+            <div class="stat-metric-card">
+                <div class="stat-metric-val" id="stat-proven-pct">0%</div>
+                <div class="stat-metric-lbl bilingual-text" data-ru="Эмпирически доказано" data-en="Empirically Proven">Эмпирически доказано</div>
+            </div>
+            <div class="stat-metric-card">
+                <div class="stat-metric-val" id="stat-reproducible-pct">0%</div>
+                <div class="stat-metric-lbl bilingual-text" data-ru="Автовоспроизводимость" data-en="Computational FAIR">Автовоспроизводимость</div>
+            </div>
+            <div class="stat-metric-card">
+                <div class="stat-metric-val" id="stat-interdisciplinary-pct">0%</div>
+                <div class="stat-metric-lbl bilingual-text" data-ru="Междисциплинарность" data-en="Interdisciplinary">Междисциплинарность</div>
+            </div>
+            <div class="stat-metric-card" style="grid-column: span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80px;">
+                <div class="stat-metric-lbl bilingual-text" data-ru="Распределение верификации гипотез (EVI)" data-en="Hypothesis Verification Distribution (EVI)" style="margin-bottom: 0.5rem; font-size: 0.75rem;">Распределение верификации гипотез (EVI)</div>
+                <div id="evidence-svg-chart-wrapper" style="width: 100%;"></div>
+            </div>
+        </div>
+
+        <div id="hypotheses-grid" class="hypotheses-grid"></div>
+
+        <section class="citation-block">
+            <h3 class="bilingual-text" data-ru="📚 Как цитировать этот реестр" data-en="📚 How to Cite this Registry">📚 Как цитировать этот реестр</h3>
+            <p class="bilingual-text" style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 1rem;" data-ru="Выберите подходящий формат цитирования для вашей научной работы:" data-en="Select the preferred citation format for your academic paper:">Выберите подходящий формат цитирования для вашей научной работы:</p>
+            
+            <div class="citation-tabs-container">
+                <div class="citation-tabs">
+                    <button class="citation-tab active" data-tab="apa">APA / ГОСТ</button>
+                    <button class="citation-tab" data-tab="bibtex">BibTeX</button>
+                    <button class="citation-tab" data-tab="ris">RIS</button>
+                </div>
+                <button id="btn-copy-citation" class="btn-copy">
+                    <span id="copy-btn-text">Копировать</span>
+                    <span id="copy-btn-success" style="display:none;">✔ Скопировано!</span>
+                </button>
+            </div>
+            
+            <div class="citation-contents">
+                <div id="citation-apa" class="citation-content active">
+                    Гасунс М. Ю. <a href="https://orcid.org/0000-0003-4513-884X" target="_blank" rel="noopener" style="vertical-align: middle; margin-left: 4px;" title="ORCID iD"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID" style="width: 16px; height: 16px; border: none; vertical-align: middle;"></a> Реестр гипотез дальнего чтения и социологии индологических конференций // Russian Indological Research Archive. URL: https://gasyoun.github.io/IndologyScholars/hypotheses.html (дата обращения: <span class="current-date">30.05.2026</span>).
+                </div>
+                <div id="citation-bibtex" class="citation-content">
+<pre style="margin: 0; font-family: monospace; font-size: 0.85rem; color: #cbd5e1; overflow-x: auto; white-space: pre-wrap;">@misc{gasuns2026hypotheses,
+  author       = {Gasuns, M. Yu.},
+  title        = {Hypotheses Registry of Russian Indology: Far Reading and Sociological Analysis},
+  year         = {2026},
+  publisher    = {Russian Indological Research Archive},
+  howpublished = {\url{https://gasyoun.github.io/IndologyScholars/hypotheses.html}},
+  note         = {Accessed: <span class="current-date">30.05.2026</span>}
+}</pre>
+                </div>
+                <div id="citation-ris" class="citation-content">
+<pre style="margin: 0; font-family: monospace; font-size: 0.85rem; color: #cbd5e1; overflow-x: auto; white-space: pre-wrap;">TY  - ELEC
+AU  - Gasuns, M. Yu.
+TI  - Hypotheses Registry of Russian Indology: Far Reading and Sociological Analysis
+PY  - 2026
+UR  - https://gasyoun.github.io/IndologyScholars/hypotheses.html
+ER  - </pre>
+                </div>
+            </div>
+        </section>
+
+        <script type="module">
+            const DICT_SIG = {
+                'ru': { 'fundamental': 'Фундаментальная', 'structural': 'Структурная', 'niche': 'Нишевая' },
+                'en': { 'fundamental': 'Fundamental', 'structural': 'Structural', 'niche': 'Niche' }
+            };
+            const DICT_NOV = {
+                'ru': { 'discovery': 'Открытие', 'revision': 'Опровержение', 'confirmation': 'Подтверждение' },
+                'en': { 'discovery': 'Discovery', 'revision': 'Revision', 'confirmation': 'Confirmation' }
+            };
+            const DICT_UNX = {
+                'ru': { 'paradoxical': 'Парадоксально', 'surprising': 'Удивительно', 'expected': 'Ожидаемо' },
+                'en': { 'paradoxical': 'Paradoxical', 'surprising': 'Surprising', 'expected': 'Expected' }
+            };
+            const DICT_EVI = {
+                'ru': { 'proven': 'Доказано', 'partial': 'Частично', 'refuted': 'Опровергнуто', 'inconclusive': 'Требует проверки' },
+                'en': { 'proven': 'Proven', 'partial': 'Partial', 'refuted': 'Refuted', 'inconclusive': 'Inconclusive' }
+            };
+            const DICT_SCO = {
+                'ru': { 'macro': 'Макро (G3)', 'meso': 'Сетевой (G2)', 'micro': 'Микрокейс (G1)' },
+                'en': { 'macro': 'Macro (G3)', 'meso': 'Meso Network (G2)', 'micro': 'Micro-case (G1)' }
+            };
+            const DICT_MET = {
+                'ru': { 'prosopography': 'Просопография', 'network': 'Сетевая', 'nlp': 'NLP', 'gis': 'GIS' },
+                'en': { 'prosopography': 'Prosopography', 'network': 'Network', 'nlp': 'NLP', 'gis': 'GIS' }
+            };
+            const DICT_STA = {
+                'ru': { 'core': 'В статье', 'supplementary': 'Дополнительно', 'future': 'В будущем' },
+                'en': { 'core': 'In Core Paper', 'supplementary': 'Supplementary', 'future': 'Future Work' }
+            };
+            const DICT_REP = {
+                'ru': { 'computational': 'Вычислимая', 'hybrid': 'Гибридная', 'qualitative': 'Экспертная' },
+                'en': { 'computational': 'Computational', 'hybrid': 'Hybrid', 'qualitative': 'Expert-based' }
+            };
+            const DICT_CON = {
+                'ru': { 'empirical': 'Эмпирический', 'methodological': 'Методологический', 'conceptual': 'Концептуальный' },
+                'en': { 'empirical': 'Empirical', 'methodological': 'Methodological', 'conceptual': 'Conceptual' }
+            };
+            const DICT_DSC = {
+                'ru': { 'whole_corpus': 'Полнокорпусный', 'comparative': 'Сравнительный', 'cohort': 'Когортный' },
+                'en': { 'whole_corpus': 'Whole Corpus', 'comparative': 'Comparative', 'cohort': 'Cohort-based' }
+            };
+            const DICT_INT = {
+                'ru': { 'domain_specific': 'Монодисциплинарный', 'interdisciplinary': 'Междисциплинарный', 'transdisciplinary': 'Трансдисциплинарный' },
+                'en': { 'domain_specific': 'Domain-specific', 'interdisciplinary': 'Interdisciplinary', 'transdisciplinary': 'Transdisciplinary' }
+            };
+            const DICT_IMP = {
+                'ru': { 'broad': 'Широкий', 'regional': 'Региональный', 'niche': 'Узкоспециальный' },
+                'en': { 'broad': 'Broad', 'regional': 'Regional', 'niche': 'Niche' }
+            };
+
+            let allHypotheses = [];
+            let currentlyFiltered = [];
+            let currentLang = localStorage.getItem('findings-lang') || 'ru';
+
+            function toggleLanguage() {
+                currentLang = currentLang === 'ru' ? 'en' : 'ru';
+                setLanguage(currentLang);
+            }
+            window.toggleLanguage = toggleLanguage;
+
+            function setLanguage(lang) {
+                currentLang = lang;
+                localStorage.setItem('findings-lang', lang);
+
+                // Update text elements
+                document.querySelectorAll('.bilingual-text').forEach(el => {
+                    const text = el.getAttribute('data-' + lang);
+                    if (text) {
+                        el.innerHTML = text;
+                    }
+                });
+
+                // Update button
+                const btn = document.getElementById('lang-toggle-btn');
+                if (btn) {
+                    btn.innerText = lang === 'ru' ? 'English' : 'Русский';
+                }
+
+                // Update export button titles
+                const csvBtn = document.getElementById('btn-export-csv');
+                if (csvBtn) {
+                    csvBtn.title = lang === 'en' ? 'Download filtered selection as CSV for Excel/R/Python' : 'Скачать отфильтрованную выборку в формате CSV для Excel/R/Python';
+                }
+                const jsonBtn = document.getElementById('btn-export-json');
+                if (jsonBtn) {
+                    jsonBtn.title = lang === 'en' ? 'Open or download raw hypotheses database JSON file' : 'Открыть или скачать исходный JSON-файл базы данных гипотез';
+                }
+
+                // Re-render components
+                if (allHypotheses.length > 0) {
+                    renderCards(currentlyFiltered);
+                }
+            }
+            window.setLanguage = setLanguage;
+
+            // Global Toast helper style & function
+            window.showToast = function(id) {
+                let toast = document.getElementById('copy-toast');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.id = 'copy-toast';
+                    toast.style.cssText = `
+                        position: fixed;
+                        bottom: 2rem;
+                        right: 2rem;
+                        background: rgba(15, 23, 42, 0.95);
+                        border: 1px solid rgba(59, 130, 246, 0.5);
+                        color: #cbd5e1;
+                        padding: 0.75rem 1.5rem;
+                        border-radius: 8px;
+                        font-size: 0.9rem;
+                        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+                        z-index: 1000;
+                        backdrop-filter: blur(10px);
+                        transition: opacity 0.3s ease, transform 0.3s ease;
+                        opacity: 0;
+                        transform: translateY(20px);
+                        pointer-events: none;
+                    `;
+                    document.body.appendChild(toast);
+                }
+                toast.textContent = currentLang === 'en' ? `Link to hypothesis ${id} copied to clipboard!` : `Ссылка на гипотезу ${id} скопирована в буфер обмена!`;
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateY(0)';
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateY(20px)';
+                }, 2200);
+            }
+
+            async function init() {
+                try {
+                    const response = await fetch('assets/data/hypotheses.json');
+                    allHypotheses = await response.json();
+                    currentlyFiltered = [...allHypotheses];
+                    
+                    setLanguage(currentLang);
+                    
+                    setupFilters();
+                    setupExport();
+                    setupCitation();
+                } catch (err) {
+                    console.error("Failed to load hypotheses:", err);
+                    document.getElementById('hypotheses-grid').innerHTML = currentLang === 'en' ? '<div class="no-results">Failed to load hypotheses database.</div>' : '<div class="no-results">Ошибка загрузки данных.</div>';
+                }
+            }
+
+            function drawDynamicSVGChart(filtered) {
+                const wrapper = document.getElementById('evidence-svg-chart-wrapper');
+                if (!wrapper) return;
+
+                const total = filtered.length;
+                if (total === 0) {
+                    wrapper.innerHTML = currentLang === 'en' 
+                        ? '<div style="color: #64748b; font-size: 0.85rem; padding-top: 10px;">No data to render chart</div>'
+                        : '<div style="color: #64748b; font-size: 0.85rem; padding-top: 10px;">Нет данных для построения графика</div>';
+                    return;
+                }
+
+                const counts = {
+                    proven: filtered.filter(h => h.evidence === 'proven').length,
+                    partial: filtered.filter(h => h.evidence === 'partial').length,
+                    refuted: filtered.filter(h => h.evidence === 'refuted').length,
+                    inconclusive: filtered.filter(h => h.evidence === 'inconclusive').length
+                };
+
+                const pct = {
+                    proven: Math.round((counts.proven / total) * 100),
+                    partial: Math.round((counts.partial / total) * 100),
+                    refuted: Math.round((counts.refuted / total) * 100),
+                    inconclusive: Math.round((counts.inconclusive / total) * 100)
+                };
+
+                let svg = `<svg width="100%" height="20" style="border-radius: 6px; overflow: hidden; background: rgba(255,255,255,0.05); display: block;">`;
+                let currentX = 0;
+                
+                const colors = {
+                    proven: '#10b981',       // Emerald
+                    partial: '#f59e0b',      // Amber
+                    refuted: '#ef4444',      // Rose
+                    inconclusive: '#64748b'  // Slate
+                };
+                
+                const labels = currentLang === 'en' ? {
+                    proven: 'Proven',
+                    partial: 'Partial',
+                    refuted: 'Refuted',
+                    inconclusive: 'Inconclusive'
+                } : {
+                    proven: 'Доказано',
+                    partial: 'Частично',
+                    refuted: 'Опровергнуто',
+                    inconclusive: 'Неопределенно'
+                };
+
+                ['proven', 'partial', 'refuted', 'inconclusive'].forEach(key => {
+                    const widthPct = (counts[key] / total) * 100;
+                    if (widthPct > 0) {
+                        svg += `<rect x="${currentX}%" y="0" width="${widthPct}%" height="20" fill="${colors[key]}" style="transition: all 0.3s ease;">
+                                  <title>${labels[key]}: ${counts[key]} (${Math.round(widthPct)}%)</title>
+                                </rect>`;
+                        currentX += widthPct;
+                    }
+                });
+                
+                svg += `</svg>`;
+                
+                let legend = `<div style="display: flex; gap: 0.75rem; justify-content: center; margin-top: 0.5rem; flex-wrap: wrap; font-size: 0.75rem;">`;
+                ['proven', 'partial', 'refuted', 'inconclusive'].forEach(key => {
+                    if (counts[key] > 0) {
+                        legend += `
+                            <div style="display: flex; align-items: center; gap: 0.25rem;">
+                                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: ${colors[key]};"></span>
+                                <span style="color: #cbd5e1;">${labels[key]}: <strong>${counts[key]}</strong> (${pct[key]}%)</span>
+                            </div>
+                        `;
+                    }
+                });
+                legend += `</div>`;
+                
+                wrapper.innerHTML = svg + legend;
+            }
+
+            function updateStatsSummary(filtered) {
+                const total = filtered.length;
+                document.getElementById('stat-total-val').textContent = `${total} / ${allHypotheses.length}`;
+
+                if (total === 0) {
+                    document.getElementById('stat-proven-pct').textContent = '0%';
+                    document.getElementById('stat-reproducible-pct').textContent = '0%';
+                    document.getElementById('stat-interdisciplinary-pct').textContent = '0%';
+                    drawDynamicSVGChart(filtered);
+                    return;
+                }
+
+                const provenCount = filtered.filter(h => h.evidence === 'proven').length;
+                const provenPct = Math.round((provenCount / total) * 100);
+                document.getElementById('stat-proven-pct').textContent = `${provenPct}%`;
+
+                const reproducibleCount = filtered.filter(h => h.reproducibility === 'computational').length;
+                const reproduciblePct = Math.round((reproducibleCount / total) * 100);
+                document.getElementById('stat-reproducible-pct').textContent = `${reproduciblePct}%`;
+
+                const interdisciplinaryCount = filtered.filter(h => h.interdisciplinary === 'interdisciplinary' || h.interdisciplinary === 'transdisciplinary').length;
+                const interdisciplinaryPct = Math.round((interdisciplinaryCount / total) * 100);
+                document.getElementById('stat-interdisciplinary-pct').textContent = `${interdisciplinaryPct}%`;
+
+                drawDynamicSVGChart(filtered);
+            }
+
+            function renderCards(data) {
+                const grid = document.getElementById('hypotheses-grid');
+                grid.innerHTML = '';
+
+                if (data.length === 0) {
+                    grid.innerHTML = currentLang === 'en' 
+                        ? '<div class="no-results">No hypotheses match the selected filters.</div>'
+                        : '<div class="no-results">Нет гипотез, соответствующих выбранным фильтрам.</div>';
+                    updateStatsSummary(data);
+                    return;
+                }
+
+                data.forEach(h => {
+                    const card = document.createElement('div');
+                    card.className = 'hypothesis-card';
+                    card.id = h.id; // Target identification for anchors
+                    
+                    // Direct evidence routing paths based on methodology
+                    let evidenceLink = '';
+                    if (h.methodology === 'network') {
+                        evidenceLink = `<a href="networks.html" class="metric-badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem;" title="${currentLang === 'en' ? 'Open network graphs' : 'Открыть сетевые графы'}">📊 ${currentLang === 'en' ? 'See Graph' : 'См. граф'}</a>`;
+                    } else if (h.methodology === 'gis') {
+                        evidenceLink = `<a href="spacetime.html" class="metric-badge" style="background: rgba(236, 72, 153, 0.15); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.3); text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem;" title="${currentLang === 'en' ? 'Open space-time map' : 'Открыть карту пространства-времени'}">🗺️ ${currentLang === 'en' ? 'See Map' : 'См. карту'}</a>`;
+                    } else if (h.methodology === 'prosopography') {
+                        evidenceLink = `<a href="index.html#scholars-section" class="metric-badge" style="background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem;" title="${currentLang === 'en' ? 'View scholars list' : 'Смотреть список исследователей'}">👥 ${currentLang === 'en' ? 'See Scholars' : 'См. ученых'}</a>`;
+                    }
+
+                    const title = currentLang === 'en' ? (h.title_en || h.title_ru) : h.title_ru;
+                    const desc = currentLang === 'en' ? (h.description_en || h.description_ru) : h.description_ru;
+
+                    card.innerHTML = `
+                        <div class="h-header">
+                            <span class="h-id">${h.id}</span>
+                            <h3 class="h-title">${title}</h3>
+                            <a href="#${h.id}" class="anchor-link" title="${currentLang === 'en' ? 'Copy link to this hypothesis' : 'Скопировать ссылку на эту гипотезу'}" onclick="navigator.clipboard.writeText(window.location.origin + window.location.pathname + '#${h.id}'); showToast('${h.id}'); event.stopPropagation();">🔗</a>
+                        </div>
+                        <div class="h-desc">${desc}</div>
+                        <div class="h-metrics">
+                            <span class="metric-badge metric-sta" title="Публикационный статус (Status)">STA: ${DICT_STA[currentLang][h.status] || h.status}</span>
+                            <span class="metric-badge metric-met" title="Методология (Methodology)">MET: ${DICT_MET[currentLang][h.methodology] || h.methodology}</span>
+                            <span class="metric-badge metric-sco" title="Масштаб обобщения (Scope)">SCO: ${DICT_SCO[currentLang][h.scope] || h.scope}</span>
+                            <span class="metric-badge metric-evi" title="Эмпирическая подтвержденность (Evidence)">EVI: ${DICT_EVI[currentLang][h.evidence] || h.evidence}</span>
+                            <span class="metric-badge metric-sig" title="Значимость (Significance)">SIG: ${DICT_SIG[currentLang][h.significance] || h.significance}</span>
+                            <span class="metric-badge metric-nov" title="Новизна (Novelty)">NOV: ${DICT_NOV[currentLang][h.novelty] || h.novelty}</span>
+                            <span class="metric-badge metric-unx" title="Неожиданность (Unexpectedness)">UNX: ${DICT_UNX[currentLang][h.unexpectedness] || h.unexpectedness}</span>
+                            <span class="metric-badge metric-rep" title="Воспроизводимость (Reproducibility)">REP: ${DICT_REP[currentLang][h.reproducibility] || h.reproducibility}</span>
+                            <span class="metric-badge metric-con" title="Тип научного вклада (Contribution Type)">CON: ${DICT_CON[currentLang][h.contribution] || h.contribution}</span>
+                            <span class="metric-badge metric-dsc" title="Охват доказательной базы (Data Scope)">DSC: ${DICT_DSC[currentLang][h.data_scope] || h.data_scope}</span>
+                            <span class="metric-badge metric-int" title="Междисциплинарность (Interdisciplinarity)">INT: ${DICT_INT[currentLang][h.interdisciplinary] || h.interdisciplinary}</span>
+                            <span class="metric-badge metric-imp" title="Потенциал цитируемости (Impact Potential)">IMP: ${DICT_IMP[currentLang][h.impact] || h.impact}</span>
+                            ${evidenceLink}
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+                updateStatsSummary(data);
+            }
+
+            function setupFilters() {
+                const sigFilter = document.getElementById('filter-sig');
+                const novFilter = document.getElementById('filter-nov');
+                const unxFilter = document.getElementById('filter-unx');
+                const eviFilter = document.getElementById('filter-evi');
+                const scoFilter = document.getElementById('filter-sco');
+                const metFilter = document.getElementById('filter-met');
+                const staFilter = document.getElementById('filter-sta');
+                const repFilter = document.getElementById('filter-rep');
+                const conFilter = document.getElementById('filter-con');
+                const dscFilter = document.getElementById('filter-dsc');
+                const intFilter = document.getElementById('filter-int');
+                const impFilter = document.getElementById('filter-imp');
+
+                const applyFilters = () => {
+                    const sig = sigFilter.value;
+                    const nov = novFilter.value;
+                    const unx = unxFilter.value;
+                    const evi = eviFilter.value;
+                    const sco = scoFilter.value;
+                    const met = metFilter.value;
+                    const sta = staFilter.value;
+                    const rep = repFilter.value;
+                    const con = conFilter.value;
+                    const dsc = dscFilter.value;
+                    const int = intFilter.value;
+                    const imp = impFilter.value;
+
+                    currentlyFiltered = allHypotheses.filter(h => {
+                        return (sig === 'all' || h.significance === sig) &&
+                               (nov === 'all' || h.novelty === nov) &&
+                               (unx === 'all' || h.unexpectedness === unx) &&
+                               (evi === 'all' || h.evidence === evi) &&
+                               (sco === 'all' || h.scope === sco) &&
+                               (met === 'all' || h.methodology === met) &&
+                               (sta === 'all' || h.status === sta) &&
+                               (rep === 'all' || h.reproducibility === rep) &&
+                               (con === 'all' || h.contribution === con) &&
+                               (dsc === 'all' || h.data_scope === dsc) &&
+                               (int === 'all' || h.interdisciplinary === int) &&
+                               (imp === 'all' || h.impact === imp);
+                    });
+                    renderCards(currentlyFiltered);
+                };
+
+                sigFilter.addEventListener('change', applyFilters);
+                novFilter.addEventListener('change', applyFilters);
+                unxFilter.addEventListener('change', applyFilters);
+                eviFilter.addEventListener('change', applyFilters);
+                scoFilter.addEventListener('change', applyFilters);
+                metFilter.addEventListener('change', applyFilters);
+                staFilter.addEventListener('change', applyFilters);
+                repFilter.addEventListener('change', applyFilters);
+                conFilter.addEventListener('change', applyFilters);
+                dscFilter.addEventListener('change', applyFilters);
+                intFilter.addEventListener('change', applyFilters);
+                impFilter.addEventListener('change', applyFilters);
+            }
+
+            function setupExport() {
+                const btnCsv = document.getElementById('btn-export-csv');
+                const btnJson = document.getElementById('btn-export-json');
+
+                btnCsv.addEventListener('click', () => {
+                    if (currentlyFiltered.length === 0) {
+                        alert("Нет данных для экспорта!");
+                        return;
+                    }
+                    
+                    const headers = [
+                        "ID", "Title (RU)", "Title (EN)", "Description (RU)", "Description (EN)",
+                        "Significance", "Novelty", "Unexpectedness", "Evidence", "Scope", 
+                        "Methodology", "Status", "Reproducibility", "Contribution", 
+                        "Data Scope", "Interdisciplinary", "Impact"
+                    ];
+                    
+                    const escapeCSV = (val) => {
+                        if (val === null || val === undefined) return "";
+                        const str = String(val).replace(/"/g, '""');
+                        return `"${str}"`;
+                    };
+                    
+                    const rows = currentlyFiltered.map(h => [
+                        h.id, h.title_ru, h.title_en, h.description_ru, h.description_en,
+                        h.significance, h.novelty, h.unexpectedness, h.evidence, h.scope,
+                        h.methodology, h.status, h.reproducibility, h.contribution,
+                        h.data_scope, h.interdisciplinary, h.impact
+                    ].map(escapeCSV).join(","));
+                    
+                    const csvContent = "\ufeff" + [headers.join(","), ...rows].join("\n");
+                    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement("a");
+                    link.setAttribute("href", url);
+                    
+                    const timestamp = new Date().toISOString().slice(0, 10);
+                    link.setAttribute("download", `indology_hypotheses_export_${timestamp}.csv`);
+                    link.style.visibility = 'hidden';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+
+                btnJson.addEventListener('click', () => {
+                    window.open('assets/data/hypotheses.json', '_blank');
+                });
+            }
+
+            function setupCitation() {
+                const tabs = document.querySelectorAll('.citation-tab');
+                const contents = document.querySelectorAll('.citation-content');
+                const btnCopy = document.getElementById('btn-copy-citation');
+                const successText = document.getElementById('copy-btn-success');
+                const normalText = document.getElementById('copy-btn-text');
+
+                const now = new Date();
+                const formattedDate = now.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                document.querySelectorAll('.current-date').forEach(el => el.textContent = formattedDate);
+
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        tabs.forEach(t => t.classList.remove('active'));
+                        contents.forEach(c => c.classList.remove('active'));
+                        
+                        tab.classList.add('active');
+                        const target = document.getElementById(`citation-${tab.dataset.tab}`);
+                        if (target) target.classList.add('active');
+                    });
+                });
+
+                btnCopy.addEventListener('click', () => {
+                    const activeContent = document.querySelector('.citation-content.active');
+                    if (!activeContent) return;
+                    
+                    let text = activeContent.textContent.trim();
+                    const pre = activeContent.querySelector('pre');
+                    if (pre) {
+                        text = pre.textContent.trim();
+                    }
+                    
+                    navigator.clipboard.writeText(text).then(() => {
+                        normalText.style.display = 'none';
+                        successText.style.display = 'inline';
+                        btnCopy.classList.add('success');
+                        setTimeout(() => {
+                            successText.style.display = 'none';
+                            normalText.style.display = 'inline';
+                            btnCopy.classList.remove('success');
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy citation:', err);
+                    });
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', init);
+        </script>
+            
