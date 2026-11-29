@@ -1,0 +1,286 @@
+
+        <header>
+            <h1>Семантический NLP-анализ и тематическое моделирование</h1>
+            <p>Умный семантический поиск по корпусу и латентное распределение Дирихле (LDA) для классификации докладов по 6 скрытым академическим субдисциплинам.</p>
+        </header>
+
+        <style>
+            .nlp-section {
+                background: rgba(23, 30, 27, 0.6);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 1.5rem;
+                margin: 2rem 0;
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+            .nlp-title {
+                font-size: 1.4rem;
+                color: var(--accent);
+                margin-top: 0;
+                margin-bottom: 1.2rem;
+                font-weight: 700;
+            }
+            .nlp-tabs {
+                display: flex;
+                gap: 0.5rem;
+                margin-bottom: 1.5rem;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 0.75rem;
+            }
+            .nlp-tab {
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                background: transparent;
+                padding: 0.5rem 1rem;
+                color: var(--muted);
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 0.9rem;
+                transition: all 0.2s;
+            }
+            .nlp-tab.active {
+                background: var(--panel-strong);
+                border-color: var(--accent);
+                color: var(--text);
+            }
+            .search-results-container {
+                background: rgba(16, 21, 19, 0.7);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 1.2rem;
+                margin-top: 1rem;
+            }
+            .similarity-badge {
+                display: inline-flex;
+                align-items: center;
+                border-radius: 6px;
+                padding: 0.15rem 0.4rem;
+                background: rgba(98, 174, 146, 0.15);
+                border: 1px solid rgba(98, 174, 146, 0.35);
+                color: var(--accent);
+                font-size: 0.78rem;
+                font-family: monospace;
+                font-weight: bold;
+            }
+            .topic-card.active {
+                border-color: var(--accent) !important;
+                background: rgba(98, 174, 146, 0.05) !important;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            }
+        </style>
+
+        <section class="nlp-section">
+            <div class="nlp-tabs">
+                <button class="nlp-tab active" id="tab-search" onclick="switchTab('search')">🔍 Семантический векторный поиск</button>
+                <button class="nlp-tab" id="tab-lda" onclick="switchTab('lda')">🧩 Тематические кластеры (LDA)</button>
+            </div>
+
+            <!-- Tab 1: Semantic Vector Search -->
+            <div id="section-search">
+                <p style="margin-top:0; margin-bottom:1rem; font-size:0.95rem; color:var(--muted);">
+                    Ищет по смысловой близости терминов, а не только по точному совпадению подстрок. Поиск рассчитывается на лету на клиенте (с помощью TF-IDF векторов Query vs. Corpus и косинусного сходства).
+                </p>
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                    <input type="text" id="semantic-search-input" class="search-box" style="flex-grow:1;" 
+                           placeholder="Введите поисковый запрос (например: 'буддийские тексты на санскрите', 'грамматика панини', 'индийские эпосы')..." 
+                           oninput="triggerSemanticSearch()">
+                </div>
+                <div class="search-results-container">
+                    <h3 style="margin-top:0; margin-bottom:1rem; font-size:1.1rem; color:var(--accent2);" id="search-results-title">Все доклады</h3>
+                    <div class="list" id="search-results-list">
+                        <!-- Instantly populated by Javascript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: LDA Topic Clusters -->
+            <div id="section-lda" style="display: none;">
+                <p style="margin-top:0; margin-bottom:1.5rem; font-size:0.95rem; color:var(--muted);">
+                    Выделите тему, чтобы просмотреть все доклады, автоматически отнесенные алгоритмом латентного размещения Дирихле к этому кластеру.
+                </p>
+                <section class="grid" style="margin-bottom: 1.5rem;">
+                    {topic_cards}
+                </section>
+                <div class="search-results-container">
+                    <h3 style="margin-top:0; margin-bottom:1rem; font-size:1.1rem; color:var(--accent);" id="lda-results-title">Выберите тему выше</h3>
+                    <div class="list" id="lda-results-list">
+                        <!-- Populated by clicking topic cards -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preloaded NLP JSON Core -->
+        <script src="../assets/nlp_data.js"></script>
+
+        <script>
+            // Client-side lightweight stemmer
+            function stemRussian(word) {
+                word = word.toLowerCase().trim();
+                if (word.length < 3) return word;
+                word = word.replace(/(ыми|ых|ов|ами|ах|ии|ия|ие|ый|ова|ева|ом|ам|ему|ому|ой)$/, '');
+                return word;
+            }
+
+            function preprocessQuery(query) {
+                const tokens = query.toLowerCase().replace(/[^\w\s\-\u0400-\u04FF]/g, ' ').replace(/\d+/g, ' ').split(/\s+/);
+                return tokens.filter(t => t.length >= 2).map(stemRussian);
+            }
+
+            function triggerSemanticSearch() {
+                const queryText = document.getElementById("semantic-search-input").value;
+                if (!queryText || queryText.trim() === "") {
+                    document.getElementById("search-results-title").innerText = "Все доклады";
+                    renderAllPresentations();
+                    return;
+                }
+                
+                const queryStems = preprocessQuery(queryText);
+                const vocab = NLP_DATA.vocabulary;
+                const idf = NLP_DATA.idf;
+                
+                const queryVector = {};
+                const queryTF = {};
+                queryStems.forEach(stem => {
+                    vocab.forEach((term, idx) => {
+                        const termStem = stemRussian(term);
+                        if (termStem.startsWith(stem) || stem.startsWith(termStem)) {
+                            queryTF[idx] = (queryTF[idx] || 0) + 1;
+                        }
+                    });
+                });
+                
+                let queryNorm = 0;
+                Object.keys(queryTF).forEach(idx => {
+                    const tf = queryTF[idx];
+                    const val = tf * idf[idx];
+                    queryVector[idx] = val;
+                    queryNorm += val * val;
+                });
+                queryNorm = Math.sqrt(queryNorm);
+                
+                const results = [];
+                NLP_DATA.presentations.forEach(p => {
+                    let dotProduct = 0;
+                    let pNorm = 0;
+                    
+                    Object.keys(p.v).forEach(idx => {
+                        const val = p.v[idx];
+                        pNorm += val * val;
+                        if (queryVector[idx]) {
+                            dotProduct += val * queryVector[idx];
+                        }
+                    });
+                    
+                    pNorm = Math.sqrt(pNorm);
+                    
+                    const score = (queryNorm > 0 && pNorm > 0) ? (dotProduct / (queryNorm * pNorm)) : 0;
+                    if (score > 0.03) {
+                        results.push({ p: p, score: score });
+                    }
+                });
+                
+                results.sort((a, b) => b.score - a.score);
+                document.getElementById("search-results-title").innerText = `Результаты поиска (${results.length} найдено)`;
+                renderResults(results.slice(0, 20));
+            }
+
+            function renderResults(results) {
+                const list = document.getElementById("search-results-list");
+                if (results.length === 0) {
+                    list.innerHTML = '<div style="color:var(--soft); font-style:italic;">Ничего не найдено по семантическому сходству. Попробуйте другие термины.</div>';
+                    return;
+                }
+                
+                let html = "";
+                results.forEach(res => {
+                    const p = res.p;
+                    const path = p.g ? `../p/${p.g}.html` : "#";
+                    html += `
+                        <div class="talk" style="margin-bottom: 0.75rem;">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;">
+                                <strong><a href="${path}">${p.t}</a></strong>
+                                <span class="similarity-badge">Sim: ${res.score.toFixed(2)}</span>
+                            </div>
+                            <div class="meta" style="margin-top:0.25rem;">
+                                <strong>${p.a}</strong> · ${p.s} чтения · ${p.y} год
+                            </div>
+                        </div>
+                    `;
+                });
+                list.innerHTML = html;
+            }
+
+            function renderAllPresentations() {
+                const list = document.getElementById("search-results-list");
+                let html = "";
+                // Show first 20 presentations as baseline
+                NLP_DATA.presentations.slice(0, 20).forEach(p => {
+                    const path = p.g ? `../p/${p.g}.html` : "#";
+                    html += `
+                        <div class="talk" style="margin-bottom: 0.75rem;">
+                            <strong><a href="${path}">${p.t}</a></strong>
+                            <div class="meta" style="margin-top:0.25rem;">
+                                <strong>${p.a}</strong> · ${p.s} чтения · ${p.y} год
+                            </div>
+                        </div>
+                    `;
+                });
+                list.innerHTML = html;
+            }
+
+            let selectedTopicIdx = null;
+            function selectTopic(idx) {
+                // Toggle active card styling
+                for (let i = 0; i < 6; i++) {
+                    document.getElementById(`topic-card-${i}`).classList.remove("active");
+                }
+                
+                selectedTopicIdx = idx;
+                document.getElementById(`topic-card-${idx}`).classList.add("active");
+                
+                // Filter presentations by topic index
+                const filtered = NLP_DATA.presentations.filter(p => p.t_idx === idx);
+                document.getElementById("lda-results-title").innerText = `${NLP_DATA.topics[idx].title} (${filtered.length} докладов)`;
+                
+                const list = document.getElementById("lda-results-list");
+                let html = "";
+                filtered.forEach(p => {
+                    const path = p.g ? `../p/${p.g}.html` : "#";
+                    html += `
+                        <div class="talk" style="margin-bottom: 0.75rem;">
+                            <strong><a href="${path}">${p.t}</a></strong>
+                            <div class="meta" style="margin-top:0.25rem;">
+                                <strong>${p.a}</strong> · ${p.s} чтения · ${p.y} год
+                            </div>
+                        </div>
+                    `;
+                });
+                list.innerHTML = html;
+            }
+
+            function switchTab(tab) {
+                document.getElementById("tab-search").classList.remove("active");
+                document.getElementById("tab-lda").classList.remove("active");
+                document.getElementById("section-search").style.display = "none";
+                document.getElementById("section-lda").style.display = "none";
+                
+                if (tab === 'search') {
+                    document.getElementById("tab-search").classList.add("active");
+                    document.getElementById("section-search").style.display = "block";
+                } else {
+                    document.getElementById("tab-lda").classList.add("active");
+                    document.getElementById("section-lda").style.display = "block";
+                    if (selectedTopicIdx === null) {
+                        selectTopic(0);
+                    }
+                }
+            }
+
+            // Initalize baseline presentations on page load
+            window.onload = function() {
+                renderAllPresentations();
+            };
+        </script>
+    

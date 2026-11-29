@@ -1,0 +1,134 @@
+
+        <style>
+            .lang-toggle-container {
+                display: flex;
+                justify-content: flex-end;
+                margin-bottom: 1.2rem;
+            }
+            #lang-toggle-btn {
+                background: rgba(255, 255, 255, 0.08);
+                color: #fff;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                padding: 0.4rem 0.9rem;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 0.88rem;
+                transition: all 0.2s ease;
+            }
+            #lang-toggle-btn:hover {
+                background: var(--accent);
+                border-color: var(--accent);
+            }
+            .finding-card {
+                display: flex;
+                flex-direction: column;
+                min-height: 100%;
+            }
+            .viz-stack {
+                display: grid;
+                gap: 0.58rem;
+                margin-top: 0.85rem;
+            }
+            .viz-label {
+                display: flex;
+                justify-content: space-between;
+                gap: 0.75rem;
+                color: var(--muted);
+                font-size: 0.84rem;
+            }
+            .viz-label b {
+                color: #fff;
+                white-space: nowrap;
+            }
+            .viz-track {
+                height: 0.55rem;
+                overflow: hidden;
+                border-radius: 999px;
+                background: rgba(255,255,255,0.08);
+            }
+            .viz-track span {
+                display: block;
+                height: 100%;
+                border-radius: inherit;
+                background: linear-gradient(90deg, var(--accent), var(--accent2));
+            }
+            .viz-note {
+                color: var(--soft);
+                font-size: 0.8rem;
+                line-height: 1.45;
+                margin-top: 0.55rem;
+            }
+            .orbit-scatter-card {
+                grid-column: 1 / -1;
+                background: rgba(255, 255, 255, 0.02);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                border-radius: 12px;
+                padding: 1.5rem;
+                margin-bottom: 2rem;
+            }
+            .scatter-grid-line {
+                stroke: rgba(255, 255, 255, 0.05);
+                stroke-dasharray: 2 2;
+            }
+            .scatter-diagonal {
+                stroke: var(--accent2);
+                stroke-dasharray: 4 4;
+                stroke-width: 1.5;
+                opacity: 0.6;
+            }
+            .scatter-axis {
+                stroke: rgba(255, 255, 255, 0.2);
+            }
+            .scatter-axis-label {
+                fill: var(--muted);
+                font-size: 11px;
+                font-weight: 500;
+            }
+            .scatter-dot {
+                cursor: pointer;
+                transform-box: fill-box;
+                transform-origin: center;
+                transition: transform 0.15s ease-out;
+            }
+            .scatter-dot:hover {
+                transform: scale(1.4);
+                stroke: #fff;
+                stroke-width: 1.5px;
+            }
+            .legend-container {
+                display: flex;
+                gap: 1.5rem;
+                margin-top: 1rem;
+                flex-wrap: wrap;
+            }
+            .legend-item {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.85rem;
+                color: var(--muted);
+            }
+            .legend-color {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+            }
+            #scatter-tooltip {
+                position: absolute;
+                background: rgba(18, 18, 24, 0.95);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                border-radius: 8px;
+                padding: 0.8rem 1rem;
+                font-size: 0.85rem;
+                color: #fff;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.15s ease;
+                z-index: 1000;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(4px);
+                max-width: 280px;
+                line-height: 1.4;
+            }
+        </style>
+    

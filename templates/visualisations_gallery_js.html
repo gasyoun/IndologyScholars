@@ -1,0 +1,968 @@
+;
+
+
+            const SVGNS = 'http://www.w3.org/2000/svg';
+            function gEl(tag, attrs) { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+            function gText(x, y, s, anchor, size, fill) { const t = gEl('text', {x: x, y: y, 'text-anchor': anchor || 'middle', 'font-size': (size || 11) + 'px', fill: fill || 'var(--muted)'}); t.textContent = s; return t; }
+            function T(ru, en) { return (typeof currentLang !== 'undefined' && currentLang === 'en') ? en : ru; }
+            function seriesName(s) { return s === 'zograf' ? T('Зограф', 'Zograf') : T('Рерих', 'Roerich'); }
+            function bindTip(target, wrapId, tipId, htmlFn) {
+                const tip = document.getElementById(tipId); const wrap = document.getElementById(wrapId);
+                if (!tip || !wrap) return;
+                target.style.cursor = 'pointer';
+                target.addEventListener('mouseenter', () => { tip.style.opacity = '1'; tip.innerHTML = htmlFn(); });
+                target.addEventListener('mousemove', (e) => { const r = wrap.getBoundingClientRect(); tip.style.left = (e.clientX - r.left + 15) + 'px'; tip.style.top = (e.clientY - r.top - 10) + 'px'; });
+                target.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
+            }
+            const SERIES_COLORS = {zograf: '#2b82c9', roerich: '#b83280'};
+            const THEME_LABELS = {
+                religion_and_philosophy: {ru: 'Религия и философия', en: 'Religion & Philosophy', c: '#6366f1'},
+                literature_and_poetry: {ru: 'Литература и поэзия', en: 'Literature & Poetry', c: '#ec4899'},
+                history_and_culture: {ru: 'История и культура', en: 'History & Culture', c: '#f59e0b'},
+                linguistics_and_philology: {ru: 'Лингвистика и филология', en: 'Linguistics & Philology', c: '#10b981'},
+                art_and_material_culture: {ru: 'Искусство и матер. культура', en: 'Art & Material Culture', c: '#06b6d4'},
+                unspecified: {ru: 'Не указано', en: 'Unspecified', c: '#6b7280'}
+            };
+
+            // VIS_008 — Demography ribbon
+            function drawDemography() {
+                const svg = document.getElementById('demo-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 420, pad = {t: 30, r: 30, b: 50, l: 50};
+                const years = [...new Set(DEMOGRAPHY_DATA.map(d => d.year))].sort((a, b) => a - b);
+                if (!years.length) return;
+                const aMin = 15, aMax = 90, span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                const yq = a => H - pad.b - (a - aMin) / (aMax - aMin) * (H - pad.t - pad.b);
+                for (let a = aMin; a <= aMax; a += 15) { const yy = yq(a); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, a, 'end', 11)); }
+                years.forEach(y => { if (y % 4 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                ['zograf', 'roerich'].forEach(s => {
+                    const ser = DEMOGRAPHY_DATA.filter(d => d.series === s).sort((a, b) => a.year - b.year);
+                    if (!ser.length) return;
+                    let pts = ser.map(d => xq(d.year) + ',' + yq(d.p75));
+                    for (let i = ser.length - 1; i >= 0; i--) pts.push(xq(ser[i].year) + ',' + yq(ser[i].p25));
+                    svg.appendChild(gEl('polygon', {points: pts.join(' '), fill: SERIES_COLORS[s], 'fill-opacity': 0.13, stroke: 'none'}));
+                    svg.appendChild(gEl('polyline', {points: ser.map(d => xq(d.year) + ',' + yq(d.median)).join(' '), fill: 'none', stroke: SERIES_COLORS[s], 'stroke-width': 2.5, 'stroke-opacity': 0.9}));
+                    ser.forEach(d => { const c = gEl('circle', {cx: xq(d.year), cy: yq(d.median), r: 4, fill: SERIES_COLORS[s]});
+                        bindTip(c, 'demo-wrapper', 'demo-tooltip', () => '<strong>' + seriesName(s) + ' · ' + d.year + '</strong><br>' + T('Медиана', 'Median') + ': ' + d.median.toFixed(1) + '<br>' + T('Среднее', 'Mean') + ': ' + d.avg.toFixed(1) + '<br>' + T('Квартили', 'Quartiles') + ': ' + d.p25.toFixed(0) + '–' + d.p75.toFixed(0) + '<br>' + T('Размах', 'Range') + ': ' + d.min.toFixed(0) + '–' + d.max.toFixed(0) + '<br>n = ' + d.n);
+                        svg.appendChild(c); });
+                });
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+                svg.appendChild(gEl('line', {x1: pad.l, y1: pad.t, x2: pad.l, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+                svg.appendChild(gText(pad.l, pad.t - 12, T('Возраст, лет', 'Age, years'), 'start', 11));
+            }
+
+            // VIS_009 — Cohort survival
+            function drawSurvival() {
+                const svg = document.getElementById('survival-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 420, pad = {t: 30, r: 30, b: 50, l: 50};
+                let xMax = 2; SURVIVAL_DATA.forEach(c => c.points.forEach(p => { if (p.x > xMax) xMax = p.x; }));
+                const xq = x => pad.l + x / xMax * (W - pad.l - pad.r);
+                const yq = v => H - pad.b - v / 100 * (H - pad.t - pad.b);
+                for (let v = 0; v <= 100; v += 25) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v + '%', 'end', 11)); }
+                for (let x = 0; x <= xMax; x += 2) svg.appendChild(gText(xq(x), H - pad.b + 20, x, 'middle', 10));
+                SURVIVAL_DATA.forEach(c => {
+                    svg.appendChild(gEl('polyline', {points: c.points.map(p => xq(p.x) + ',' + yq(p.y)).join(' '), fill: 'none', stroke: SERIES_COLORS[c.series], 'stroke-width': 1.4, 'stroke-opacity': 0.4}));
+                    c.points.forEach(p => { const dot = gEl('circle', {cx: xq(p.x), cy: yq(p.y), r: 3, fill: SERIES_COLORS[c.series], 'fill-opacity': 0.7});
+                        bindTip(dot, 'survival-wrapper', 'survival-tooltip', () => '<strong>' + seriesName(c.series) + ' · ' + T('дебют', 'debut') + ' ' + c.debut + '</strong><br>' + T('Размер когорты', 'Cohort size') + ': ' + c.size + ' (' + T('выбытий', 'departures') + ' ' + c.events + ', ' + T('цензур.', 'censored') + ' ' + c.censored + ')<br>' + T('Лет после дебюта', 'Years since debut') + ': ' + p.x + '<br>' + T('Доля с продолжающимся участием', 'Continuing participation') + ': ' + p.y.toFixed(0) + '%');
+                        svg.appendChild(dot); });
+                });
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+                svg.appendChild(gEl('line', {x1: pad.l, y1: pad.t, x2: pad.l, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+                svg.appendChild(gText(W / 2, H - 10, T('Лет после первого доклада', 'Years since first talk'), 'middle', 11));
+            }
+
+            // VIS_010 — Newcomer rate
+            function drawNewcomer() {
+                const svg = document.getElementById('newcomer-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 380, pad = {t: 30, r: 30, b: 50, l: 50};
+                const years = [...new Set(NEWCOMER_DATA.map(d => d.year))].sort((a, b) => a - b);
+                if (!years.length) return;
+                const span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                const yq = v => H - pad.b - v / 100 * (H - pad.t - pad.b);
+                for (let v = 0; v <= 100; v += 25) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v + '%', 'end', 11)); }
+                years.forEach(y => { if (y % 2 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                ['zograf', 'roerich'].forEach(s => {
+                    const ser = NEWCOMER_DATA.filter(d => d.series === s).sort((a, b) => a.year - b.year);
+                    if (!ser.length) return;
+                    svg.appendChild(gEl('polyline', {points: ser.map(d => xq(d.year) + ',' + yq(d.pct)).join(' '), fill: 'none', stroke: SERIES_COLORS[s], 'stroke-width': 2.5, 'stroke-opacity': 0.85}));
+                    ser.forEach(d => { const c = gEl('circle', {cx: xq(d.year), cy: yq(d.pct), r: 4, fill: SERIES_COLORS[s]});
+                        bindTip(c, 'newcomer-wrapper', 'newcomer-tooltip', () => '<strong>' + seriesName(s) + ' · ' + d.year + '</strong><br>' + T('Новички', 'Newcomers') + ': ' + d.newcomers + ' / ' + d.total + '<br>' + T('Доля', 'Share') + ': ' + d.pct.toFixed(1) + '%');
+                        svg.appendChild(c); });
+                });
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+                svg.appendChild(gEl('line', {x1: pad.l, y1: pad.t, x2: pad.l, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+            // VIS_011 — Theme treemap (slice-and-dice, L1 → L2)
+            function drawTreemap() {
+                const svg = document.getElementById('treemap-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 460, m = 10, headerH = 24;
+                const total = TREEMAP_DATA.reduce((s, d) => s + d.value, 0) || 1;
+                const innerW = W - 2 * m, innerH = H - 2 * m - headerH, top = m + headerH;
+                let x = m;
+                TREEMAP_DATA.forEach(l1 => {
+                    const colW = l1.value / total * innerW;
+                    const meta = THEME_LABELS[l1.name] || {ru: l1.name, en: l1.name, c: '#888'};
+                    if (colW > 64) { const lab = gText(x + colW / 2, m + 15, T(meta.ru, meta.en), 'middle', 11, meta.c); lab.setAttribute('font-weight', 'bold'); lab.style.pointerEvents = 'none'; svg.appendChild(lab); }
+                    let y = top;
+                    l1.children.forEach(ch => {
+                        const cellH = ch.value / l1.value * innerH;
+                        const rect = gEl('rect', {x: x + 1, y: y + 1, width: Math.max(0, colW - 2), height: Math.max(0, cellH - 2), fill: meta.c, 'fill-opacity': 0.82, rx: 2});
+                        bindTip(rect, 'treemap-wrapper', 'treemap-tooltip', () => '<strong>' + T(meta.ru, meta.en) + '</strong><br>L2: ' + ch.name + '<br>' + T('Докладов', 'Presentations') + ': ' + ch.value + ' (' + (ch.value / total * 100).toFixed(1) + '%)');
+                        svg.appendChild(rect);
+                        if (colW > 50 && cellH > 20) { const t = gText(x + 6, y + 15, ch.name, 'start', 10, 'rgba(255,255,255,0.92)'); t.style.pointerEvents = 'none'; svg.appendChild(t); }
+                        y += cellH;
+                    });
+                    x += colW;
+                });
+            }
+
+            // VIS_012 — Gumilyov streamgraph (stacked area)
+            function drawGumilyov() {
+                const svg = document.getElementById('stream-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 380, pad = {t: 30, r: 30, b: 50, l: 50};
+                const D = GUMILYOV_DATA; if (!D.length) return;
+                const years = D.map(d => d.year);
+                const maxTot = Math.max(...D.map(d => d.l1 + d.l2 + d.l3)) || 1;
+                const span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                const yq = v => H - pad.b - v / maxTot * (H - pad.t - pad.b);
+                for (let f = 0; f <= 1.0001; f += 0.25) { const v = maxTot * f, yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, Math.round(v), 'end', 11)); }
+                years.forEach(y => { if (y % 4 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                const cols = ['#6366f1', '#f59e0b', '#ef4444'], keys = ['l1', 'l2', 'l3'];
+                const lower = D.map(() => 0);
+                keys.forEach((k, ki) => {
+                    let up = [], down = [];
+                    D.forEach((d, i) => { const topv = lower[i] + d[k]; up.push(xq(d.year) + ',' + yq(topv)); lower[i] = topv; });
+                    for (let i = D.length - 1; i >= 0; i--) down.push(xq(D[i].year) + ',' + yq(lower[i] - D[i][k]));
+                    svg.appendChild(gEl('polygon', {points: up.concat(down).join(' '), fill: cols[ki], 'fill-opacity': 0.7, stroke: cols[ki], 'stroke-opacity': 0.9, 'stroke-width': 0.5}));
+                });
+                D.forEach((d, i) => {
+                    const x0 = i === 0 ? pad.l : (xq(D[i - 1].year) + xq(d.year)) / 2;
+                    const x1 = i === D.length - 1 ? (W - pad.r) : (xq(d.year) + xq(D[i + 1].year)) / 2;
+                    const r = gEl('rect', {x: x0, y: pad.t, width: Math.max(1, x1 - x0), height: H - pad.t - pad.b, fill: 'transparent'});
+                    const tot = d.l1 + d.l2 + d.l3 || 1;
+                    bindTip(r, 'stream-wrapper', 'stream-tooltip', () => '<strong>' + d.year + '</strong> · ' + T('всего', 'total') + ' ' + tot + '<br><span style="color:#6366f1">●</span> ' + T('Микро', 'Micro') + ': ' + d.l1 + ' (' + (d.l1 / tot * 100).toFixed(0) + '%)<br><span style="color:#f59e0b">●</span> ' + T('Региональный', 'Regional') + ': ' + d.l2 + ' (' + (d.l2 / tot * 100).toFixed(0) + '%)<br><span style="color:#ef4444">●</span> ' + T('Глобальный', 'Global') + ': ' + d.l3 + ' (' + (d.l3 / tot * 100).toFixed(0) + '%)');
+                    svg.appendChild(r);
+                });
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+                svg.appendChild(gEl('line', {x1: pad.l, y1: pad.t, x2: pad.l, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+            // VIS_013 — Keyword diverging bars
+            function drawKeywordDiv() {
+                const svg = document.getElementById('keyword-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 560, padT = 20, padB = 20;
+                const D = KEYWORD_DIV_DATA; if (!D.length) return;
+                const n = D.length, pitch = (H - padT - padB) / n;
+                const gapL = 346, gapR = 454, leftSpace = gapL - 22, rightSpace = (W - 22) - gapR;
+                const maxV = Math.max(...D.map(d => Math.max(d.z, d.r))) || 1;
+                const scale = Math.min(leftSpace, rightSpace) / maxV;
+                svg.appendChild(gEl('line', {x1: gapL, y1: padT, x2: gapL, y2: H - padB, stroke: 'rgba(255,255,255,0.12)'}));
+                svg.appendChild(gEl('line', {x1: gapR, y1: padT, x2: gapR, y2: H - padB, stroke: 'rgba(255,255,255,0.12)'}));
+                D.forEach((d, i) => {
+                    const yc = padT + i * pitch + pitch / 2, bh = Math.min(16, pitch * 0.62);
+                    const zw = d.z * scale, rw = d.r * scale;
+                    const tipFn = () => '<strong>' + d.kw + '</strong><br>' + T('Зограф', 'Zograf') + ': ' + d.z + '<br>' + T('Рерих', 'Roerich') + ': ' + d.r + '<br>' + T('Всего', 'Total') + ': ' + d.total;
+                    const zr = gEl('rect', {x: gapL - zw, y: yc - bh / 2, width: zw, height: bh, fill: '#2b82c9', rx: 2}); bindTip(zr, 'keyword-wrapper', 'keyword-tooltip', tipFn); svg.appendChild(zr);
+                    const rr = gEl('rect', {x: gapR, y: yc - bh / 2, width: rw, height: bh, fill: '#b83280', rx: 2}); bindTip(rr, 'keyword-wrapper', 'keyword-tooltip', tipFn); svg.appendChild(rr);
+                    const lab = gText((gapL + gapR) / 2, yc + 3, d.kw, 'middle', 10, 'rgba(255,255,255,0.9)'); lab.style.pointerEvents = 'none'; svg.appendChild(lab);
+                    if (zw > 16) { const zt = gText(gapL - zw - 4, yc + 3, d.z, 'end', 9, 'rgba(255,255,255,0.6)'); zt.style.pointerEvents = 'none'; svg.appendChild(zt); }
+                    if (rw > 16) { const rt = gText(gapR + rw + 4, yc + 3, d.r, 'start', 9, 'rgba(255,255,255,0.6)'); rt.style.pointerEvents = 'none'; svg.appendChild(rt); }
+                });
+            }
+
+            // VIS_014 — Closedness comparison
+            function drawClosedness() {
+                const svg = document.getElementById('closedness-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 400, pad = {t: 40, r: 30, b: 60, l: 50};
+                const z = CLOSEDNESS_DATA.zograf, r = CLOSEDNESS_DATA.roerich; if (!z || !r) return;
+                const metrics = [['one_talk', T('Однодокладчики', 'One-talk %')], ['core5', T('Ядро 5+', 'Core 5+ %')], ['retention', T('Удержание', 'Retention %')], ['gini', T('Джини×100', 'Gini×100')]];
+                const yq = v => H - pad.b - v / 100 * (H - pad.t - pad.b);
+                for (let v = 0; v <= 100; v += 25) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v, 'end', 11)); }
+                const plotW = W - pad.l - pad.r, gw = plotW / metrics.length, bw = gw * 0.28;
+                metrics.forEach((mt, i) => {
+                    const cx = pad.l + gw * i + gw / 2;
+                    const zb = gEl('rect', {x: cx - bw - 3, y: yq(z[mt[0]]), width: bw, height: H - pad.b - yq(z[mt[0]]), fill: '#2b82c9', rx: 2});
+                    bindTip(zb, 'closedness-wrapper', 'closedness-tooltip', () => '<strong>' + T('Зограф', 'Zograf') + ' · ' + mt[1] + '</strong><br>' + z[mt[0]].toFixed(1)); svg.appendChild(zb);
+                    const rb = gEl('rect', {x: cx + 3, y: yq(r[mt[0]]), width: bw, height: H - pad.b - yq(r[mt[0]]), fill: '#b83280', rx: 2});
+                    bindTip(rb, 'closedness-wrapper', 'closedness-tooltip', () => '<strong>' + T('Рерих', 'Roerich') + ' · ' + mt[1] + '</strong><br>' + r[mt[0]].toFixed(1)); svg.appendChild(rb);
+                    svg.appendChild(gText(cx - bw / 2 - 3, yq(z[mt[0]]) - 5, z[mt[0]].toFixed(0), 'middle', 9, 'rgba(255,255,255,0.7)'));
+                    svg.appendChild(gText(cx + bw / 2 + 3, yq(r[mt[0]]) - 5, r[mt[0]].toFixed(0), 'middle', 9, 'rgba(255,255,255,0.7)'));
+                    svg.appendChild(gText(cx, H - pad.b + 22, mt[1], 'middle', 10, 'var(--muted)'));
+                });
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+            // VIS_015 — Online share
+            function drawOnline() {
+                const svg = document.getElementById('online-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 50};
+                const D = ONLINE_DATA; if (!D.length) return;
+                const years = [...new Set(D.map(d => d.year))].sort((a, b) => a - b);
+                const span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                const yq = v => H - pad.b - v / 100 * (H - pad.t - pad.b);
+                for (let v = 0; v <= 100; v += 25) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v + '%', 'end', 11)); }
+                years.forEach(y => { if (y % 2 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                if (years[0] <= 2020 && years[years.length - 1] >= 2020) { const xm = xq(2020); svg.appendChild(gEl('line', {x1: xm, y1: pad.t, x2: xm, y2: H - pad.b, stroke: '#f59e0b', 'stroke-dasharray': '4 4', 'stroke-opacity': 0.6})); svg.appendChild(gText(xm + 4, pad.t + 12, '2020', 'start', 10, '#f59e0b')); }
+                ['zograf', 'roerich'].forEach(s => {
+                    const ser = D.filter(d => d.series === s).sort((a, b) => a.year - b.year);
+                    if (!ser.length) return;
+                    let area = ser.map(d => xq(d.year) + ',' + yq(d.pct));
+                    area.push(xq(ser[ser.length - 1].year) + ',' + yq(0)); area.push(xq(ser[0].year) + ',' + yq(0));
+                    svg.appendChild(gEl('polygon', {points: area.join(' '), fill: SERIES_COLORS[s], 'fill-opacity': 0.1}));
+                    svg.appendChild(gEl('polyline', {points: ser.map(d => xq(d.year) + ',' + yq(d.pct)).join(' '), fill: 'none', stroke: SERIES_COLORS[s], 'stroke-width': 2.5}));
+                    ser.forEach(d => { const c = gEl('circle', {cx: xq(d.year), cy: yq(d.pct), r: 4, fill: SERIES_COLORS[s]});
+                        bindTip(c, 'online-wrapper', 'online-tooltip', () => '<strong>' + seriesName(s) + ' · ' + d.year + '</strong><br>' + T('Онлайн', 'Online') + ': ' + d.on + ' / ' + (d.on + d.off) + '<br>' + T('Доля', 'Share') + ': ' + d.pct.toFixed(1) + '%');
+                        svg.appendChild(c); });
+                });
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+                svg.appendChild(gEl('line', {x1: pad.l, y1: pad.t, x2: pad.l, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+
+
+            function drawVIS016() {
+                const svg = document.getElementById('vis016-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 50};
+                const D = VIS016_DATA; if (!D.length) return;
+                const years = D.map(d => d.year);
+                const span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                years.forEach(y => { if (y % 2 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                
+                // Stacked logic for decades
+                let allDecades = new Set();
+                D.forEach(d => Object.keys(d.decades).forEach(k => allDecades.add(parseInt(k))));
+                const decades = Array.from(allDecades).sort((a,b)=>a-b);
+                const maxTot = Math.max(...D.map(d => Object.values(d.decades).reduce((a,b)=>a+b, 0))) || 1;
+                const yq = v => H - pad.b - v / maxTot * (H - pad.t - pad.b);
+                
+                for (let f = 0; f <= 1.0001; f += 0.25) { const v = maxTot * f, yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, Math.round(v), 'end', 11)); }
+                
+                const cols = ['#0f172a', '#1e293b', '#334155', '#475569', '#64748b', '#94a3b8', '#cbd5e1', '#e2e8f0', '#f1f5f9', '#f8fafc'];
+                const lower = D.map(() => 0);
+                decades.forEach((dk, ki) => {
+                    let up = [], down = [];
+                    D.forEach((d, i) => { const v = d.decades[dk] || 0; const topv = lower[i] + v; up.push(xq(d.year) + ',' + yq(topv)); lower[i] = topv; });
+                    for (let i = D.length - 1; i >= 0; i--) down.push(xq(D[i].year) + ',' + yq(lower[i] - (D[i].decades[dk]||0)));
+                    const poly = gEl('polygon', {points: up.concat(down).join(' '), fill: cols[ki%cols.length], 'fill-opacity': 0.8, stroke: 'none'});
+                    bindTip(poly, 'vis016-wrapper', 'vis016-tooltip', () => '<strong>' + T('Поколение', 'Generation') + ' ' + dk + 's</strong>');
+                    svg.appendChild(poly);
+                });
+                
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+                svg.appendChild(gEl('line', {x1: pad.l, y1: pad.t, x2: pad.l, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+            function drawVIS018() {
+                const svg = document.getElementById('vis018-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 50};
+                const D = VIS018_DATA; if (!D.length) return;
+                const years = D.map(d => d.year);
+                const span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                const maxV = Math.max(...D.map(d => d.avg)) + 2;
+                const yq = v => H - pad.b - v / maxV * (H - pad.t - pad.b);
+                
+                for (let v = 0; v <= maxV; v += 2) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v, 'end', 11)); }
+                years.forEach(y => { if (y % 2 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                
+                svg.appendChild(gEl('polyline', {points: D.map(d => xq(d.year) + ',' + yq(d.avg)).join(' '), fill: 'none', stroke: '#10b981', 'stroke-width': 3}));
+                D.forEach(d => { const c = gEl('circle', {cx: xq(d.year), cy: yq(d.avg), r: 4, fill: '#10b981'});
+                    bindTip(c, 'vis018-wrapper', 'vis018-tooltip', () => '<strong>' + d.year + '</strong><br>' + T('Слов в названии', 'Words per title') + ': ' + d.avg.toFixed(1));
+                    svg.appendChild(c); });
+                
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+                svg.appendChild(gEl('line', {x1: pad.l, y1: pad.t, x2: pad.l, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+            function drawVIS019() {
+                const svg = document.getElementById('vis019-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 50};
+                const D = VIS019_DATA; if (!D.length) return;
+                const years = D.map(d => d.year);
+                const span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                const maxV = Math.max(20, Math.max(...D.map(d => d.pct)) + 5);
+                const yq = v => H - pad.b - v / maxV * (H - pad.t - pad.b);
+                
+                for (let v = 0; v <= maxV; v += 5) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v + '%', 'end', 11)); }
+                years.forEach(y => { if (y % 2 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                
+                svg.appendChild(gEl('polyline', {points: D.map(d => xq(d.year) + ',' + yq(d.pct)).join(' '), fill: 'none', stroke: '#f59e0b', 'stroke-width': 3}));
+                D.forEach(d => { const c = gEl('circle', {cx: xq(d.year), cy: yq(d.pct), r: 4, fill: '#f59e0b'});
+                    bindTip(c, 'vis019-wrapper', 'vis019-tooltip', () => '<strong>' + d.year + '</strong><br>' + T('Соавторство', 'Co-authorship') + ': ' + d.pct.toFixed(1) + '%');
+                    svg.appendChild(c); });
+                
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+                svg.appendChild(gEl('line', {x1: pad.l, y1: pad.t, x2: pad.l, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+
+
+
+            function drawVIS020() {
+                const svg = document.getElementById('vis020-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 50};
+                const D = VIS020_DATA; if (!D.timeline || !D.timeline.length) return;
+                const years = D.timeline.map(d => d.year);
+                const span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                const maxV = Math.max(...D.timeline.map(d => Math.max(...Object.values(d.scores))));
+                const yq = v => H - pad.b - v / maxV * (H - pad.t - pad.b);
+                
+                for (let v = 0; v <= maxV; v += 5) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v, 'end', 11)); }
+                years.forEach(y => { if (y % 2 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                
+                const cols = ['#ec4899', '#8b5cf6', '#3b82f6', '#10b981', '#f59e0b'];
+                D.names.forEach((name, i) => {
+                    const c = cols[i];
+                    svg.appendChild(gEl('polyline', {points: D.timeline.map(d => xq(d.year) + ',' + yq(d.scores[name])).join(' '), fill: 'none', stroke: c, 'stroke-width': 2}));
+                    const lastD = D.timeline[D.timeline.length - 1];
+                    const t = gText(W - pad.r + 5, yq(lastD.scores[name]) + 4, name.split(' ')[0], 'start', 9, c); t.style.pointerEvents = 'none'; svg.appendChild(t);
+                });
+                
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+                svg.appendChild(gEl('line', {x1: pad.l, y1: pad.t, x2: pad.l, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+            function drawVIS021() {
+                const svg = document.getElementById('vis021-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 150, b: 30, l: 50};
+                const D = VIS021_DATA; if (!D.length) return;
+                const maxV = D[0].val;
+                const barH = (H - pad.t - pad.b) / D.length * 0.7;
+                const pitch = (H - pad.t - pad.b) / D.length;
+                
+                D.forEach((d, i) => {
+                    const y = pad.t + i * pitch;
+                    const w = (d.val / maxV) * (W - pad.l - pad.r);
+                    const rect = gEl('rect', {x: pad.l, y: y, width: w, height: barH, fill: '#3b82f6', rx: 2});
+                    bindTip(rect, 'vis021-wrapper', 'vis021-tooltip', () => '<strong>' + d.name + '</strong><br>' + d.val + ' ' + T('докладов', 'presentations'));
+                    svg.appendChild(rect);
+                    svg.appendChild(gText(pad.l + w + 10, y + barH/2 + 4, d.name + ' (' + d.val + ')', 'start', 11, 'var(--muted)'));
+                });
+            }
+
+            function drawVIS022() {
+                const svg = document.getElementById('vis022-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 50};
+                const D = VIS022_DATA; if (!D.length) return;
+                const years = D.map(d => d.year);
+                const span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                const yq = v => H - pad.b - v / 90 * (H - pad.t - pad.b);
+                
+                for (let v = 20; v <= 90; v += 10) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v, 'end', 11)); }
+                years.forEach(y => { if (y % 2 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                
+                D.forEach(d => {
+                    svg.appendChild(gEl('line', {x1: xq(d.year), y1: yq(d.min), x2: xq(d.year), y2: yq(d.max), stroke: 'rgba(16, 185, 129, 0.4)', 'stroke-width': 4}));
+                    const c = gEl('circle', {cx: xq(d.year), cy: yq(d.median), r: 4, fill: '#10b981'});
+                    bindTip(c, 'vis022-wrapper', 'vis022-tooltip', () => '<strong>' + d.year + '</strong><br>Min: ' + d.min + '<br>Median: ' + d.median + '<br>Max: ' + d.max);
+                    svg.appendChild(c);
+                });
+                
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+                svg.appendChild(gEl('line', {x1: pad.l, y1: pad.t, x2: pad.l, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+            function drawVIS023() {
+                const svg = document.getElementById('vis023-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 50};
+                const D = VIS023_DATA; if (!D.length) return;
+                const maxV = Math.max(...D.map(d => d.count));
+                const yq = v => H - pad.b - v / maxV * (H - pad.t - pad.b);
+                const pitch = (W - pad.l - pad.r) / D.length;
+                
+                for (let v = 0; v <= maxV; v += 50) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v, 'end', 11)); }
+                
+                D.forEach((d, i) => {
+                    const cx = pad.l + i * pitch + pitch / 2;
+                    const w = pitch * 0.6;
+                    const rect = gEl('rect', {x: cx - w/2, y: yq(d.count), width: w, height: H - pad.b - yq(d.count), fill: '#f59e0b', rx: 2});
+                    bindTip(rect, 'vis023-wrapper', 'vis023-tooltip', () => '<strong>' + (d.years==='5'?'5+':d.years) + ' ' + T('лет участия', 'years') + '</strong><br>' + d.count + ' ' + T('ученых', 'scholars'));
+                    svg.appendChild(rect);
+                    svg.appendChild(gText(cx, H - pad.b + 20, (d.years==='5'?'5+':d.years), 'middle', 11, 'var(--muted)'));
+                });
+                
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+
+
+
+            function drawVIS024() {
+                const svg = document.getElementById('vis024-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 30, l: 30};
+                const D = VIS024_DATA; if (!D.length) return;
+                
+                const maxV = Math.max(...D.map(d => d.val));
+                D.forEach((d, i) => {
+                    const x = pad.l + Math.random() * (W - pad.l - pad.r);
+                    const y = pad.t + Math.random() * (H - pad.t - pad.b);
+                    const r = 5 + (d.val / maxV) * 30;
+                    const c = gEl('circle', {cx: x, cy: y, r: r, fill: '#6366f1', 'fill-opacity': 0.6, stroke: '#6366f1'});
+                    bindTip(c, 'vis024-wrapper', 'vis024-tooltip', () => '<strong>' + d.text + '</strong><br>' + d.val);
+                    svg.appendChild(c);
+                    if (r > 10) svg.appendChild(gText(x, y + 4, d.text, 'middle', Math.min(14, r), 'white'));
+                });
+            }
+
+            function drawVIS025() {
+                const svg = document.getElementById('vis025-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 50};
+                const D = VIS025_DATA; if (!D.length) return;
+                const years = D.map(d => d.year);
+                const span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                const maxV = Math.max(...D.map(d => d.pres));
+                const yq = v => H - pad.b - v / maxV * (H - pad.t - pad.b);
+                
+                for (let v = 0; v <= maxV; v += 20) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v, 'end', 11)); }
+                years.forEach(y => { if (y % 2 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                
+                svg.appendChild(gEl('polyline', {points: D.map(d => xq(d.year) + ',' + yq(d.pres)).join(' '), fill: 'none', stroke: '#10b981', 'stroke-width': 3}));
+                svg.appendChild(gEl('polyline', {points: D.map(d => xq(d.year) + ',' + yq(d.sess)).join(' '), fill: 'none', stroke: '#8b5cf6', 'stroke-width': 3}));
+                
+                D.forEach(d => { 
+                    const cp = gEl('circle', {cx: xq(d.year), cy: yq(d.pres), r: 4, fill: '#10b981'});
+                    bindTip(cp, 'vis025-wrapper', 'vis025-tooltip', () => '<strong>' + d.year + '</strong><br>' + T('Доклады', 'Presentations') + ': ' + d.pres);
+                    svg.appendChild(cp); 
+                    
+                    const cs = gEl('circle', {cx: xq(d.year), cy: yq(d.sess), r: 4, fill: '#8b5cf6'});
+                    bindTip(cs, 'vis025-wrapper', 'vis025-tooltip', () => '<strong>' + d.year + '</strong><br>' + T('Секции', 'Sessions') + ': ' + d.sess);
+                    svg.appendChild(cs);
+                });
+                
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+            function drawVIS026() {
+                const svg = document.getElementById('vis026-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 100};
+                const D = VIS026_DATA; if (!D.length) return;
+                const maxV = Math.max(...D.map(d => d.val));
+                const barH = (H - pad.t - pad.b) / D.length * 0.7;
+                const pitch = (H - pad.t - pad.b) / D.length;
+                
+                D.forEach((d, i) => {
+                    const y = pad.t + i * pitch;
+                    const w = (d.val / maxV) * (W - pad.l - pad.r);
+                    const rect = gEl('rect', {x: pad.l, y: y, width: w, height: barH, fill: '#ec4899', rx: 2});
+                    bindTip(rect, 'vis026-wrapper', 'vis026-tooltip', () => '<strong>' + d.conf + '</strong><br>' + d.val);
+                    svg.appendChild(rect);
+                    svg.appendChild(gText(pad.l - 10, y + barH/2 + 4, d.conf, 'end', 11, 'var(--muted)'));
+                    svg.appendChild(gText(pad.l + w + 10, y + barH/2 + 4, d.val, 'start', 11, 'var(--muted)'));
+                });
+            }
+
+            function drawVIS027() {
+                const svg = document.getElementById('vis027-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 200};
+                const D = VIS027_DATA; if (!D.length) return;
+                const maxV = Math.max(...D.map(d => d.val));
+                const barH = (H - pad.t - pad.b) / D.length * 0.7;
+                const pitch = (H - pad.t - pad.b) / D.length;
+                
+                D.forEach((d, i) => {
+                    const y = pad.t + i * pitch;
+                    const w = (d.val / maxV) * (W - pad.l - pad.r);
+                    const rect = gEl('rect', {x: pad.l, y: y, width: w, height: barH, fill: '#3b82f6', rx: 2});
+                    bindTip(rect, 'vis027-wrapper', 'vis027-tooltip', () => '<strong>' + d.theme + '</strong><br>' + d.val);
+                    svg.appendChild(rect);
+                    const tLabel = d.theme.length > 30 ? d.theme.substring(0, 27) + '...' : d.theme;
+                    svg.appendChild(gText(pad.l - 10, y + barH/2 + 4, tLabel, 'end', 11, 'var(--muted)'));
+                    svg.appendChild(gText(pad.l + w + 10, y + barH/2 + 4, d.val, 'start', 11, 'var(--muted)'));
+                });
+            }
+
+            function drawVIS028() {
+                const svg = document.getElementById('vis028-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 30, l: 150};
+                const D = VIS028_DATA; if (!D.length) return;
+                
+                const barH = (H - pad.t - pad.b) / D.length * 0.7;
+                const pitch = (H - pad.t - pad.b) / D.length;
+                const maxV = Math.max(...D.map(d => Object.values(d.periods).reduce((a,b)=>a+b,0)));
+                
+                D.forEach((d, i) => {
+                    const y = pad.t + i * pitch;
+                    svg.appendChild(gText(pad.l - 10, y + barH/2 + 4, d.gumilyov, 'end', 11, 'var(--muted)'));
+                    let currX = pad.l;
+                    const tot = Object.values(d.periods).reduce((a,b)=>a+b,0);
+                    const wTot = (tot / maxV) * (W - pad.l - pad.r);
+                    const rect = gEl('rect', {x: currX, y: y, width: wTot, height: barH, fill: '#f59e0b', rx: 2});
+                    bindTip(rect, 'vis028-wrapper', 'vis028-tooltip', () => '<strong>' + d.gumilyov + '</strong><br>' + tot);
+                    svg.appendChild(rect);
+                    svg.appendChild(gText(currX + wTot + 10, y + barH/2 + 4, tot, 'start', 11, 'var(--muted)'));
+                });
+            }
+
+            function drawVIS029() {
+                const svg = document.getElementById('vis029-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 50};
+                const D = VIS029_DATA; if (!D.length) return;
+                const years = D.map(d => d.year);
+                const span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                const maxV = Math.max(...D.map(d => d.avg)) + 10;
+                const yq = v => H - pad.b - v / maxV * (H - pad.t - pad.b);
+                
+                for (let v = 0; v <= maxV; v += 20) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v, 'end', 11)); }
+                years.forEach(y => { if (y % 2 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                
+                svg.appendChild(gEl('polyline', {points: D.map(d => xq(d.year) + ',' + yq(d.avg)).join(' '), fill: 'none', stroke: '#10b981', 'stroke-width': 3}));
+                D.forEach(d => { const c = gEl('circle', {cx: xq(d.year), cy: yq(d.avg), r: 4, fill: '#10b981'});
+                    bindTip(c, 'vis029-wrapper', 'vis029-tooltip', () => '<strong>' + d.year + '</strong><br>' + T('Символов', 'Characters') + ': ' + d.avg.toFixed(1));
+                    svg.appendChild(c); });
+                
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+                svg.appendChild(gEl('line', {x1: pad.l, y1: pad.t, x2: pad.l, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+            function drawVIS030() {
+                const svg = document.getElementById('vis030-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 30, l: 30};
+                const D = VIS030_DATA; if (!D) return;
+                
+                const cx1 = W/2 - 50, cx2 = W/2 + 50, cy = H/2;
+                const r = 100;
+                
+                svg.appendChild(gEl('circle', {cx: cx1, cy: cy, r: r, fill: '#3b82f6', 'fill-opacity': 0.5, stroke: '#3b82f6'}));
+                svg.appendChild(gEl('circle', {cx: cx2, cy: cy, r: r, fill: '#ef4444', 'fill-opacity': 0.5, stroke: '#ef4444'}));
+                
+                svg.appendChild(gText(cx1 - 40, cy, D.zograf_only, 'middle', 24, 'white'));
+                svg.appendChild(gText(cx2 + 40, cy, D.roerich_only, 'middle', 24, 'white'));
+                svg.appendChild(gText(W/2, cy, D.both, 'middle', 24, 'white'));
+                
+                svg.appendChild(gText(cx1 - 40, cy - r - 20, 'Только Зографские', 'middle', 14, 'var(--muted)'));
+                svg.appendChild(gText(cx2 + 40, cy - r - 20, 'Только Рериховские', 'middle', 14, 'var(--muted)'));
+                svg.appendChild(gText(W/2, cy + r + 30, 'Обе конференции (' + D.both + ')', 'middle', 14, 'var(--muted)'));
+            }
+
+
+
+
+            function drawVIS031() {
+                const svg = document.getElementById('vis031-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 30, l: 60};
+                const D = VIS031_DATA; if (!D.length) return;
+                
+                const minV = Math.min(...D.map(d => d.stats ? d.stats.min : 100)) - 5;
+                const maxV = Math.max(...D.map(d => d.stats ? d.stats.max : 0)) + 5;
+                const span = maxV - minV || 1;
+                const xq = v => pad.l + ((v - minV) / span) * (W - pad.l - pad.r);
+                
+                for(let v = Math.floor(minV/10)*10; v <= maxV; v+=10) {
+                    svg.appendChild(gEl('line', {x1: xq(v), y1: pad.t, x2: xq(v), y2: H - pad.b, stroke: 'rgba(255,255,255,0.05)'}));
+                    svg.appendChild(gText(xq(v), H - pad.b + 20, v, 'middle', 10, 'var(--muted)'));
+                }
+                
+                const pitch = (H - pad.t - pad.b) / D.length;
+                D.forEach((d, i) => {
+                    const y = pad.t + i * pitch + pitch/2;
+                    svg.appendChild(gText(pad.l - 10, y + 4, 'Level ' + d.level, 'end', 12, 'var(--muted)'));
+                    if(!d.stats) return;
+                    
+                    svg.appendChild(gEl('line', {x1: xq(d.stats.min), y1: y, x2: xq(d.stats.max), y2: y, stroke: '#f59e0b', 'stroke-width': 2}));
+                    svg.appendChild(gEl('rect', {x: xq(d.stats.q1), y: y - 15, width: xq(d.stats.q3) - xq(d.stats.q1), height: 30, fill: '#f59e0b', 'fill-opacity': 0.4, stroke: '#f59e0b'}));
+                    svg.appendChild(gEl('line', {x1: xq(d.stats.median), y1: y - 15, x2: xq(d.stats.median), y2: y + 15, stroke: 'white', 'stroke-width': 2}));
+                    
+                    const rect = gEl('rect', {x: xq(d.stats.min), y: y - 15, width: xq(d.stats.max) - xq(d.stats.min), height: 30, fill: 'transparent', cursor: 'pointer'});
+                    bindTip(rect, 'vis031-wrapper', 'vis031-tooltip', () => '<strong>G' + d.level + '</strong><br>Медиана: ' + d.stats.median + ' лет<br>Разброс: ' + d.stats.min + ' - ' + d.stats.max + ' лет<br>Докладов: ' + d.stats.count);
+                    svg.appendChild(rect);
+                });
+            }
+
+            function drawVIS032() {
+                const svg = document.getElementById('vis032-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 30, l: 200};
+                const D = VIS032_DATA; if (!D.length) return;
+                
+                const pitch = (H - pad.t - pad.b) / D.length;
+                const barH = pitch * 0.7;
+                
+                D.forEach((d, i) => {
+                    const y = pad.t + i * pitch;
+                    const tot = d.g1 + d.g2 + d.g3;
+                    if(tot === 0) return;
+                    
+                    const tLabel = d.theme.length > 25 ? d.theme.substring(0, 22) + '...' : d.theme;
+                    svg.appendChild(gText(pad.l - 10, y + barH/2 + 4, tLabel, 'end', 11, 'var(--muted)'));
+                    
+                    const w1 = (d.g1 / tot) * (W - pad.l - pad.r);
+                    const w2 = (d.g2 / tot) * (W - pad.l - pad.r);
+                    const w3 = (d.g3 / tot) * (W - pad.l - pad.r);
+                    
+                    const c1 = '#3b82f6', c2 = '#f59e0b', c3 = '#ef4444';
+                    
+                    if(w1 > 0) {
+                        const r1 = gEl('rect', {x: pad.l, y: y, width: w1, height: barH, fill: c1});
+                        bindTip(r1, 'vis032-wrapper', 'vis032-tooltip', () => '<strong>' + d.theme + '</strong><br>G1 (Микрокейс): ' + d.g1 + ' (' + Math.round(d.g1/tot*100) + '%)');
+                        svg.appendChild(r1);
+                    }
+                    if(w2 > 0) {
+                        const r2 = gEl('rect', {x: pad.l + w1, y: y, width: w2, height: barH, fill: c2});
+                        bindTip(r2, 'vis032-wrapper', 'vis032-tooltip', () => '<strong>' + d.theme + '</strong><br>G2 (Регион): ' + d.g2 + ' (' + Math.round(d.g2/tot*100) + '%)');
+                        svg.appendChild(r2);
+                    }
+                    if(w3 > 0) {
+                        const r3 = gEl('rect', {x: pad.l + w1 + w2, y: y, width: w3, height: barH, fill: c3});
+                        bindTip(r3, 'vis032-wrapper', 'vis032-tooltip', () => '<strong>' + d.theme + '</strong><br>G3 (Глобал): ' + d.g3 + ' (' + Math.round(d.g3/tot*100) + '%)');
+                        svg.appendChild(r3);
+                    }
+                });
+            }
+
+            function drawVIS033() {
+                const svg = document.getElementById('vis033-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 200, pad = {t: 30, r: 30, b: 30, l: 150};
+                const D = VIS033_DATA; if (!D.length) return;
+                
+                const pitch = (H - pad.t - pad.b) / D.length;
+                const barH = pitch * 0.7;
+                
+                D.forEach((d, i) => {
+                    const y = pad.t + i * pitch;
+                    const tot = d.g1 + d.g2 + d.g3;
+                    if(tot === 0) return;
+                    
+                    svg.appendChild(gText(pad.l - 10, y + barH/2 + 4, d.group, 'end', 12, 'var(--muted)'));
+                    
+                    const w1 = (d.g1 / tot) * (W - pad.l - pad.r);
+                    const w2 = (d.g2 / tot) * (W - pad.l - pad.r);
+                    const w3 = (d.g3 / tot) * (W - pad.l - pad.r);
+                    
+                    const c1 = '#3b82f6', c2 = '#f59e0b', c3 = '#ef4444';
+                    
+                    if(w1 > 0) {
+                        const r1 = gEl('rect', {x: pad.l, y: y, width: w1, height: barH, fill: c1});
+                        bindTip(r1, 'vis033-wrapper', 'vis033-tooltip', () => '<strong>' + d.group + '</strong><br>G1: ' + Math.round(d.g1/tot*100) + '%');
+                        svg.appendChild(r1);
+                    }
+                    if(w2 > 0) {
+                        const r2 = gEl('rect', {x: pad.l + w1, y: y, width: w2, height: barH, fill: c2});
+                        bindTip(r2, 'vis033-wrapper', 'vis033-tooltip', () => '<strong>' + d.group + '</strong><br>G2: ' + Math.round(d.g2/tot*100) + '%');
+                        svg.appendChild(r2);
+                    }
+                    if(w3 > 0) {
+                        const r3 = gEl('rect', {x: pad.l + w1 + w2, y: y, width: w3, height: barH, fill: c3});
+                        bindTip(r3, 'vis033-wrapper', 'vis033-tooltip', () => '<strong>' + d.group + '</strong><br>G3: ' + Math.round(d.g3/tot*100) + '%');
+                        svg.appendChild(r3);
+                    }
+                });
+            }
+
+            function drawVIS034() {
+                const svg = document.getElementById('vis034-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 200, pad = {t: 30, r: 30, b: 30, l: 150};
+                const D = VIS034_DATA; if (!D.length) return;
+                
+                const pitch = (H - pad.t - pad.b) / D.length;
+                const barH = pitch * 0.7;
+                
+                D.forEach((d, i) => {
+                    const y = pad.t + i * pitch;
+                    const tot = d.g1 + d.g2 + d.g3;
+                    if(tot === 0) return;
+                    
+                    svg.appendChild(gText(pad.l - 10, y + barH/2 + 4, d.group, 'end', 12, 'var(--muted)'));
+                    
+                    const w1 = (d.g1 / tot) * (W - pad.l - pad.r);
+                    const w2 = (d.g2 / tot) * (W - pad.l - pad.r);
+                    const w3 = (d.g3 / tot) * (W - pad.l - pad.r);
+                    
+                    const c1 = '#3b82f6', c2 = '#f59e0b', c3 = '#ef4444';
+                    
+                    if(w1 > 0) {
+                        const r1 = gEl('rect', {x: pad.l, y: y, width: w1, height: barH, fill: c1});
+                        bindTip(r1, 'vis034-wrapper', 'vis034-tooltip', () => '<strong>' + d.group + '</strong><br>G1: ' + Math.round(d.g1/tot*100) + '%');
+                        svg.appendChild(r1);
+                    }
+                    if(w2 > 0) {
+                        const r2 = gEl('rect', {x: pad.l + w1, y: y, width: w2, height: barH, fill: c2});
+                        bindTip(r2, 'vis034-wrapper', 'vis034-tooltip', () => '<strong>' + d.group + '</strong><br>G2: ' + Math.round(d.g2/tot*100) + '%');
+                        svg.appendChild(r2);
+                    }
+                    if(w3 > 0) {
+                        const r3 = gEl('rect', {x: pad.l + w1 + w2, y: y, width: w3, height: barH, fill: c3});
+                        bindTip(r3, 'vis034-wrapper', 'vis034-tooltip', () => '<strong>' + d.group + '</strong><br>G3: ' + Math.round(d.g3/tot*100) + '%');
+                        svg.appendChild(r3);
+                    }
+                });
+            }
+
+
+
+
+            function drawVIS035() {
+                const svg = document.getElementById('vis035-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 50};
+                const D = VIS035_DATA; if (!D.length) return;
+                const years = D.map(d => d.year);
+                const span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                const maxV = Math.max(...D.map(d => d.avg)) + 2;
+                const minV = Math.max(0, Math.min(...D.map(d => d.avg)) - 2);
+                const yspan = maxV - minV || 1;
+                const yq = v => H - pad.b - ((v - minV) / yspan) * (H - pad.t - pad.b);
+                
+                for (let v = Math.floor(minV); v <= maxV; v += 1) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v, 'end', 11)); }
+                years.forEach(y => { if (y % 2 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                
+                svg.appendChild(gEl('polyline', {points: D.map(d => xq(d.year) + ',' + yq(d.avg)).join(' '), fill: 'none', stroke: '#a855f7', 'stroke-width': 3}));
+                D.forEach(d => { const c = gEl('circle', {cx: xq(d.year), cy: yq(d.avg), r: 4, fill: '#a855f7'});
+                    bindTip(c, 'vis035-wrapper', 'vis035-tooltip', () => '<strong>' + d.year + '</strong><br>' + T('Слов', 'Words') + ': ' + d.avg.toFixed(1));
+                    svg.appendChild(c); });
+                
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+            function drawVIS036() {
+                const svg = document.getElementById('vis036-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 50};
+                const D = VIS036_DATA; if (!D.length) return;
+                const years = D.map(d => d.year);
+                const span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                const maxV = Math.max(...D.map(d => d.ratio)) + 5;
+                const yspan = maxV || 1;
+                const yq = v => H - pad.b - (v / yspan) * (H - pad.t - pad.b);
+                
+                for (let v = 0; v <= maxV; v += 10) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v + '%', 'end', 11)); }
+                years.forEach(y => { if (y % 2 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                
+                svg.appendChild(gEl('polyline', {points: D.map(d => xq(d.year) + ',' + yq(d.ratio)).join(' '), fill: 'none', stroke: '#ec4899', 'stroke-width': 3}));
+                D.forEach(d => { const c = gEl('circle', {cx: xq(d.year), cy: yq(d.ratio), r: 4, fill: '#ec4899'});
+                    bindTip(c, 'vis036-wrapper', 'vis036-tooltip', () => '<strong>' + d.year + '</strong><br>' + T('С двоеточием', 'With colon') + ': ' + d.ratio.toFixed(1) + '%');
+                    svg.appendChild(c); });
+                
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+            function drawVIS037() {
+                const svg = document.getElementById('vis037-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 200, pad = {t: 30, r: 30, b: 30, l: 150};
+                const D = VIS037_DATA; if (!D.length) return;
+                
+                const pitch = (H - pad.t - pad.b) / D.length;
+                const barH = pitch * 0.7;
+                
+                D.forEach((d, i) => {
+                    const y = pad.t + i * pitch;
+                    const tot = d.g1 + d.g2 + d.g3;
+                    if(tot === 0) return;
+                    
+                    svg.appendChild(gText(pad.l - 10, y + barH/2 + 4, d.group, 'end', 12, 'var(--muted)'));
+                    
+                    const w1 = (d.g1 / tot) * (W - pad.l - pad.r);
+                    const w2 = (d.g2 / tot) * (W - pad.l - pad.r);
+                    const w3 = (d.g3 / tot) * (W - pad.l - pad.r);
+                    
+                    const c1 = '#3b82f6', c2 = '#f59e0b', c3 = '#ef4444';
+                    
+                    if(w1 > 0) {
+                        const r1 = gEl('rect', {x: pad.l, y: y, width: w1, height: barH, fill: c1});
+                        bindTip(r1, 'vis037-wrapper', 'vis037-tooltip', () => '<strong>' + d.group + '</strong><br>G1: ' + Math.round(d.g1/tot*100) + '%');
+                        svg.appendChild(r1);
+                    }
+                    if(w2 > 0) {
+                        const r2 = gEl('rect', {x: pad.l + w1, y: y, width: w2, height: barH, fill: c2});
+                        bindTip(r2, 'vis037-wrapper', 'vis037-tooltip', () => '<strong>' + d.group + '</strong><br>G2: ' + Math.round(d.g2/tot*100) + '%');
+                        svg.appendChild(r2);
+                    }
+                    if(w3 > 0) {
+                        const r3 = gEl('rect', {x: pad.l + w1 + w2, y: y, width: w3, height: barH, fill: c3});
+                        bindTip(r3, 'vis037-wrapper', 'vis037-tooltip', () => '<strong>' + d.group + '</strong><br>G3: ' + Math.round(d.g3/tot*100) + '%');
+                        svg.appendChild(r3);
+                    }
+                });
+            }
+
+
+
+
+            function drawVIS038() {
+                const svg = document.getElementById('vis038-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 50, l: 50};
+                const D = VIS038_DATA; if (!D.length) return;
+                const years = D.map(d => d.year);
+                const span = years[years.length - 1] - years[0] || 1;
+                const xq = y => pad.l + (y - years[0]) / span * (W - pad.l - pad.r);
+                const maxV = Math.max(...D.map(d => d.total));
+                const yq = v => H - pad.b - (v / maxV) * (H - pad.t - pad.b);
+                
+                for (let v = 0; v <= maxV; v += 20) { const yy = yq(v); svg.appendChild(gEl('line', {x1: pad.l, y1: yy, x2: W - pad.r, y2: yy, stroke: 'rgba(255,255,255,0.06)'})); svg.appendChild(gText(pad.l - 10, yy + 4, v, 'end', 11)); }
+                years.forEach(y => { if (y % 2 === 0 || y === years[0]) svg.appendChild(gText(xq(y), H - pad.b + 20, y, 'middle', 10)); });
+                
+                const barW = (W - pad.l - pad.r) / D.length * 0.6;
+                D.forEach(d => { 
+                    const x = xq(d.year) - barW/2;
+                    
+                    const hTotal = (d.total / maxV) * (H - pad.t - pad.b);
+                    const rectTotal = gEl('rect', {x: x, y: H - pad.b - hTotal, width: barW, height: hTotal, fill: '#3b82f6', 'fill-opacity': 0.3});
+                    
+                    const hVideo = (d.video / maxV) * (H - pad.t - pad.b);
+                    const rectVideo = gEl('rect', {x: x, y: H - pad.b - hVideo, width: barW, height: hVideo, fill: '#ef4444'});
+                    
+                    bindTip(rectTotal, 'vis038-wrapper', 'vis038-tooltip', () => '<strong>' + d.year + '</strong><br>Всего докладов: ' + d.total + '<br>На видео: ' + d.video + ' (' + Math.round(d.video/d.total*100) + '%)');
+                    
+                    svg.appendChild(rectTotal); 
+                    if(d.video > 0) svg.appendChild(rectVideo);
+                });
+                
+                svg.appendChild(gEl('line', {x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, stroke: 'rgba(255,255,255,0.2)'}));
+            }
+
+            function drawVIS039() {
+                const svg = document.getElementById('vis039-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 200, pad = {t: 30, r: 30, b: 30, l: 150};
+                const D = VIS039_DATA; if (!D.length) return;
+                
+                const pitch = (H - pad.t - pad.b) / D.length;
+                const barH = pitch * 0.7;
+                
+                D.forEach((d, i) => {
+                    const y = pad.t + i * pitch;
+                    const tot = d.g1 + d.g2 + d.g3;
+                    if(tot === 0) return;
+                    
+                    svg.appendChild(gText(pad.l - 10, y + barH/2 + 4, d.group, 'end', 12, 'var(--muted)'));
+                    
+                    const w1 = (d.g1 / tot) * (W - pad.l - pad.r);
+                    const w2 = (d.g2 / tot) * (W - pad.l - pad.r);
+                    const w3 = (d.g3 / tot) * (W - pad.l - pad.r);
+                    
+                    const c1 = '#3b82f6', c2 = '#f59e0b', c3 = '#ef4444';
+                    
+                    if(w1 > 0) {
+                        const r1 = gEl('rect', {x: pad.l, y: y, width: w1, height: barH, fill: c1});
+                        bindTip(r1, 'vis039-wrapper', 'vis039-tooltip', () => '<strong>' + d.group + '</strong><br>G1: ' + Math.round(d.g1/tot*100) + '% (' + d.g1 + ')');
+                        svg.appendChild(r1);
+                    }
+                    if(w2 > 0) {
+                        const r2 = gEl('rect', {x: pad.l + w1, y: y, width: w2, height: barH, fill: c2});
+                        bindTip(r2, 'vis039-wrapper', 'vis039-tooltip', () => '<strong>' + d.group + '</strong><br>G2: ' + Math.round(d.g2/tot*100) + '% (' + d.g2 + ')');
+                        svg.appendChild(r2);
+                    }
+                    if(w3 > 0) {
+                        const r3 = gEl('rect', {x: pad.l + w1 + w2, y: y, width: w3, height: barH, fill: c3});
+                        bindTip(r3, 'vis039-wrapper', 'vis039-tooltip', () => '<strong>' + d.group + '</strong><br>G3: ' + Math.round(d.g3/tot*100) + '% (' + d.g3 + ')');
+                        svg.appendChild(r3);
+                    }
+                });
+            }
+
+            function drawVIS040() {
+                const svg = document.getElementById('vis040-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 200, pad = {t: 30, r: 30, b: 30, l: 150};
+                const D = VIS040_DATA; if (!D.length) return;
+                
+                const pitch = (H - pad.t - pad.b) / D.length;
+                const barH = pitch * 0.7;
+                
+                D.forEach((d, i) => {
+                    const y = pad.t + i * pitch;
+                    const tot = d.video + d.no_video;
+                    if(tot === 0) return;
+                    
+                    svg.appendChild(gText(pad.l - 10, y + barH/2 + 4, d.group, 'end', 12, 'var(--muted)'));
+                    
+                    const w1 = (d.video / tot) * (W - pad.l - pad.r);
+                    const w2 = (d.no_video / tot) * (W - pad.l - pad.r);
+                    
+                    const c1 = '#ef4444', c2 = '#3b82f6';
+                    
+                    if(w1 > 0) {
+                        const r1 = gEl('rect', {x: pad.l, y: y, width: w1, height: barH, fill: c1});
+                        bindTip(r1, 'vis040-wrapper', 'vis040-tooltip', () => '<strong>' + d.group + '</strong><br>Видео: ' + Math.round(d.video/tot*100) + '% (' + d.video + ')');
+                        svg.appendChild(r1);
+                    }
+                    if(w2 > 0) {
+                        const r2 = gEl('rect', {x: pad.l + w1, y: y, width: w2, height: barH, fill: c2, 'fill-opacity': 0.3});
+                        bindTip(r2, 'vis040-wrapper', 'vis040-tooltip', () => '<strong>' + d.group + '</strong><br>Без видео: ' + Math.round(d.no_video/tot*100) + '% (' + d.no_video + ')');
+                        svg.appendChild(r2);
+                    }
+                });
+            }
+
+
+
+
+            function drawVIS041() {
+                const svg = document.getElementById('vis041-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 360, pad = {t: 30, r: 30, b: 30, l: 200};
+                const D = VIS041_DATA; if (!D.length) return;
+                
+                const pitch = (H - pad.t - pad.b) / D.length;
+                const barH = pitch * 0.7;
+                
+                D.forEach((d, i) => {
+                    const y = pad.t + i * pitch;
+                    const tot = d.newbies + d.repeaters;
+                    if(tot === 0) return;
+                    
+                    const tLabel = d.theme.length > 25 ? d.theme.substring(0, 22) + '...' : d.theme;
+                    svg.appendChild(gText(pad.l - 10, y + barH/2 + 4, tLabel, 'end', 11, 'var(--muted)'));
+                    
+                    const w1 = (d.newbies / tot) * (W - pad.l - pad.r);
+                    const w2 = (d.repeaters / tot) * (W - pad.l - pad.r);
+                    
+                    const c1 = '#f59e0b', c2 = '#3b82f6';
+                    
+                    if(w1 > 0) {
+                        const r1 = gEl('rect', {x: pad.l, y: y, width: w1, height: barH, fill: c1});
+                        bindTip(r1, 'vis041-wrapper', 'vis041-tooltip', () => '<strong>' + d.theme + '</strong><br>Новички (дебют): ' + d.newbies + ' (' + Math.round(d.newbies/tot*100) + '%)');
+                        svg.appendChild(r1);
+                    }
+                    if(w2 > 0) {
+                        const r2 = gEl('rect', {x: pad.l + w1, y: y, width: w2, height: barH, fill: c2});
+                        bindTip(r2, 'vis041-wrapper', 'vis041-tooltip', () => '<strong>' + d.theme + '</strong><br>Старожилы: ' + d.repeaters + ' (' + Math.round(d.repeaters/tot*100) + '%)');
+                        svg.appendChild(r2);
+                    }
+                });
+            }
+
+            function drawVIS042() {
+                const svg = document.getElementById('vis042-svg'); if (!svg) return; svg.innerHTML = '';
+                const W = 800, H = 200, pad = {t: 30, r: 30, b: 30, l: 150};
+                const D = VIS042_DATA; if (!D.length) return;
+                
+                const pitch = (H - pad.t - pad.b) / D.length;
+                const barH = pitch * 0.5;
+                
+                D.forEach((d, i) => {
+                    const y = pad.t + i * pitch;
+                    svg.appendChild(gText(pad.l - 10, y + barH/2 + 4, d.venue, 'end', 12, 'var(--muted)'));
+                    
+                    const w1 = (d.city_only / 100) * (W - pad.l - pad.r);
+                    const w2 = (d.institution / 100) * (W - pad.l - pad.r);
+                    
+                    const c1 = '#8b5cf6', c2 = '#10b981';
+                    
+                    if(w1 > 0) {
+                        const r1 = gEl('rect', {x: pad.l, y: y, width: w1, height: barH, fill: c1});
+                        bindTip(r1, 'vis042-wrapper', 'vis042-tooltip', () => '<strong>' + d.venue + '</strong><br>Только город: ' + d.city_only + '%');
+                        svg.appendChild(r1);
+                        svg.appendChild(gText(pad.l + w1/2, y + barH/2 + 4, d.city_only + '%', 'middle', 11, 'white'));
+                    }
+                    if(w2 > 0) {
+                        const r2 = gEl('rect', {x: pad.l + w1, y: y, width: w2, height: barH, fill: c2});
+                        bindTip(r2, 'vis042-wrapper', 'vis042-tooltip', () => '<strong>' + d.venue + '</strong><br>Учреждение: ' + d.institution + '%');
+                        svg.appendChild(r2);
+                        svg.appendChild(gText(pad.l + w1 + w2/2, y + barH/2 + 4, d.institution + '%', 'middle', 11, 'white'));
+                    }
+                });
+            }
+
+
+            function drawGallery() {
+                const fns = [drawDemography, drawSurvival, drawNewcomer, drawTreemap, drawGumilyov, drawKeywordDiv, drawClosedness, drawOnline, drawVIS016, drawVIS018, drawVIS019, drawVIS020, drawVIS021, drawVIS022, drawVIS023, drawVIS024, drawVIS025, drawVIS026, drawVIS027, drawVIS028, drawVIS029, drawVIS030, drawVIS031, drawVIS032, drawVIS033, drawVIS034, drawVIS035, drawVIS036, drawVIS037, drawVIS038, drawVIS039, drawVIS040, drawVIS041, drawVIS042];
+                fns.forEach(fn => { try { fn(); } catch (e) { console.error('gallery viz error', e); } });
+            }
+        </script>
+    

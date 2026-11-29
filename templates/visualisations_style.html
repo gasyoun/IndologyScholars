@@ -1,0 +1,189 @@
+
+        <style>
+            .lang-toggle-container {
+                display: flex;
+                justify-content: flex-end;
+                margin-bottom: 1.2rem;
+            }
+            #lang-toggle-btn {
+                background: rgba(255, 255, 255, 0.08);
+                color: #fff;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                padding: 0.4rem 0.9rem;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 0.88rem;
+                transition: all 0.2s ease;
+            }
+            #lang-toggle-btn:hover {
+                background: var(--accent);
+                border-color: var(--accent);
+            }
+            .viz-showcase-section {
+                margin-bottom: 3.5rem;
+                background: rgba(255, 255, 255, 0.02);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                border-radius: 12px;
+                padding: 2rem;
+            }
+            .viz-showcase-section h2 {
+                margin-top: 0;
+                display: flex;
+                align-items: center;
+                gap: 0.8rem;
+            }
+            .viz-id-badge {
+                font-family: monospace;
+                font-size: 0.82rem;
+                background: var(--accent);
+                color: #fff;
+                padding: 0.2rem 0.5rem;
+                border-radius: 4px;
+            }
+            .scatter-grid-line {
+                stroke: rgba(255, 255, 255, 0.05);
+                stroke-dasharray: 2 2;
+            }
+            .scatter-diagonal {
+                stroke: var(--accent2);
+                stroke-dasharray: 4 4;
+                stroke-width: 1.5;
+                opacity: 0.6;
+            }
+            .scatter-axis {
+                stroke: rgba(255, 255, 255, 0.2);
+            }
+            .scatter-dot {
+                cursor: pointer;
+                transform-box: fill-box;
+                transform-origin: center;
+                transition: transform 0.15s ease-out;
+            }
+            .scatter-dot:hover {
+                transform: scale(1.4);
+                stroke: #fff;
+                stroke-width: 1.5px;
+            }
+            .legend-container {
+                display: flex;
+                gap: 1.5rem;
+                margin-top: 1rem;
+                flex-wrap: wrap;
+            }
+            .legend-item {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.85rem;
+                color: var(--muted);
+            }
+            .legend-color {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+            }
+            #scatter-tooltip {
+                position: absolute;
+                background: rgba(18, 18, 24, 0.95);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                border-radius: 8px;
+                padding: 0.8rem 1rem;
+                font-size: 0.85rem;
+                color: #fff;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.15s ease;
+                z-index: 1000;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(4px);
+                max-width: 280px;
+                line-height: 1.4;
+            }
+            .viz-toc {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                margin-bottom: 2.5rem;
+                background: rgba(255, 255, 255, 0.01);
+                border: 1px solid rgba(255, 255, 255, 0.03);
+                border-radius: 8px;
+                padding: 1rem;
+            }
+            .viz-toc-item {
+                display: flex;
+                align-items: center;
+                gap: 0.8rem;
+                text-decoration: none;
+                color: var(--text);
+                font-size: 0.95rem;
+                transition: color 0.2s ease;
+            }
+            .viz-toc-item:hover {
+                color: var(--accent);
+            }
+            .viz-toc-item span {
+                font-family: monospace;
+                font-size: 0.8rem;
+                color: var(--muted);
+            }
+            .placeholder-viz {
+                background: rgba(0, 0, 0, 0.3);
+                border: 1px dashed rgba(255, 255, 255, 0.15);
+                border-radius: 8px;
+                padding: 3rem 1.5rem;
+                text-align: center;
+                color: var(--muted);
+                font-size: 0.92rem;
+                margin-top: 1rem;
+            }
+            .opacity-controls {
+                display: flex;
+                gap: 0.5rem;
+                margin-bottom: 1rem;
+                flex-wrap: wrap;
+            }
+            .opacity-toggle-btn {
+                background: rgba(255, 255, 255, 0.05);
+                color: var(--muted);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 0.35rem 0.8rem;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 0.85rem;
+                transition: all 0.2s ease;
+            }
+            .opacity-toggle-btn.active {
+                background: var(--accent);
+                color: #fff;
+                border-color: var(--accent);
+            }
+            .opacity-toggle-btn:hover:not(.active) {
+                background: rgba(255, 255, 255, 0.1);
+                color: #fff;
+            }
+            #opacity-tooltip {
+                position: absolute;
+                background: rgba(18, 18, 24, 0.95);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                border-radius: 8px;
+                padding: 0.8rem 1rem;
+                font-size: 0.85rem;
+                color: #fff;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.15s ease;
+                z-index: 1000;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(4px);
+                max-width: 280px;
+                line-height: 1.4;
+            }
+            .opacity-bar {
+                cursor: pointer;
+                transition: opacity 0.2s;
+            }
+            .opacity-bar:hover {
+                opacity: 0.85;
+            }
+        </style>
+    

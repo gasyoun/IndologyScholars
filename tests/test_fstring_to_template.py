@@ -99,5 +99,46 @@ def test_census_counts_physical_source_lines():
     long_body = "<p>line</p>\n" * 49 + "<p>last</p>"  # real newlines inside the literal
     source = f'body = f"""{{x}}{long_body}"""\nshort = f"<b>{{x}}</b>"\n'
     rows = f2t.fstring_census(source)
-    assert [r["span"] for r in rows] == [50]
+    assert [(r["kind"], r["span"]) for r in rows] == [("f-string", 50)]
     assert rows[0]["interpolations"] == 1 and rows[0]["trailing_nl"] is False
+
+
+_LINES = ["<p>line " + str(i) + ("}</p>" if i % 7 == 0 else "</p>") for i in range(1, 44)]
+LONG_CONST = "\n".join(_LINES) + "\n<p>last</p>"  # 44 lines; every 7th carries a stray `}`
+
+
+def _convert_const(source):
+    tree = ast.parse(source)
+    node = next(n for n, _ in f2t.iter_constants(tree))
+    return f2t.convert(source, node, NAME)
+
+
+def test_plain_constant_keeps_a_stray_close_brace_and_its_value():
+    source = 'js = """<h1>T</h1>""" + data + """' + LONG_CONST + '"""'
+    new_source, template = _convert_const(source)
+    assert template == LONG_CONST  # a stray `}` is text for Jinja: kept, not refused
+    assert new_source == "js = \"\"\"<h1>T</h1>\"\"\" + data + _JINJA_ENV.get_template('%s').render()" % NAME
+    env = jinja2.Environment(loader=jinja2.DictLoader({NAME: template}), autoescape=True)
+    original, converted = {"data": "x"}, {"data": "x", "_JINJA_ENV": env}
+    exec(source, original)
+    exec(new_source, converted)
+    assert converted["js"] == original["js"]
+
+
+def test_plain_constant_with_an_open_expression_is_refused():
+    source = 'js = """' + LONG_CONST + '{{ value }}"""'
+    with pytest.raises(f2t.Refused, match="Jinja delimiter"):
+        _convert_const(source)
+
+
+def test_a_docstring_is_never_a_template():
+    source = 'def page():\n    """' + LONG_CONST + '"""\n    return 1\n'
+    assert [n for n, _ in f2t.iter_constants(ast.parse(source))] == []
+    with pytest.raises(SystemExit, match="no unique plain string constant"):
+        f2t.select_node(ast.parse(source), source, const_at=2)
+
+
+def test_census_lists_plain_constants_too():
+    source = 'js = """' + LONG_CONST + '"""\n'
+    rows = f2t.fstring_census(source)
+    assert [(r["kind"], r["span"], r["interpolations"]) for r in rows] == [("const", 44, 0)]
