@@ -1,0 +1,115 @@
+
+        <div class="lang-toggle-container">
+            <button id="lang-toggle-btn" onclick="toggleLanguage()">English</button>
+        </div>
+
+        <header>
+            <h1 class="bilingual-text" data-ru="Главные выводы статьи" data-en="Key Findings of the Article">Главные выводы статьи</h1>
+            <p class="bilingual-text" data-ru="Эта страница переводит последнюю версию статьи из режима доказательства в режим чтения сайта: что означают базовые числа архива и куда на сайте идти, чтобы проверить каждый вывод." data-en="This page translates the latest version of the article from proof mode to site reading mode: what the basic numbers of the archive mean and where to go on the site to verify each conclusion.">Эта страница переводит последнюю версию статьи из режима доказательства в режим чтения сайта: что означают базовые числа архива и куда на сайте идти, чтобы проверить каждый вывод.</p>
+        </header>
+
+        <aside class="caveat-block" role="note" aria-label="Article corpus pause">
+            <strong class="bilingual-text" data-ru="Корпус и статья пересчитаны" data-en="Corpus & Article Recalculated">Корпус и статья пересчитаны</strong>
+            <p class="bilingual-text" data-ru="Показатели статьи рассчитаны для текущего расширенного каталога: {{ v000|safe }} ученых, {{ v001|safe }} уникальных докладов и {{ v002|safe }} авторских участий. Классификация масштаба аргумента выполнена по всем докладам и повторно проверена для предварительных L2/L3." data-en="Article metrics are computed for the current expanded catalog: {{ v003|safe }} scholars, {{ v004|safe }} unique presentations, and {{ v005|safe }} author participations. Argument scale classification is applied to all papers and re-verified for preliminary L2/L3.">Показатели статьи рассчитаны для текущего расширенного каталога: {{ v006|safe }} ученых, {{ v007|safe }} уникальных докладов и {{ v008|safe }} авторских участий. Классификация масштаба аргумента выполнена по всем докладам и повторно проверена для предварительных L2/L3.</p>
+        </aside>
+
+        {{ v009|safe }}
+
+        <!-- Interactive Cross-Cohort Orbit Scatter Plot -->
+        <section class="orbit-scatter-card">
+            <h2 class="bilingual-text" data-ru="Орбита перекрёстной когорты (Зограф × Рерих)" data-en="Cross-Cohort Orbit Scatter (Zograf × Roerich)">Орбита перекрёстной когорты (Зограф × Рерих)</h2>
+            <p class="bilingual-text" style="color:var(--muted); font-size:0.9rem;" data-ru="Каждая точка представляет исследователя. Смещение от пунктирной диагонали показывает баланс его активности между двумя площадками. Масштабируйте/наведите мышь для деталей, нажмите для перехода в профиль." data-en="Each dot represents a researcher. The offset from the dashed diagonal indicates their activity balance between the two venues. Hover for details, click to visit their profile.">Каждая точка представляет исследователя. Смещение от пунктирной диагонали показывает баланс его активности между двумя площадками. Масштабируйте/наведите мышь для деталей, нажмите для перехода в профиль.</p>
+            
+            <div id="scatter-chart-wrapper" style="position:relative; width:100%; overflow:hidden;">
+                <!-- Responsive SVG Plot -->
+                <svg id="scatter-svg" viewBox="0 0 800 480" style="width:100%; height:auto; background:rgba(0,0,0,0.15); border-radius:8px;"></svg>
+                <div id="scatter-tooltip"></div>
+            </div>
+
+            <div class="legend-container">
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#ff7b00;"></span>
+                    <span class="bilingual-text" data-ru="Участвовал в обоих (Мост)" data-en="Attended both (Bridge)">Участвовал в обоих (Мост)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#2b82c9;"></span>
+                    <span class="bilingual-text" data-ru="Только Зографские чтения" data-en="Zograf Readings only">Только Зографские чтения</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#b83280;"></span>
+                    <span class="bilingual-text" data-ru="Только Рериховские чтения" data-en="Roerich Readings only">Только Рериховские чтения</span>
+                </div>
+            </div>
+
+            <aside class="caveat-block" role="note" style="margin-top: 1.2rem; border-left: 3px solid var(--accent2); background: rgba(255,255,255,0.01);">
+                <strong class="bilingual-text" data-ru="Источниковедческая оговорка" data-en="Source Caveat">Источниковедческая оговорка</strong>
+                <p class="bilingual-text" data-ru="Этот график показывает распределение докладов исключительно на основе официально опубликованных программ. Наблюдаемый баланс является медийным фактом программы, а не полной академической биографией." data-en="This scatter plot depicts the distribution of presentations solely based on officially published program metadata. The observed balance is a structural fact of the programs, not a complete scholarly biography.">Этот график показывает распределение докладов исключительно на основе официально опубликованных программ. Наблюдаемый баланс является медийным фактом программы, а не полной академической биографией.</p>
+            </aside>
+        </section>
+
+        <h2 class="bilingual-text" data-ru="Сначала после сверки чисел" data-en="First, After Number Verification">Сначала после сверки чисел</h2>
+        <section class="grid">
+            {{ v010|safe }}
+        </section>
+
+        <h2 class="bilingual-text" data-ru="Остальные 9 визуальных гипотез" data-en="The Other 9 Visual Hypotheses">Остальные 9 визуальных гипотез</h2>
+        <section class="grid">
+            {{ v011|safe }}
+        </section>
+
+        <h2 class="bilingual-text" data-ru="Как читать эти числа" data-en="How to Read These Numbers">Как читать эти числа</h2>
+        <section class="list">
+            <article class="talk">
+                <strong class="bilingual-text" data-ru="Не превращать компактность в обвинение" data-en="Do Not Turn Compactness Into Blame">Не превращать компактность в обвинение</strong>
+                <div class="meta bilingual-text" data-ru="Программы показывают публичный итог отбора, но не заявки, отказы и внутренние решения. Поэтому статья говорит о наблюдаемой компактности, возвращаемости и проницаемости, а не о доказанной закрытости." data-en="Programs show the public outcome of selection, not applications, rejections, or internal decisions. Therefore, the article refers to observed compactness, retention, and permeability, rather than proven exclusiveness.">Программы показывают публичный итог отбора, но не заявки, отказы и внутренние решения. Поэтому статья говорит о наблюдаемой компактности, возвращаемости и проницаемости, а не о доказанной закрытости.</div>
+            </article>
+            <article class="talk">
+                <strong class="bilingual-text" data-ru="Не читать город как биографию" data-en="Do Not Read City as Biography">Не читать город как биографию</strong>
+                <div class="meta bilingual-text" data-ru="Зографский формат часто дает город, а не учреждение. Региональный или периферийный маркер - начало вопроса о траектории участника, а не готовый ответ о его месте работы." data-en="The Zograf format frequently cites the city rather than the institution. A regional or peripheral marker is the beginning of a question about a participant's trajectory, not a ready answer about their employment.">Не читать город как биографию</div>
+            </article>
+            <article class="talk">
+                <strong class="bilingual-text" data-ru="Не считать микрокейс слабостью" data-en="Do Not Deem Micro-Case a Weakness">Не считать микрокейс слабостью</strong>
+                <div class="meta bilingual-text" data-ru="Для филологической, текстологической и историко-религиоведческой работы микрокейс часто является основной формой надежной аргументации. Неожиданность не в его наличии, а в почти полном отсутствии публичного жанра больших синтезов." data-en="For philological, textual, and historical-religious research, a micro-case is often the primary form of sound argument. The surprise is not its presence, but the near-total absence of a public genre of broad syntheses.">Для филологической, текстологической и историко-религиоведческой работы микрокейс часто является основной формой надежной аргументации. Неожиданность не в его наличии, а в почти полном отсутствии публичного жанра больших синтезов.</div>
+            </article>
+        </section>
+
+        <h2 class="bilingual-text" data-ru="Проверить на сайте" data-en="Verify on the Site">Проверить на сайте</h2>
+        <section class="link-block">
+            <strong class="bilingual-text" data-ru="Входы в данные" data-en="Data Gateways">Входы в данные</strong>
+            <div class="chip-list">
+                <a class="chip bilingual-text" href="../findings/visualisations.html" data-ru="Интерактивные визуализации" data-en="Interactive Visualizations">Интерактивные визуализации</a>
+                <a class="chip bilingual-text" href="../gumilyov/" data-ru="Шкала Гумилева" data-en="Gumilyov Scale">Шкала Гумилева</a>
+                <a class="chip bilingual-text" href="../generations/" data-ru="Поколения" data-en="Generations">Поколения</a>
+                <a class="chip bilingual-text" href="../videos/" data-ru="Видеоархив" data-en="Video Archive">Видеоархив</a>
+                <a class="chip bilingual-text" href="../conferences/" data-ru="Годы и программы" data-en="Years & Programs">Годы и программы</a>
+                <a class="chip bilingual-text" href="../themes/" data-ru="Тематические рубрики" data-en="Themes">Тематические рубрики</a>
+                <a class="chip bilingual-text" href="../findings/renou.html" data-ru="Слой Рену" data-en="Renou Layer">Слой Рену</a>
+                <a class="chip bilingual-text" href="../findings/renou-comparison.html" data-ru="Сравнение Рену" data-en="Renou Comparison">Сравнение Рену</a>
+                <a class="chip bilingual-text" href="../search.html" data-ru="Поиск по докладам" data-en="Search Papers">Поиск по докладам</a>
+                <a class="chip bilingual-text" href="../download-data.html" data-ru="CSV, JSON, SQLite" data-en="CSV, JSON, SQLite">CSV, JSON, SQLite</a>
+            </div>
+        </section>
+
+        <h2 class="bilingual-text" data-ru="Что пока держать в очереди проверки" data-en="What to Keep in the Verification Queue for Now">Что пока держать в очереди проверки</h2>
+        <section class="grid">
+            <article class="card">
+                <strong class="bilingual-text" data-ru="Публикационная конверсия" data-en="Publication Conversion">Публикационная конверсия</strong>
+                <div class="meta bilingual-text" data-ru="Пока не выносить как вывод: в БД есть PDF-источники, но нужен слой сопоставления доклада с публикацией, сборником или устойчивой серией." data-en="Do not frame as a firm finding yet: the database has PDF sources, but we need a layer linking presentations to papers, proceedings, or stable series.">Пока не выносить как вывод: в БД есть PDF-источники, но нужен слой сопоставления доклада с публикацией, сборником или устойчивой серией.</div>
+            </article>
+            <article class="card">
+                <strong class="bilingual-text" data-ru="Authority-слой для городов" data-en="Authority Layer for Cities">Authority-слой для городов</strong>
+                <div class="meta bilingual-text" data-ru="Городские метки уже можно визуализировать как публичную репрезентацию, но проверка реального места работы требует биографических и институциональных authority-записей." data-en="City labels can already be visualized as public representation, but verifying actual employment requires biographical and institutional authority records.">Городские метки уже можно визуализировать как публичную репрезентацию, но проверка реального места работы требует биографических и институциональных authority-записей.</div>
+            </article>
+            <article class="card">
+                <strong class="bilingual-text" data-ru="Возрастная гипотеза G3" data-en="Age Hypothesis G3">Возрастная гипотеза G3</strong>
+                <div class="meta bilingual-text" data-ru="Расширенный корпус не подтвердил старший возраст авторов широких обобщений; этот результат лучше держать как отрицательный контроль, а не как центральную визуальную гипотезу." data-en="The expanded corpus did not confirm the older age of authors of broad generalizations; this outcome is best kept as a negative control rather than a central visual hypothesis.">Расширенный корпус не подтвердил старший возраст авторов широких обобщений; этот результат лучше держать как отрицательный контроль, а не как центральную визуальную гипотезу.</div>
+            </article>
+        </section>
+
+        <aside class="caveat-block" role="note" aria-label="Scope note">
+            <strong class="bilingual-text" data-ru="Объем расширенного каталога" data-en="Expanded Catalog Volume">Объем расширенного каталога</strong>
+            <p class="bilingual-text" data-ru="Текущий каталог сайта и численные гипотезы статьи используют одну расширенную базу: {{ v012|safe }} ученых, {{ v013|safe }} уникальных докладов, {{ v014|safe }} авторских участий. Программа Зографских чтений 2026 г. учитывается как предварительная." data-en="The current site catalog and numerical hypotheses use the same expanded database: {{ v015|safe }} scholars, {{ v016|safe }} unique presentations, {{ v017|safe }} author participations. The 2026 Zograf Readings program is included as preliminary.">Текущий каталог сайта и численные гипотезы статьи используют одну расширенную базу: {{ v018|safe }} ученых, {{ v019|safe }} уникальных докладов, {{ v020|safe }} авторских участий. Программа Зографских чтений 2026 г. учитывается как предварительная.</p>
+        </aside>
+
+        <!-- Dynamic Inline JS for Orbit Scatter Plot and Language Toggling placeholder -->
+    

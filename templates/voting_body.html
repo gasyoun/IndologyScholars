@@ -1,0 +1,348 @@
+
+        <style>
+            .vote-toolbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; align-items: end; margin: 1.2rem 0; }
+            .vote-toolbar label { display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.86rem; }
+            .vote-toolbar select { width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.62rem 0.7rem; }
+            .vote-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+            .vote-actions button { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.62rem 0.8rem; cursor: pointer; }
+            .vote-actions button:hover { border-color: var(--accent); }
+            .vote-status { margin: -0.4rem 0 1rem; color: var(--muted); font-size: 0.88rem; min-height: 1.3rem; }
+            .vote-identity { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; align-items: end; margin: 1.2rem 0; padding: 1rem; border: 1px solid var(--border); border-radius: 8px; background: rgba(255,255,255,0.025); }
+            .vote-identity label { display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.86rem; }
+            .vote-identity input { width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.62rem 0.7rem; }
+            .vote-identity p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 0.88rem; }
+            .vote-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; }
+            .vote-title { display: grid; gap: 0.35rem; min-width: 0; }
+            .vote-title strong { overflow-wrap: anywhere; }
+            .vote-checks { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
+            .vote-checks label { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--border); border-radius: 6px; padding: 0.45rem 0.6rem; color: var(--muted); background: rgba(255,255,255,0.02); white-space: nowrap; }
+            .vote-checks input { width: 1rem; height: 1rem; }
+            .vote-note { grid-column: 1 / -1; display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.86rem; }
+            .vote-note textarea { width: 100%; min-height: 4.2rem; resize: vertical; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 0.75rem; font: inherit; line-height: 1.45; }
+            .vote-note textarea:focus { outline: 2px solid rgba(150, 185, 255, 0.35); border-color: var(--accent); }
+            @media (max-width: 720px) {
+                .vote-row { grid-template-columns: 1fr; }
+                .vote-checks { justify-content: flex-start; }
+            }
+        </style>
+        <header>
+            <h1>Отметки слушателя по докладам</h1>
+            <p>Локальная страница для фиксации двух наблюдений по каждому докладу: что действительно слушали и какие выступления понравились.</p>
+        </header>
+        <aside class="caveat-block" role="note" aria-label="Local voting caveat">
+            <strong>Статический режим</strong>
+            <p>GitHub Pages не принимает голоса на сервер. Отметки, комментарии и email сохраняются только в этом браузере, в localStorage; для передачи редактору, организатору или исследователю используйте экспорт CSV/JSON или копирование JSON.</p>
+        </aside>
+        <section class="vote-identity" aria-label="Кто заполняет отметки">
+            <label>Email заполняющего *
+                <input type="email" id="vote-respondent-email" autocomplete="email" required placeholder="name@example.org">
+            </label>
+            <label>Имя или подпись
+                <input type="text" id="vote-respondent-name" autocomplete="name" maxlength="160" placeholder="Как подписать выгрузку">
+            </label>
+            <p>Экспорт и копирование по умолчанию не анонимны: без email файл или JSON не формируются. Email нужен, чтобы редактор мог отличать независимые свидетельства и при необходимости уточнить спорные отметки.</p>
+        </section>
+        <section class="grid">
+            <article class="card"><strong>Год</strong><div class="metric" id="vote-year">{{ v000|safe }}</div></article>
+            <article class="card"><strong>Доклады в выборке</strong><div class="metric" id="vote-total">0</div></article>
+            <article class="card"><strong>Слушали</strong><div class="metric" id="vote-heard">0</div></article>
+            <article class="card"><strong>Понравилось</strong><div class="metric" id="vote-liked">0</div></article>
+        </section>
+        <section class="vote-toolbar" aria-label="Фильтры голосования">
+            <label>Год
+                <select id="vote-year-filter"></select>
+            </label>
+            <label>Секция
+                <select id="vote-session-filter"></select>
+            </label>
+            <div class="vote-actions">
+                <button type="button" id="vote-send-teacher">Отправить голосование</button>
+                <button type="button" id="vote-export-csv">Экспорт CSV</button>
+                <button type="button" id="vote-export-json">Экспорт JSON</button>
+                <button type="button" id="vote-copy-json">Скопировать JSON</button>
+                <button type="button" id="vote-clear-year">Очистить год</button>
+            </div>
+        </section>
+        <p class="vote-status" id="vote-status" aria-live="polite"></p>
+        <section class="list" id="vote-list"></section>
+        <script type="application/json" id="talk-vote-data">{{ v001|safe }}</script>
+        <script>
+        (() => {
+            const talks = JSON.parse(document.getElementById('talk-vote-data').textContent);
+            const storageKey = 'indology-talk-votes-v1';
+            const respondentKey = 'indology-talk-vote-respondent-v1';
+            const yearFilter = document.getElementById('vote-year-filter');
+            const sessionFilter = document.getElementById('vote-session-filter');
+            const list = document.getElementById('vote-list');
+            const status = document.getElementById('vote-status');
+            const respondentEmail = document.getElementById('vote-respondent-email');
+            const respondentName = document.getElementById('vote-respondent-name');
+            const stats = {
+                year: document.getElementById('vote-year'),
+                total: document.getElementById('vote-total'),
+                heard: document.getElementById('vote-heard'),
+                liked: document.getElementById('vote-liked')
+            };
+            const years = [...new Set(talks.map(t => t.year).filter(Boolean))].sort((a, b) => b - a);
+            let votes = loadVotes();
+            let respondent = loadRespondent();
+
+            function loadVotes() {
+                try {
+                    return JSON.parse(localStorage.getItem(storageKey) || '{}');
+                } catch (error) {
+                    return {};
+                }
+            }
+
+            function saveVotes() {
+                localStorage.setItem(storageKey, JSON.stringify(votes));
+            }
+
+            function loadRespondent() {
+                try {
+                    return JSON.parse(localStorage.getItem(respondentKey) || '{}');
+                } catch (error) {
+                    return {};
+                }
+            }
+
+            function saveRespondent() {
+                respondent.email = respondentEmail.value.trim();
+                respondent.name = respondentName.value.trim();
+                localStorage.setItem(respondentKey, JSON.stringify(respondent));
+            }
+
+            function renderRespondent() {
+                respondentEmail.value = respondent.email || '';
+                respondentName.value = respondent.name || '';
+            }
+
+            function escapeHtml(value) {
+                return String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+            }
+
+            function currentYear() {
+                return Number(yearFilter.value || years[0] || {{ v002|safe }});
+            }
+
+            function currentRows() {
+                const year = currentYear();
+                const session = sessionFilter.value || 'all';
+                return talks.filter(t => t.year === year && (session === 'all' || t.session === session));
+            }
+
+            function renderYearOptions() {
+                yearFilter.innerHTML = years.map(year => `<option value="${year}">${year}</option>`).join('');
+                yearFilter.value = String(years[0] || {{ v003|safe }});
+            }
+
+            function renderSessionOptions() {
+                const year = currentYear();
+                const sessions = [...new Set(talks.filter(t => t.year === year).map(t => t.session))].sort((a, b) => a.localeCompare(b, 'ru'));
+                const previous = sessionFilter.value;
+                sessionFilter.innerHTML = '<option value="all">Все секции</option>' + sessions.map(session => `<option value="${escapeHtml(session)}">${escapeHtml(session)}</option>`).join('');
+                sessionFilter.value = sessions.includes(previous) ? previous : 'all';
+            }
+
+            function render() {
+                const rows = currentRows();
+                const heard = rows.filter(t => votes[t.id]?.heard).length;
+                const liked = rows.filter(t => votes[t.id]?.liked).length;
+                stats.year.textContent = String(currentYear());
+                stats.total.textContent = String(rows.length);
+                stats.heard.textContent = String(heard);
+                stats.liked.textContent = String(liked);
+                list.innerHTML = rows.map(t => {
+                    const vote = votes[t.id] || {};
+                    const meta = [t.series + ' ' + t.year, t.date, t.time, t.session, t.speaker].filter(Boolean).join(' · ');
+                    return `<article class="talk vote-row" data-id="${escapeHtml(t.id)}">
+                        <div class="vote-title">
+                            <strong><a href="${escapeHtml(t.path)}">${escapeHtml(t.title)}</a></strong>
+                            <div class="meta">${escapeHtml(meta)}</div>
+                        </div>
+                        <div class="vote-checks">
+                            <label><input type="checkbox" data-field="heard" ${vote.heard ? 'checked' : ''}>Слушал(а)</label>
+                            <label><input type="checkbox" data-field="liked" ${vote.liked ? 'checked' : ''}>Понравилось</label>
+                        </div>
+                        <label class="vote-note">
+                            <span>Комментарий для редактора</span>
+                            <textarea data-field="comment" maxlength="1000" placeholder="Например: доклад был онлайн, порядок изменился, выступление отменили, слушал(а) запись.">${escapeHtml(vote.comment || '')}</textarea>
+                        </label>
+                    </article>`;
+                }).join('');
+            }
+
+            function rowsForExport() {
+                const exportedAt = new Date().toISOString();
+                const respondentForExport = {
+                    respondent_email: respondentEmail.value.trim(),
+                    respondent_name: respondentName.value.trim(),
+                    visibility_mode: 'identified',
+                    exported_at: exportedAt,
+                    source_page: location.href
+                };
+                return currentRows().map(t => ({
+                    ...respondentForExport,
+                    id: t.id,
+                    year: t.year,
+                    series: t.series,
+                    date: t.date,
+                    time: t.time,
+                    session: t.session,
+                    speaker: t.speaker,
+                    title: t.title,
+                    heard: Boolean(votes[t.id]?.heard),
+                    liked: Boolean(votes[t.id]?.liked),
+                    comment: String(votes[t.id]?.comment || '').trim(),
+                    url: new URL(t.path, location.href).href
+                }));
+            }
+
+            function download(filename, mime, content) {
+                const blob = new Blob([content], {type: mime});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            }
+
+            function csvEscape(value) {
+                return '"' + String(value ?? '').replace(/"/g, '""') + '"';
+            }
+
+            function setStatus(message) {
+                status.textContent = message;
+                window.clearTimeout(setStatus.timer);
+                setStatus.timer = window.setTimeout(() => {
+                    status.textContent = '';
+                }, 5000);
+            }
+
+            function requireRespondent() {
+                saveRespondent();
+                if (!respondentEmail.value.trim()) {
+                    setStatus('Укажите email заполняющего: экспорт и копирование по умолчанию не анонимны.');
+                    respondentEmail.focus();
+                    return false;
+                }
+                if (respondentEmail.validity && !respondentEmail.validity.valid) {
+                    setStatus('Проверьте формат email перед экспортом.');
+                    respondentEmail.focus();
+                    return false;
+                }
+                return true;
+            }
+
+            async function copyText(text) {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(text);
+                    return;
+                }
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                textarea.remove();
+            }
+
+            document.getElementById('vote-export-csv').addEventListener('click', () => {
+                if (!requireRespondent()) return;
+                const rows = rowsForExport();
+                const fields = ['respondent_email', 'respondent_name', 'visibility_mode', 'exported_at', 'source_page', 'id', 'year', 'series', 'date', 'time', 'session', 'speaker', 'title', 'heard', 'liked', 'comment', 'url'];
+                const csv = [fields.join(','), ...rows.map(row => fields.map(field => csvEscape(row[field])).join(','))].join('\n');
+                download(`indology-talk-votes-${currentYear()}.csv`, 'text/csv;charset=utf-8', csv + '\n');
+                setStatus('CSV-файл подготовлен для отправки редактору.');
+            });
+
+            document.getElementById('vote-export-json').addEventListener('click', () => {
+                if (!requireRespondent()) return;
+                download(`indology-talk-votes-${currentYear()}.json`, 'application/json;charset=utf-8', JSON.stringify(rowsForExport(), null, 2));
+                setStatus('JSON-файл подготовлен для отправки редактору.');
+            });
+
+            document.getElementById('vote-copy-json').addEventListener('click', async () => {
+                if (!requireRespondent()) return;
+                try {
+                    await copyText(JSON.stringify(rowsForExport(), null, 2));
+                    setStatus('JSON скопирован. Его можно вставить в письмо или сообщение администратору.');
+                } catch (error) {
+                    setStatus('Не удалось скопировать JSON автоматически. Используйте экспорт JSON.');
+                }
+            });
+
+            const teacherFormUrl = {{ v004|safe }};
+            document.getElementById('vote-send-teacher').addEventListener('click', async () => {
+                if (!requireRespondent()) return;
+                try {
+                    await copyText(JSON.stringify(rowsForExport(), null, 2));
+                } catch (error) {
+                    setStatus('Не удалось скопировать JSON. Используйте «Экспорт JSON» и приложите файл к форме.');
+                    return;
+                }
+                if (teacherFormUrl) {
+                    window.open(teacherFormUrl, '_blank', 'noopener');
+                    setStatus('JSON скопирован и открыта форма голосования. Вставьте его в поле «JSON выгрузки» и отправьте.');
+                } else {
+                    setStatus('JSON скопирован. Вставьте его в форму голосования (ссылку на форму даст преподаватель).');
+                }
+            });
+
+            document.getElementById('vote-clear-year').addEventListener('click', () => {
+                for (const talk of talks.filter(t => t.year === currentYear())) {
+                    delete votes[talk.id];
+                }
+                saveVotes();
+                render();
+            });
+
+            list.addEventListener('change', event => {
+                const input = event.target;
+                if (!input.matches('input[type="checkbox"]')) return;
+                const row = input.closest('[data-id]');
+                const id = row?.dataset.id;
+                const field = input.dataset.field;
+                if (!id || !field) return;
+                votes[id] = votes[id] || {};
+                votes[id][field] = input.checked;
+                saveVotes();
+                render();
+            });
+
+            list.addEventListener('input', event => {
+                const input = event.target;
+                if (!input.matches('textarea[data-field="comment"]')) return;
+                const row = input.closest('[data-id]');
+                const id = row?.dataset.id;
+                if (!id) return;
+                votes[id] = votes[id] || {};
+                votes[id].comment = input.value;
+                if (!votes[id].heard && !votes[id].liked && !votes[id].comment.trim()) {
+                    delete votes[id];
+                }
+                saveVotes();
+            });
+
+            yearFilter.addEventListener('change', () => {
+                renderSessionOptions();
+                render();
+            });
+            sessionFilter.addEventListener('change', render);
+            respondentEmail.addEventListener('input', saveRespondent);
+            respondentName.addEventListener('input', saveRespondent);
+
+            renderRespondent();
+            renderYearOptions();
+            renderSessionOptions();
+            render();
+        })();
+        </script>
+    
