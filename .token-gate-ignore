@@ -22,5 +22,9 @@ scratch/ia_cache.json
 # 29-11-2026, MG ruling (GTD YXT, Uprava#8619): exact-path exception for the
 # template-extraction programme — the file is legacy-oversized (875 KB) and every
 # slice of the programme only shrinks it; the gate refused each shrinking commit.
-# The entry retires when the programme closes (file <3k LOC): remove it then.
+# 29-11-2026, MG ruling («переформулировать»): the programme's Done line is «no page
+# body in the generator», met at 9,431 lines / 483 KB — every page body sits in
+# templates/. The file stays far above the 5000-token gate, so this is a STANDING
+# exception, not a dated one: it retires only when the file fits the gate without it,
+# never «at the programme's close».
 generate_publication_pages.py
