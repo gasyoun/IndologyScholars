@@ -10310,8 +10310,8 @@
     },
     {
       "path": "docs/TEMPLATE_EXTRACTION_H7242.md",
-      "size_bytes": 11683,
-      "sha256": "72d6a65b541c6a80e7402e542117fded487b7bc69117822ff423091acacf25e9"
+      "size_bytes": 16190,
+      "sha256": "4588d5cd8ebc8e95c65fe1eff9c417d585458bb614831f568cf9119f93cb78a4"
     },
     {
       "path": "docs/VERIFICATION_IndologyScholars_sanskrit-community-lenses.md",
@@ -10526,7 +10526,7 @@
     {
       "path": "findings/visualisations.html",
       "size_bytes": 495900,
-      "sha256": "11059ee86bc2dafd0b2b2318e7a087892eb21f19529c618b2a66e7a3d25fa6e6"
+      "sha256": "6eac101d33b2729a9dacb894c33288ffe577694730d5545a69c31036c3302a50"
     },
     {
       "path": "gatekeeping-en.html",
