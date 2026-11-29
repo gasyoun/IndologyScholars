@@ -19,3 +19,8 @@ library/libfl-scan-candidates.csv
 scratch/libfl-scan-scores.csv
 scratch/demand_index.csv
 scratch/ia_cache.json
+# 29-11-2026, MG ruling (GTD YXT, Uprava#8619): exact-path exception for the
+# template-extraction programme — the file is legacy-oversized (875 KB) and every
+# slice of the programme only shrinks it; the gate refused each shrinking commit.
+# The entry retires when the programme closes (file <3k LOC): remove it then.
+generate_publication_pages.py
