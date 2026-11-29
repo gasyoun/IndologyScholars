@@ -1,0 +1,144 @@
+
+        <header style="text-align: center; margin-bottom: 2.5rem;">
+            <div class="lang-toggle-container" style="text-align: right; margin-bottom: 1.5rem;">
+                <button id="lang-toggle-btn" class="lang-toggle-btn" onclick="toggleLanguage()" style="background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 500; cursor: pointer; transition: all 0.2s ease;">English</button>
+            </div>
+            <h1 class="bilingual-text" data-ru="Цитирование и экспорт" data-en="Citation & Exports">Цитирование и экспорт</h1>
+            <p class="bilingual-text" data-ru="Рекомендации по интеграции материалов архива в научные работы, Вики-системы и персональные базы знаний" data-en="Guidelines on integrating archive materials into research papers, Wiki systems, and personal vaults">Рекомендации по интеграции материалов архива в научные работы, Вики-системы и персональные базы знаний</p>
+        </header>
+        
+        <section class="list">
+            <h2 class="bilingual-text" data-ru="🖋️ Рекомендуемые библиографические форматы" data-en="🖋️ Suggested Bibliographic Formats" style="font-size: 1.3rem; margin-top: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; color: #3b82f6;">🖋️ Рекомендуемые библиографические форматы</h2>
+            
+            <article class="card" style="border-left: 4px solid var(--accent); background: rgba(255, 255, 255, 0.02);">
+                <strong class="bilingual-text" data-ru="Рекомендуемое описание всего архива" data-en="Suggested Citation for the Complete Archive">Рекомендуемое описание всего архива</strong>
+                <div class="meta" style="margin-top: 0.5rem; font-size: 0.95rem; color: #f8fafc; line-height: 1.5;">
+                    Гасунс М. Ю. <a href="https://orcid.org/0000-0003-4513-884X" target="_blank" rel="noopener" style="vertical-align: middle; margin-left: 4px;" title="ORCID iD"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID" style="width: 16px; height: 16px; border: none; vertical-align: middle;"></a> {{ v000|safe }}: Объединенный реляционный архив индологических докладов. Версия {{ v001|safe }}. URL: {{ v002|safe }} (дата обращения: <span class="current-date">30.05.2026</span>).
+                </div>
+            </article>
+            
+            <article class="card">
+                <strong class="bilingual-text" data-ru="Глубокое цитирование (Deep Citations)" data-en="Deep Citations & Specific Hypotheses">Глубокое цитирование (Deep Citations)</strong>
+                <p class="bilingual-text" 
+                   data-ru="Благодаря системе глубокого анкорирования вы можете ссылаться на отдельные верифицированные гипотезы или просопографические профили исследователей. Используйте иконку 🔗 рядом с номером сущности для получения точной ссылки (например, <code>/hypotheses.html#H14</code>) для цитирования конкретного научного утверждения." 
+                   data-en="Thanks to the deep anchoring system, you can reference specific verified hypotheses or prosopographical scholar profiles. Use the 🔗 icon next to any entity to copy the precise anchor link (e.g., <code>/hypotheses.html#H14</code>) to cite a specific scientific claim.">Благодаря системе глубокого анкорирования вы можете ссылаться на отдельные верифицированные гипотезы или просопографические профили исследователей.</p>
+            </article>
+        </section>
+
+        <section class="list" style="margin-top: 3rem;">
+            <h2 class="bilingual-text" data-ru="🔮 Семантическая интеграция (Wiki & Wikidata)" data-en="🔮 Semantic Integration (Wiki & Wikidata)" style="font-size: 1.3rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; color: #3b82f6;">🔮 Семантическая интеграция (Wiki & Wikidata)</h2>
+            
+            <article class="card">
+                <strong class="bilingual-text" data-ru="Linked Open Data (LOD) и Turtle граф знаний" data-en="Linked Open Data (LOD) & Turtle Knowledge Graph">Linked Open Data (LOD) и Turtle граф знаний</strong>
+                <p class="bilingual-text"
+                   data-ru="Для семантического веба архив публикует полный машиночитаемый RDF/Turtle граф знаний: <a href='indology_knowledge_graph.ttl' download>indology_knowledge_graph.ttl</a>. Он описывает всех исследователей (foaf:Person), доклады (schema:PresentationDigitalDocument) и конференции (schema:Event) на основе стандартов W3C. Граф может быть напрямую импортирован в семантические базы знаний, СУБД графов (Blazegraph / Virtuoso) или системы Semantic MediaWiki."
+                   data-en="For the Semantic Web, the archive publishes a full machine-readable RDF/Turtle knowledge graph: <a href='indology_knowledge_graph.ttl' download>indology_knowledge_graph.ttl</a>. It describes all scholars (foaf:Person), presentations (schema:PresentationDigitalDocument), and conferences (schema:Event) based on W3C standards, ready to be imported into semantic wikis, triple stores, or Wikidata.">Для семантического веба архив публикует полный машиночитаемый RDF/Turtle граф знаний.</p>
+            </article>
+
+            <article class="card">
+                <strong class="bilingual-text" data-ru="Связи с Wikidata (sameAs)" data-en="Wikidata Interoperability (sameAs)">Связи с Wikidata (sameAs)</strong>
+                <p class="bilingual-text"
+                   data-ru="Архив полностью интегрирован с Wikidata через файл сопоставлений идентификаторов <a href='authority_ids.json'>authority_ids.json</a>. Каждому профилю сопоставлен соответствующий Wikidata QID (например, Q132783, Q1414442). Вся разметка страниц снабжена семантическим микроформатом JSON-LD <code>Person.sameAs</code>, что позволяет осуществлять кросс-ссылочное индексирование сущностей в глобальной научной сети."
+                   data-en="The archive is fully mapped to Wikidata identifiers via <a href='authority_ids.json'>authority_ids.json</a>, binding profiles with corresponding Wikidata QIDs. All HTML profiles contain JSON-LD <code>Person.sameAs</code> metadata, enabling seamless entity resolution and cross-referencing.">Архив полностью интегрирован с Wikidata через файл сопоставлений идентификаторов.</p>
+            </article>
+        </section>
+
+        <section class="list" style="margin-top: 3rem;">
+            <h2 class="bilingual-text" data-ru="📓 Интеграция с Obsidian и персональными базами знаний" data-en="📓 Obsidian & Second Brain Integration" style="font-size: 1.3rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; color: #3b82f6;">📓 Интеграция с Obsidian и персональными базами знаний</h2>
+            
+            <article class="card">
+                <strong class="bilingual-text" data-ru="Академическое цитирование в Obsidian (Zotero & Citations)" data-en="Academic Reference Vaults (Zotero & Obsidian Citations)">Академическое цитирование в Obsidian (Zotero & Obsidian Citations)</strong>
+                <p class="bilingual-text"
+                   data-ru="Для ведения локального справочного архива вы можете использовать BibTeX/RIS-блоки, представленные в нашем реестре гипотез и на страницах публикаций. Импортируйте BibTeX в Zotero или подключите локальный <code>.bib</code> файл непосредственно к Obsidian через плагин <b>Obsidian Citations</b>, чтобы ссылаться на гипотезы в своих заметках."
+                   data-en="To maintain your local research database, use the dynamic BibTeX/RIS citation tabs on hypotheses and scholars. Import these entries into Zotero or load the local <code>.bib</code> file directly inside Obsidian using the popular <b>Obsidian Citations</b> plugin.">Для ведения локального справочного архива вы можете использовать BibTeX/RIS-блоки.</p>
+            </article>
+
+            <article class="card">
+                <strong class="bilingual-text" data-ru="Использование Dataview и экспорта CSV" data-en="Obsidian Dataview & Client-Side CSV Exports">Использование Dataview и экспорта CSV</strong>
+                <p class="bilingual-text"
+                   data-ru="Вы можете экспортировать любую отфильтрованную выборку гипотез или таблиц данных в CSV-формат (с использованием BOM для корректной поддержки кириллицы) и импортировать ее в Obsidian. С помощью плагинов <b>Obsidian Dataview</b> или <b>JSON/CSV to Table</b> вы можете строить интерактивные таблицы, графики и дашборды прямо внутри своего локального хранилища заметок."
+                   data-en="Export any filtered slice of hypotheses or datasets to CSV format (UTF-8 with BOM for cyrillic compatibility) and load it into your vault. Using plugins like <b>Obsidian Dataview</b> or <b>JSON/CSV to Table</b>, you can build dynamic analytics dashboards inside your Obsidian notes.">Вы можете экспортировать любую отфильтрованную выборку гипотез или таблиц данных в CSV-формат.</p>
+            </article>
+        </section>
+
+        <section class="list" style="margin-top: 3rem;">
+            <h2 class="bilingual-text" data-ru="⚙️ Машиночитаемые файлы и схемы" data-en="⚙️ Machine-Readable Assets & Metadata" style="font-size: 1.3rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; color: #3b82f6;">⚙️ Машиночитаемые файлы и схемы</h2>
+            
+            <article class="card" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <strong>CITATION.cff</strong>
+                <div class="meta"><a href="CITATION.cff" style="color: #64b5f6; text-decoration: none;">CITATION.cff</a> — стандартный машиночитаемый файл описания цитирования для программного обеспечения и репозиториев (поддерживается GitHub и GitLab).</div>
+            </article>
+            
+            <article class="card" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <strong>datapackage.json</strong>
+                <div class="meta"><a href="datapackage.json" style="color: #64b5f6; text-decoration: none;">datapackage.json</a> — строгий манифест Frictionless Data Package, содержащий схемы данных, хэши и кодировки для всех CSV-таблиц архива.</div>
+            </article>
+        </section>
+
+        <section class="list" style="margin-top: 3rem;">
+            <h2 class="bilingual-text" data-ru="📜 Академические стандарты и регламенты" data-en="📜 Academic Standards & Editorial Policies" style="font-size: 1.3rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; color: #3b82f6;">📜 Академические стандарты и регламенты</h2>
+            
+            <article class="card">
+                <strong class="bilingual-text" data-ru="Редакционный совет и кураторство" data-en="Editorial Board & Scientific Curation">Редакционный совет и кураторство</strong>
+                <p class="bilingual-text"
+                   data-ru="Реестр гипотез и просопографическая база данных курируются ведущими специалистами в области индологии и цифровых гуманитарных наук (Digital Humanities). Проект осуществляется под руководством д-ра Марциса Гасунса. Редакционный контроль качества данных обеспечивается через рецензирование."
+                   data-en="The hypotheses registry and prosopographical database are curated by leading specialists in Indology and Digital Humanities. The project is led by Dr. Mārcis Gasūns. Editorial quality control is maintained through strict peer review.">Редакционный совет и кураторство</p>
+            </article>
+
+            <article class="card">
+                <strong class="bilingual-text" data-ru="Политика открытого рецензирования" data-en="Open Peer Review Policy">Политика открытого рецензирования</strong>
+                <p class="bilingual-text"
+                   data-ru="Мы придерживаемся стандартов открытой науки (Open Science). Все изменения, новые гипотезы или исправления вносятся в реестр через процедуру открытого рецензирования (Open Peer Review) посредством GitHub Pull Requests. Каждый PR проходит независимую верификацию методами автоматического тестирования и экспертной оценки."
+                   data-en="We adhere to Open Science standards. All additions, hypothesis updates, or data corrections are integrated via an Open Peer Review workflow utilizing GitHub Pull Requests. Each pull request undergoes independent automated verification and expert scientific review.">Политика открытого рецензирования</p>
+            </article>
+
+            <article class="card">
+                <strong class="bilingual-text" data-ru="Декларация о конфликте интересов" data-en="Conflict of Interest Statement">Декларация о конфликте интересов</strong>
+                <p class="bilingual-text"
+                   data-ru="Авторы и кураторы заявляют об отсутствии потенциальных или реальных конфликтов интересов, связанных с методологией, сбором данных или представленными выводами."
+                   data-en="The authors and curators declare no potential or actual conflicts of interest regarding the methodology, data collection, or research findings presented in this registry.">Декларация о конфликте интересов</p>
+            </article>
+
+            <article class="card">
+                <strong class="bilingual-text" data-ru="Источники финансирования и благодарности" data-en="Funding & Acknowledgements">Источники финансирования и благодарности</strong>
+                <p class="bilingual-text"
+                   data-ru="Сбор данных и разработка инфраструктуры выполнены на некоммерческой основе в рамках независимых исследовательских инициатив по сохранению научного наследия отечественной индологии. Мы выражаем признательность Институту восточных рукописей РАН и Институту востоковедения РАН за сохранение архивных программ конференций."
+                   data-en="Data collection and scientometric infrastructure development were conducted on a non-profit basis as part of independent research initiatives dedicated to preserving the scholarly heritage of Russian Indology. We express our gratitude to the Institute of Oriental Manuscripts (RAS) and the Institute of Oriental Studies (RAS) for preserving conference archives.">Источники финансирования и благодарности</p>
+            </article>
+        </section>
+
+        <script>
+            let currentLang = localStorage.getItem('findings-lang') || 'ru';
+
+            function toggleLanguage() {
+                currentLang = currentLang === 'ru' ? 'en' : 'ru';
+                setLanguage(currentLang);
+            }
+            window.toggleLanguage = toggleLanguage;
+
+            function setLanguage(lang) {
+                currentLang = lang;
+                localStorage.setItem('findings-lang', lang);
+                
+                document.querySelectorAll('.bilingual-text').forEach(el => {
+                    const text = el.getAttribute('data-' + lang);
+                    if (text) {
+                        el.innerHTML = text;
+                    }
+                });
+                
+                const btn = document.getElementById('lang-toggle-btn');
+                if (btn) {
+                    btn.innerText = lang === 'ru' ? 'English' : 'Русский';
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const now = new Date();
+                const formattedDate = now.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                document.querySelectorAll('.current-date').forEach(el => el.textContent = formattedDate);
+                
+                setLanguage(currentLang);
+            });
+        </script>
+            

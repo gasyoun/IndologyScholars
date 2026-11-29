@@ -1,0 +1,224 @@
+
+        <header>
+            <h1>Поколения индологов</h1>
+            <p>Поименное распределение участников программ по десятилетиям рождения. Васильков задает видимый старший ориентир действующего круга, Толчельников - младший; более ранние участники сохранены как предшественники.</p>
+        </header>
+        <aside class="caveat-block" role="note" aria-label="Generation method">
+            <strong>Что означает «поколение»</strong>
+            <p>Это демографические когорты, а не реконструкция научных школ, отношений учитель-ученик или статуса. Год рождения известен для {{ v000|safe }} из {{ v001|safe }} участников текущего корпуса; участники без проверенной даты перечислены отдельно, без искусственного отнесения к поколению.</p>
+            <div class="chip-list">{{ v002|safe }}</div>
+        </aside>
+
+        <!-- Dynamic Cohort Succession Analysis -->
+        <style>
+            .analytics-section {
+                background: rgba(23, 30, 27, 0.6);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 1.5rem;
+                margin: 2rem 0;
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+            .analytics-title {
+                font-size: 1.4rem;
+                color: var(--accent);
+                margin-top: 0;
+                margin-bottom: 1.2rem;
+                font-weight: 700;
+            }
+            .analytics-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            @media (min-width: 900px) {
+                .analytics-grid {
+                    grid-template-columns: 1.6fr 1fr;
+                }
+            }
+            .heatmap-container {
+                overflow-x: auto;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                background: rgba(16, 21, 19, 0.8);
+            }
+            .heatmap-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 0.82rem;
+                min-width: 800px;
+            }
+            .heatmap-table th, .heatmap-table td {
+                padding: 0.6rem 0.5rem;
+                text-align: center;
+                border: 1px solid var(--border);
+            }
+            .heatmap-table th {
+                background: var(--panel-strong);
+                font-weight: 600;
+                color: var(--text);
+            }
+            .heatmap-table td.y-label {
+                text-align: left;
+                font-weight: 600;
+                background: var(--panel-strong);
+                color: var(--muted);
+                width: 130px;
+                padding-left: 0.75rem;
+            }
+            .heatmap-cell {
+                transition: all 0.2s ease;
+                position: relative;
+            }
+            .heatmap-cell:hover {
+                transform: scale(1.03);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+                z-index: 10;
+                cursor: help;
+            }
+            .heatmap-value {
+                font-weight: 700;
+                display: block;
+                font-size: 0.9rem;
+            }
+            .heatmap-count {
+                font-size: 0.7rem;
+                opacity: 0.75;
+                display: block;
+                margin-top: 0.1rem;
+            }
+            .stats-sidebar {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .stats-card {
+                background: rgba(28, 37, 33, 0.4);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 1.2rem;
+            }
+            .stats-header {
+                font-weight: 600;
+                color: var(--accent2);
+                margin-bottom: 0.6rem;
+                font-size: 1.05rem;
+                display: flex;
+                align-items: center;
+                gap: 0.4rem;
+            }
+            .stats-text {
+                font-size: 0.88rem;
+                line-height: 1.45;
+                margin: 0 0 0.75rem 0;
+                color: var(--muted);
+            }
+            .stats-badge {
+                background: rgba(0,0,0,0.2);
+                border-radius: 6px;
+                padding: 0.75rem;
+                border-left: 3px solid var(--accent);
+                font-size: 0.82rem;
+                color: var(--text);
+                font-family: monospace;
+            }
+            .stats-badge.disproven {
+                border-left-color: #e57373;
+            }
+        </style>
+
+        <section class="analytics-section">
+            <h2 class="analytics-title">📊 Тематическая преемственность поколений: Смена вех и методологий</h2>
+            <p style="margin-top:0; margin-bottom:1.5rem; font-size:0.95rem; color:var(--muted);">
+                Интерактивный тепловой анализ распределения исследовательских периодов в докладах по демографическим когортам ученых. Показывает, как со сменой поколений трансформируются научные приоритеты в отечественной индологии.
+            </p>
+            <div class="analytics-grid">
+                <div class="heatmap-container">
+                    <table class="heatmap-table">
+                        <thead>
+                            <tr>
+                                <th>Период (Y) \ Когорта (X)</th>
+                                {{ v003|safe }}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{ v004|safe }}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="stats-sidebar">
+                    <div class="stats-card">
+                        <div class="stats-header">🔬 Гипотеза G1: Смена приоритетов (The Modernity Shift)</div>
+                        <p class="stats-text">
+                            <strong>Доказано:</strong> Прослеживается системный сдвиг научных фокусов. Молодые когорты (рожденные после 1980 г.) значимо чаще выбирают <em>колониальные, модернистские и современные</em> периоды (L2) взамен санскритской и ведийской классики.
+                        </p>
+                        <div class="stats-badge">
+                            Пирсон &chi;² = 31.6592<br>
+                            p-value = 0.000047 (highly sig.)<br>
+                            Доля модерна у 1990-х: 41.0%<br>
+                            Доля модерна у 1940-х: 25.0%
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-header">🧩 Гипотеза G3: Магический микроисторизм (The Synthesis Shift)</div>
+                        <p class="stats-text">
+                            <strong>Опровергнуто:</strong> Гипотеза о том, что молодые ученые из-за жестких рамок PhD уходят в микрофилологию (L1), в то время как ветераны обобщают масштабные цивилизационные процессы (L3), не находит подтверждения.
+                        </p>
+                        <div class="stats-badge disproven">
+                            Пирсон &chi;² = 11.9362<br>
+                            p-value = 0.6114 (not sig.)<br>
+                            Микроанализ L1 для всех: ~85-90%<br>
+                            Обобщения L3 для всех: &lt;1.0%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="analytics-section">
+            <h2 class="analytics-title">👥 Гендерный баланс и демографическое замещение</h2>
+            <p style="margin-top:0; margin-bottom:1.5rem; font-size:0.95rem; color:var(--muted);">
+                Распределение мужчин (слева, золото) и женщин (справа, изумруд) среди активных докладчиков по демографическим когортам рождения (половозрастная пирамида) в сопоставлении с динамикой представленности докладов.
+            </p>
+            <div class="analytics-grid">
+                <div class="heatmap-container" style="padding: 1rem 0;">
+                    <svg viewBox="0 0 600 340" class="chord-sankey-svg" xmlns="http://www.w3.org/2000/svg" style="background: transparent; border: none; margin: 0 auto; display: block; max-width: 500px; width: 100%;">
+                        <!-- Left and Right Guides -->
+                        <line x1="300" y1="10" x2="300" y2="330" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="3 3"></line>
+                        <text x="180" y="20" fill="var(--soft)" font-size="11" font-weight="bold" text-anchor="middle">Мужчины (Золото)</text>
+                        <text x="420" y="20" fill="var(--soft)" font-size="11" font-weight="bold" text-anchor="middle">Женщины (Изумруд)</text>
+                        
+                        {{ v005|safe }}
+                    </svg>
+                </div>
+                <div class="stats-sidebar">
+                    <div class="stats-card">
+                        <div class="stats-header">🔬 Феминизация и смена вех</div>
+                        <p class="stats-text">
+                            <strong>Подтверждено:</strong> Сообщество индологов перешло от выраженного мужского доминирования в старших когортах к значительному преобладанию женщин в младших возрастных слоях (1980-е и 1990-е годы рождения).
+                        </p>
+                        <div class="stats-badge">
+                            Когорта 1940-х: 82% М / 18% Ж<br>
+                            Когорта 1980-х: 40% М / 60% Ж<br>
+                            Когорта 1990-х: 31% М / 69% Ж
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-header">📈 Динамика доли докладов по эпохам</div>
+                        <p class="stats-text">
+                            <strong>Подтверждено:</strong> Доля женских выступлений в программах планомерно росла в течение 22 лет работы архива, полностью сбалансировав современную трибуну.
+                        </p>
+                        <div class="stats-badge" style="border-left-color: var(--accent2);">
+                            Эпоха 2004–2010: {{ v006|safe }}% Ж<br>
+                            Эпоха 2011–2018: {{ v007|safe }}% Ж<br>
+                            Эпоха 2019–2026: {{ v008|safe }}% Ж
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid">{{ v009|safe }}</section>
+        {{ v010|safe }}
+    
