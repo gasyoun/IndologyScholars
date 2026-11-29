@@ -72,6 +72,8 @@ PUBLIC_DIRS = [
     "institutions",
     "curation",
     "docs",
+    "nlp",
+    "collaboration",
 ]
 
 PUBLIC_ALIASED_DIRS = {

@@ -8959,6 +8959,7 @@ def generate_sitemap(data, records):
         "classification-criteria.html", "networks.html", "sociology.html", "sociology-en.html",
         "gatekeeping.html", "gatekeeping-en.html", "known-relationships.html", "indologists.html", "docs.html", "voting.html",
         "indologiya-v-rossii.html", "sanskritologiya-v-rossii.html",
+        "nlp/index.html", "collaboration/index.html",
         "IndologyArchive/", "IndologyArchive/dashboard/index.html", "IndologyArchive/dashboard/search.html", "IndologyArchive/dashboard/curated.html"
     ]
     static_paths = sorted(set(static_paths))
