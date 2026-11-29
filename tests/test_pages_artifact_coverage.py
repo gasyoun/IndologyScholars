@@ -23,6 +23,60 @@ import prepare_pages_artifact as ppa  # noqa: E402
 
 SITEMAP_STATIC = ROOT / "sitemap_static.xml"
 SITE_BASE = "gasyoun.github.io/IndologyScholars/"
+HELPERS = ROOT / "publication_helpers.py"
+SITE_PREFIX = "/IndologyScholars/"
+
+
+def _nav_targets():
+    """Every site-relative link in the nav tuples of `page_shell`.
+
+    Only literal `("/IndologyScholars/...")` strings are collected — a target
+    built at runtime (`url_for(...)`) is skipped, as nothing static can vouch
+    for it. Returns paths relative to the site root without the leading slash.
+    """
+    import ast
+
+    tree = ast.parse(HELPERS.read_text(encoding="utf-8"))
+    shell = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.FunctionDef) and node.name == "page_shell"
+    )
+    targets = set()
+    for node in ast.walk(shell):
+        if not (isinstance(node, ast.Constant) and isinstance(node.value, str)):
+            continue
+        value = node.value
+        if value.startswith(SITE_PREFIX) and not value.startswith(SITE_PREFIX + "s/"):
+            targets.add(value[len(SITE_PREFIX):])
+    return targets
+
+
+def _ships(rel):
+    """True when `rel` (site-root relative) reaches the artifact."""
+    if rel in ("", "index.html"):
+        return True
+    if rel in ppa.PUBLIC_PATHS or rel in ppa.PUBLIC_ALIASED_DIRS.values():
+        return True
+    head = rel.split("/", 1)[0]
+    return head in ppa.PUBLIC_DIRS or head in ppa.PUBLIC_ALIASED_DIRS
+
+
+def test_every_page_shell_nav_target_ships_in_the_artifact():
+    """Every literal nav link of `page_shell` must reach the Pages artifact.
+
+    H8547: `/IndologyScholars/nlp/` and `/collaboration/` were in the nav on
+    every page, existed on `main`, and 404ed in production: `PUBLIC_DIRS`
+    listed neither directory and the sitemap guard below never saw them
+    (neither page is a root page). The nav is the promise users actually click.
+    """
+    if not HELPERS.exists():
+        pytest.skip("publication_helpers.py not present")
+    missing = sorted(t for t in _nav_targets() if not _ships(t))
+    assert not missing, (
+        "these page_shell nav targets are not in prepare_pages_artifact "
+        f"PUBLIC_PATHS/PUBLIC_DIRS, so they 404 on Pages: {missing}"
+    )
 
 
 def _static_sitemap_root_pages():
