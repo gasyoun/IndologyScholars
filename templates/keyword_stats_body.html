@@ -1,0 +1,102 @@
+
+        <header>
+            <h1>Ключевые слова</h1>
+            <p>Сводная статистика предметных ключевых слов, пересчитанных по нормализованным заголовкам докладов после удаления служебных и слишком общих слов.</p>
+        </header>
+        <section class="grid">
+            <article class="card"><strong>Ключевые слова</strong><div class="metric" id="kw-total">{{ v000|safe }}</div></article>
+            <article class="card"><strong>Доклады с предметными словами</strong><div class="metric">{{ v001|safe }}</div></article>
+            <article class="card"><strong>Скрыто как шум</strong><div class="metric">{{ v002|safe }}</div></article>
+        </section>
+        <section class="link-block" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:end;margin-bottom:1rem;">
+            <div style="flex:1;min-width:200px;">
+                <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:0.25rem;">Поиск</label>
+                <input type="search" id="kw-search" placeholder="Введите слово..." style="width:100%;padding:0.55rem 0.75rem;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font-size:0.9rem;">
+            </div>
+            <div style="min-width:160px;">
+                <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:0.25rem;">Дисциплина</label>
+                <select id="kw-l1" style="width:100%;padding:0.55rem 0.75rem;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font-size:0.9rem;">
+                    <option value="">Все дисциплины</option>
+                    {{ v003|safe }}
+                </select>
+            </div>
+            <div style="min-width:140px;">
+                <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:0.25rem;">Сортировка</label>
+                <select id="kw-sort" style="width:100%;padding:0.55rem 0.75rem;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font-size:0.9rem;">
+                    <option value="freq">По частоте</option>
+                    <option value="alpha">По алфавиту</option>
+                </select>
+            </div>
+        </section>
+        <div id="keyword-cloud" style="margin:1.5rem 0;padding:1.5rem;background:rgba(255,255,255,0.02);border-radius:12px;text-align:center;line-height:2.5;"></div>
+        {{ v004|safe }}
+        <aside class="caveat-block" role="note" aria-label="Keyword filter">
+            <strong>Правило публикации</strong>
+            <p>В публичные списки попадают предметные термины, полезные для навигации по докладам. Служебные формы, общие дисциплинарные слова, хронологические прилагательные и уже вынесенные географические маркеры скрываются, но остаются в audit-выгрузке.</p>
+            <div class="chip-list"><a class="chip" href="review.html">Открыть аудит фильтра</a><a class="chip" href="../analytics_output/keyword_filter_audit.csv">keyword_filter_audit.csv</a></div>
+        </aside>
+        <section class="list" id="kw-list">{{ v005|safe }}</section>
+        <section class="link-block">
+            <strong>CSV</strong>
+            <div class="chip-list"><a class="chip" href="../analytics_output/keyword_stats.csv">keyword_stats.csv</a><a class="chip" href="../analytics_output/keyword_filter_audit.csv">keyword_filter_audit.csv</a></div>
+        </section>
+        <script>window.KEYWORD_DATA = {{ v006|safe }};</script>
+        <script>
+(function(){
+    const DATA = window.KEYWORD_DATA || [];
+    const list = document.getElementById('kw-list');
+    const search = document.getElementById('kw-search');
+    const l1Select = document.getElementById('kw-l1');
+    const sortSelect = document.getElementById('kw-sort');
+    const totalEl = document.getElementById('kw-total');
+    const items = list ? Array.from(list.children) : [];
+
+    function applyFilters() {
+        const q = (search.value || '').toLowerCase().trim();
+        const l1 = l1Select.value;
+        const sort = sortSelect.value;
+        let visible = 0;
+
+        items.forEach(el => {
+            const kw = (el.dataset.keyword || '').toLowerCase();
+            const elL1 = el.dataset.l1 || '';
+            const match = (!q || kw.includes(q)) && (!l1 || elL1 === l1);
+            el.style.display = match ? '' : 'none';
+            if (match) visible++;
+        });
+
+        if (sort === 'alpha') {
+            const sorted = items.filter(el => el.style.display !== 'none');
+            sorted.sort((a, b) => (a.dataset.keyword || '').localeCompare(b.dataset.keyword || ''));
+            sorted.forEach(el => list.appendChild(el));
+        }
+
+        if (totalEl) totalEl.textContent = visible;
+    }
+
+    if (search) search.addEventListener('input', applyFilters);
+    if (l1Select) l1Select.addEventListener('change', applyFilters);
+    if (sortSelect) sortSelect.addEventListener('change', applyFilters);
+
+    // Keyword cloud (SVG, no external libs)
+    (function drawCloud() {
+        const cloud = document.getElementById('keyword-cloud');
+        if (!cloud || !DATA.length) return;
+        const top = DATA.slice(0, 50);
+        const maxC = top[0].c;
+        cloud.innerHTML = '';
+        top.forEach(d => {
+            const span = document.createElement('span');
+            span.textContent = d.k;
+            const size = 0.75 + (d.c / maxC) * 1.5;
+            span.style.cssText = 'display:inline-block;margin:0.25rem 0.5rem;cursor:pointer;transition:color 0.2s;'
+                + 'font-size:' + size.toFixed(2) + 'rem;color:var(--muted);';
+            span.onmouseenter = () => span.style.color = 'var(--accent)';
+            span.onmouseleave = () => span.style.color = 'var(--muted)';
+            span.onclick = () => { search.value = d.k; applyFilters(); };
+            cloud.appendChild(span);
+        });
+    })();
+})();
+        </script>
+    

@@ -1,0 +1,60 @@
+
+        <header>
+            <h1>Индологи вне программы чтений</h1>
+            <p>Реестр индологов, которые <strong>ни разу не выступали</strong> на Зографских или Рериховских чтениях. Это отдельный от каталога докладчиков слой: эти учёные не входят в конференционную статистику ({{ v000|safe }} докладчиков / {{ v001|safe }} докладов).</p>
+        </header>
+        <div class="article-container">
+            <article>
+            <div class="note">
+                Список собран из категорий Википедии и Wikidata (см. <a href="docs/roster-merge-design.md">дизайн слияния ростера</a>) и сопоставлен с базой докладов. Запись со статусом «требуется источник» помечена <span class="needs-source">(?)</span> и не считается подтверждённой. Полный каталог докладчиков — на <a href="index.html">главной странице</a> и в <a href="s/index.html">указателе учёных</a>.
+            </div>
+
+            <p class="footnote" style="font-size:0.9em;color:var(--text-muted,#666);">
+                Всего в реестре: <strong>{{ v002|safe }}</strong> · с подтверждённым источником: <strong>{{ v003|safe }}</strong> · требуют источника: <strong>{{ v004|safe }}</strong>.
+            </p>
+
+            <style>
+                .needs-source { color: #b8860b; font-weight: 600; }
+                #registry-table th { cursor: pointer; user-select: none; position: relative; padding-right: 20px; }
+                #registry-table th::after { content: " ↕"; font-size: 0.8em; color: #aaa; position: absolute; right: 5px; }
+                #registry-table th.asc::after { content: " ↑"; color: #000; }
+                #registry-table th.desc::after { content: " ↓"; color: #000; }
+            </style>
+
+            <table class="data" id="registry-table">
+                <thead>
+                    <tr><th>ФИО</th><th>Годы</th><th>Сфера</th><th>Роль</th><th>Аффилиация</th></tr>
+                </thead>
+                <tbody>{{ v005|safe }}</tbody>
+            </table>
+
+            <script>
+            (function() {
+                const table = document.getElementById('registry-table');
+                if (!table) return;
+                const headers = table.querySelectorAll('th');
+                const tbody = table.querySelector('tbody');
+                headers.forEach((header, index) => {
+                    header.addEventListener('click', () => {
+                        const tr = Array.from(tbody.querySelectorAll('tr'));
+                        const isAsc = header.classList.contains('asc');
+                        headers.forEach(h => h.classList.remove('asc', 'desc'));
+                        header.classList.add(isAsc ? 'desc' : 'asc');
+                        tr.sort((a, b) => {
+                            const x = a.cells[index].innerText.trim();
+                            const y = b.cells[index].innerText.trim();
+                            if (!x && y) return 1;
+                            if (x && !y) return -1;
+                            return isAsc ? y.localeCompare(x, 'ru') : x.localeCompare(y, 'ru');
+                        });
+                        tbody.append(...tr);
+                    });
+                });
+            })();
+            </script>
+
+            <h2>Как пополнять</h2>
+            <p>Добавляйте или правьте строки в <a href="curation/non_participant_indologists.csv">curation/non_participant_indologists.csv</a>. Запись со <code>status=verified</code> обязана иметь непустой <code>source_url</code>. Сид-генератор — <code>tools/build_non_participant_registry.py</code>.</p>
+            </article>
+        </div>
+    

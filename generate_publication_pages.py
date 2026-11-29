@@ -2062,108 +2062,17 @@ def generate_keyword_stats_page(records):
     # Collect distinct L1 codes for filter dropdown
     l1_options = sorted(set(row.get("top_l1", "") for row in rows if row.get("top_l1")))
 
-    body = f"""
-        <header>
-            <h1>Ключевые слова</h1>
-            <p>Сводная статистика предметных ключевых слов, пересчитанных по нормализованным заголовкам докладов после удаления служебных и слишком общих слов.</p>
-        </header>
-        <section class="grid">
-            <article class="card"><strong>Ключевые слова</strong><div class="metric" id="kw-total">{len(rows)}</div></article>
-            <article class="card"><strong>Доклады с предметными словами</strong><div class="metric">{len(talks_with_public_keywords)}</div></article>
-            <article class="card"><strong>Скрыто как шум</strong><div class="metric">{len(hidden_rows)}</div></article>
-        </section>
-        <section class="link-block" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:end;margin-bottom:1rem;">
-            <div style="flex:1;min-width:200px;">
-                <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:0.25rem;">Поиск</label>
-                <input type="search" id="kw-search" placeholder="Введите слово..." style="width:100%;padding:0.55rem 0.75rem;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font-size:0.9rem;">
-            </div>
-            <div style="min-width:160px;">
-                <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:0.25rem;">Дисциплина</label>
-                <select id="kw-l1" style="width:100%;padding:0.55rem 0.75rem;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font-size:0.9rem;">
-                    <option value="">Все дисциплины</option>
-                    {''.join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in l1_options)}
-                </select>
-            </div>
-            <div style="min-width:140px;">
-                <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:0.25rem;">Сортировка</label>
-                <select id="kw-sort" style="width:100%;padding:0.55rem 0.75rem;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font-size:0.9rem;">
-                    <option value="freq">По частоте</option>
-                    <option value="alpha">По алфавиту</option>
-                </select>
-            </div>
-        </section>
-        <div id="keyword-cloud" style="margin:1.5rem 0;padding:1.5rem;background:rgba(255,255,255,0.02);border-radius:12px;text-align:center;line-height:2.5;"></div>
-        {chip_section("Топ-30 частотных слов", top_links)}
-        <aside class="caveat-block" role="note" aria-label="Keyword filter">
-            <strong>Правило публикации</strong>
-            <p>В публичные списки попадают предметные термины, полезные для навигации по докладам. Служебные формы, общие дисциплинарные слова, хронологические прилагательные и уже вынесенные географические маркеры скрываются, но остаются в audit-выгрузке.</p>
-            <div class="chip-list"><a class="chip" href="review.html">Открыть аудит фильтра</a><a class="chip" href="../analytics_output/keyword_filter_audit.csv">keyword_filter_audit.csv</a></div>
-        </aside>
-        <section class="list" id="kw-list">{''.join(row["html"] for row in rows)}</section>
-        <section class="link-block">
-            <strong>CSV</strong>
-            <div class="chip-list"><a class="chip" href="../analytics_output/keyword_stats.csv">keyword_stats.csv</a><a class="chip" href="../analytics_output/keyword_filter_audit.csv">keyword_filter_audit.csv</a></div>
-        </section>
-        <script>window.KEYWORD_DATA = {kw_json};</script>
-        <script>
-(function(){{
-    const DATA = window.KEYWORD_DATA || [];
-    const list = document.getElementById('kw-list');
-    const search = document.getElementById('kw-search');
-    const l1Select = document.getElementById('kw-l1');
-    const sortSelect = document.getElementById('kw-sort');
-    const totalEl = document.getElementById('kw-total');
-    const items = list ? Array.from(list.children) : [];
-
-    function applyFilters() {{
-        const q = (search.value || '').toLowerCase().trim();
-        const l1 = l1Select.value;
-        const sort = sortSelect.value;
-        let visible = 0;
-
-        items.forEach(el => {{
-            const kw = (el.dataset.keyword || '').toLowerCase();
-            const elL1 = el.dataset.l1 || '';
-            const match = (!q || kw.includes(q)) && (!l1 || elL1 === l1);
-            el.style.display = match ? '' : 'none';
-            if (match) visible++;
-        }});
-
-        if (sort === 'alpha') {{
-            const sorted = items.filter(el => el.style.display !== 'none');
-            sorted.sort((a, b) => (a.dataset.keyword || '').localeCompare(b.dataset.keyword || ''));
-            sorted.forEach(el => list.appendChild(el));
-        }}
-
-        if (totalEl) totalEl.textContent = visible;
-    }}
-
-    if (search) search.addEventListener('input', applyFilters);
-    if (l1Select) l1Select.addEventListener('change', applyFilters);
-    if (sortSelect) sortSelect.addEventListener('change', applyFilters);
-
-    // Keyword cloud (SVG, no external libs)
-    (function drawCloud() {{
-        const cloud = document.getElementById('keyword-cloud');
-        if (!cloud || !DATA.length) return;
-        const top = DATA.slice(0, 50);
-        const maxC = top[0].c;
-        cloud.innerHTML = '';
-        top.forEach(d => {{
-            const span = document.createElement('span');
-            span.textContent = d.k;
-            const size = 0.75 + (d.c / maxC) * 1.5;
-            span.style.cssText = 'display:inline-block;margin:0.25rem 0.5rem;cursor:pointer;transition:color 0.2s;'
-                + 'font-size:' + size.toFixed(2) + 'rem;color:var(--muted);';
-            span.onmouseenter = () => span.style.color = 'var(--accent)';
-            span.onmouseleave = () => span.style.color = 'var(--muted)';
-            span.onclick = () => {{ search.value = d.k; applyFilters(); }};
-            cloud.appendChild(span);
-        }});
-    }})();
-}})();
-        </script>
-    """
+    body = _JINJA_ENV.get_template(
+        'keyword_stats_body.html'
+    ).render(
+        v000=(str(len(rows))),
+        v001=(str(len(talks_with_public_keywords))),
+        v002=(str(len(hidden_rows))),
+        v003=(str(''.join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in l1_options))),
+        v004=(str(chip_section("Топ-30 частотных слов", top_links))),
+        v005=(str(''.join(row["html"] for row in rows))),
+        v006=(str(kw_json))
+    )
     write_text(
         "keywords/index.html",
         page_shell(
@@ -2260,137 +2169,13 @@ def generate_keyword_visualisations_page(records):
 
     import json as _json
 
-    body = f"""
-        <header>
-            <h1>Визуализации ключевых слов</h1>
-            <p>Интерактивная галерея: тренды по годам, контраст площадок и сеть со-встречаемости ключевых слов докладов.</p>
-        </header>
-
-        <section>
-            <h2>Контраст Зограф vs Рерих</h2>
-            <p style="color:var(--muted);font-size:0.9rem;">Какие ключевые слова чаще встречаются на каждой из двух площадок? Столбцы влево — преобладание на Зографских чтениях, вправо — на Рериховских.</p>
-            <div id="diverging-chart" style="width:100%;overflow-x:auto;margin:1.5rem 0;"></div>
-        </section>
-
-        <section>
-            <h2>Тренды по годам</h2>
-            <p style="color:var(--muted);font-size:0.9rem;">Как менялась частота top-20 ключевых слов с 2004 по 2026 год.</p>
-            <div id="bump-chart" style="width:100%;overflow-x:auto;margin:1.5rem 0;"></div>
-        </section>
-
-        <section>
-            <h2>Облако ключевых слов</h2>
-            <div id="keyword-cloud-viz" style="padding:1.5rem;background:rgba(255,255,255,0.02);border-radius:12px;text-align:center;line-height:2.5;"></div>
-        </section>
-
-        <section class="link-block">
-            <a class="chip" href="index.html">← К списку ключевых слов</a>
-            <a class="chip" href="review.html">Аудит фильтра</a>
-        </section>
-
-        <script>
-window.KEYWORD_DATA = {_json.dumps(diverging_data, ensure_ascii=False)};
-window.BUMP_DATA = {_json.dumps(bump_data, ensure_ascii=False)};
-window.TOP_KW = {_json.dumps([kw for kw, _ in counts.most_common(60)], ensure_ascii=False)};
-
-(function() {{
-    // Diverging bar chart (Zograf vs Roerich)
-    (function drawDiverging() {{
-        const container = document.getElementById('diverging-chart');
-        if (!container || !window.KEYWORD_DATA.length) return;
-        const data = window.KEYWORD_DATA;
-        const maxVal = Math.max(...data.map(d => Math.max(d.zograf, d.roerich)));
-        const barH = 22, gap = 4, labelW = 160, chartW = 600;
-        const h = data.length * (barH + gap) + 30;
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('viewBox', '0 0 ' + (labelW + chartW * 2 + 20) + ' ' + h);
-        svg.setAttribute('width', '100%');
-        svg.style.maxWidth = '900px';
-
-        const cx = labelW + chartW;
-        svg.innerHTML += '<line x1="' + cx + '" y1="5" x2="' + cx + '" y2="' + (h - 10) + '" stroke="var(--border)" stroke-width="1"/>';
-        svg.innerHTML += '<text x="' + (labelW + chartW / 2) + '" y="14" text-anchor="middle" fill="var(--accent)" font-size="11">Зограф</text>';
-        svg.innerHTML += '<text x="' + (cx + chartW / 2) + '" y="14" text-anchor="middle" fill="var(--accent2)" font-size="11">Рерих</text>';
-
-        data.forEach((d, i) => {{
-            const y = 25 + i * (barH + gap);
-            svg.innerHTML += '<text x="' + (labelW - 5) + '" y="' + (y + barH/2 + 4) + '" text-anchor="end" fill="var(--muted)" font-size="10">' + d.keyword + '</text>';
-            const zw = (d.zograf / maxVal) * chartW;
-            const rw = (d.roerich / maxVal) * chartW;
-            svg.innerHTML += '<rect x="' + (cx - zw) + '" y="' + y + '" width="' + zw + '" height="' + barH + '" fill="var(--accent)" opacity="0.7" rx="2"/>';
-            svg.innerHTML += '<rect x="' + cx + '" y="' + y + '" width="' + rw + '" height="' + barH + '" fill="var(--accent2)" opacity="0.7" rx="2"/>';
-            svg.innerHTML += '<text x="' + (cx - zw - 3) + '" y="' + (y + barH/2 + 4) + '" text-anchor="end" fill="var(--muted)" font-size="9">' + d.zograf + '</text>';
-            svg.innerHTML += '<text x="' + (cx + rw + 5) + '" y="' + (y + barH/2 + 4) + '" text-anchor="start" fill="var(--muted)" font-size="9">' + d.roerich + '</text>';
-        }});
-        container.appendChild(svg);
-    }})();
-
-    // Bump chart (keyword trends over time)
-    (function drawBump() {{
-        const container = document.getElementById('bump-chart');
-        if (!container || !window.BUMP_DATA.length) return;
-        const data = window.BUMP_DATA.slice(0, 15);
-        const years = [...new Set(data.flatMap(d => d.points.map(p => p[0])))].sort();
-        if (years.length < 2) return;
-        const W = 900, H = 400, pad = {{top:30, right:30, bottom:60, left:50}};
-        const xScale = (year) => pad.left + ((year - years[0]) / (years[years.length-1] - years[0])) * (W - pad.left - pad.right);
-        const maxCnt = Math.max(...data.flatMap(d => d.points.map(p => p[1])));
-        const yScale = (cnt) => H - pad.bottom - (cnt / maxCnt) * (H - pad.top - pad.bottom);
-        const colors = ['#22d3ee','#a78bfa','#f472b6','#10b981','#f97316','#fbbf24','#ec4899','#8b5cf6','#3b82f6','#06b6d4','#84cc16','#f59e0b','#ef4444','#6366f1','#14b8a6'];
-
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-        svg.setAttribute('width', '100%');
-        svg.style.maxWidth = '950px';
-
-        // Axes
-        svg.innerHTML += '<line x1="' + pad.left + '" y1="' + (H - pad.bottom) + '" x2="' + (W - pad.right) + '" y2="' + (H - pad.bottom) + '" stroke="var(--border)"/>';
-        years.forEach(y => {{
-            const x = xScale(y);
-            svg.innerHTML += '<text x="' + x + '" y="' + (H - pad.bottom + 15) + '" text-anchor="middle" fill="var(--soft)" font-size="9">' + y + '</text>';
-        }});
-
-        data.forEach((d, i) => {{
-            const color = colors[i % colors.length];
-            const pts = d.points;
-            let pathD = '';
-            pts.forEach((p, j) => {{
-                const x = xScale(p[0]), y = yScale(p[1]);
-                pathD += (j === 0 ? 'M' : 'L') + x + ',' + y + ' ';
-                svg.innerHTML += '<circle cx="' + x + '" cy="' + y + '" r="3" fill="' + color + '" opacity="0.8"><title>' + d.keyword + ' (' + p[0] + '): ' + p[1] + '</title></circle>';
-            }});
-            svg.innerHTML += '<path d="' + pathD + '" fill="none" stroke="' + color + '" stroke-width="2" opacity="0.7"/>';
-            // Label at last point
-            const last = pts[pts.length-1];
-            svg.innerHTML += '<text x="' + (xScale(last[0]) + 5) + '" y="' + (yScale(last[1]) + 3) + '" fill="' + color + '" font-size="10">' + d.keyword + '</text>';
-        }});
-        container.appendChild(svg);
-    }})();
-
-    // Cloud (same as keywords/index.html)
-    (function drawCloud() {{
-        const cloud = document.getElementById('keyword-cloud-viz');
-        if (!cloud || !window.TOP_KW.length) return;
-        const data = window.KEYWORD_DATA;
-        const maxDiff = Math.max(1, ...data.map(d => Math.max(d.zograf, d.roerich, 1)));
-        cloud.innerHTML = '';
-        data.forEach(d => {{
-            const span = document.createElement('span');
-            span.textContent = d.keyword;
-            const zr = Math.max(d.zograf, d.roerich);
-            const size = 0.8 + (zr / maxDiff) * 2;
-            const hue = d.diff >= 0 ? 270 : 340;
-            span.style.cssText = 'display:inline-block;margin:0.3rem 0.6rem;cursor:pointer;transition:color 0.2s;'
-                + 'font-size:' + size.toFixed(2) + 'rem;color:hsl(' + hue + ',60%,65%);';
-            span.onmouseenter = () => span.style.color = 'hsl(' + hue + ',90%,80%)';
-            span.onmouseleave = () => span.style.color = 'hsl(' + hue + ',60%,65%)';
-            span.title = 'Зограф: ' + d.zograf + ' / Рерих: ' + d.roerich;
-            cloud.appendChild(span);
-        }});
-    }})();
-}})();
-        </script>
-    """
+    body = _JINJA_ENV.get_template(
+        'keyword_visualisations_body.html'
+    ).render(
+        v000=(str(_json.dumps(diverging_data, ensure_ascii=False))),
+        v001=(str(_json.dumps(bump_data, ensure_ascii=False))),
+        v002=(str(_json.dumps([kw for kw, _ in counts.most_common(60)], ensure_ascii=False)))
+    )
 
     write_text(
         "keywords/visualisations.html",
@@ -2859,354 +2644,15 @@ def generate_voting_page(records):
     years = sorted({talk["year"] for talk in talks if talk["year"]}, reverse=True)
     default_year = years[0] if years else BUILD_DATE[:4]
     payload = json.dumps(talks, ensure_ascii=False).replace("</", "<\\/")
-    body = f"""
-        <style>
-            .vote-toolbar {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; align-items: end; margin: 1.2rem 0; }}
-            .vote-toolbar label {{ display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.86rem; }}
-            .vote-toolbar select {{ width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.62rem 0.7rem; }}
-            .vote-actions {{ display: flex; flex-wrap: wrap; gap: 0.5rem; }}
-            .vote-actions button {{ background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.62rem 0.8rem; cursor: pointer; }}
-            .vote-actions button:hover {{ border-color: var(--accent); }}
-            .vote-status {{ margin: -0.4rem 0 1rem; color: var(--muted); font-size: 0.88rem; min-height: 1.3rem; }}
-            .vote-identity {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; align-items: end; margin: 1.2rem 0; padding: 1rem; border: 1px solid var(--border); border-radius: 8px; background: rgba(255,255,255,0.025); }}
-            .vote-identity label {{ display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.86rem; }}
-            .vote-identity input {{ width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.62rem 0.7rem; }}
-            .vote-identity p {{ grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 0.88rem; }}
-            .vote-row {{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; }}
-            .vote-title {{ display: grid; gap: 0.35rem; min-width: 0; }}
-            .vote-title strong {{ overflow-wrap: anywhere; }}
-            .vote-checks {{ display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }}
-            .vote-checks label {{ display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--border); border-radius: 6px; padding: 0.45rem 0.6rem; color: var(--muted); background: rgba(255,255,255,0.02); white-space: nowrap; }}
-            .vote-checks input {{ width: 1rem; height: 1rem; }}
-            .vote-note {{ grid-column: 1 / -1; display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.86rem; }}
-            .vote-note textarea {{ width: 100%; min-height: 4.2rem; resize: vertical; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 0.75rem; font: inherit; line-height: 1.45; }}
-            .vote-note textarea:focus {{ outline: 2px solid rgba(150, 185, 255, 0.35); border-color: var(--accent); }}
-            @media (max-width: 720px) {{
-                .vote-row {{ grid-template-columns: 1fr; }}
-                .vote-checks {{ justify-content: flex-start; }}
-            }}
-        </style>
-        <header>
-            <h1>Отметки слушателя по докладам</h1>
-            <p>Локальная страница для фиксации двух наблюдений по каждому докладу: что действительно слушали и какие выступления понравились.</p>
-        </header>
-        <aside class="caveat-block" role="note" aria-label="Local voting caveat">
-            <strong>Статический режим</strong>
-            <p>GitHub Pages не принимает голоса на сервер. Отметки, комментарии и email сохраняются только в этом браузере, в localStorage; для передачи редактору, организатору или исследователю используйте экспорт CSV/JSON или копирование JSON.</p>
-        </aside>
-        <section class="vote-identity" aria-label="Кто заполняет отметки">
-            <label>Email заполняющего *
-                <input type="email" id="vote-respondent-email" autocomplete="email" required placeholder="name@example.org">
-            </label>
-            <label>Имя или подпись
-                <input type="text" id="vote-respondent-name" autocomplete="name" maxlength="160" placeholder="Как подписать выгрузку">
-            </label>
-            <p>Экспорт и копирование по умолчанию не анонимны: без email файл или JSON не формируются. Email нужен, чтобы редактор мог отличать независимые свидетельства и при необходимости уточнить спорные отметки.</p>
-        </section>
-        <section class="grid">
-            <article class="card"><strong>Год</strong><div class="metric" id="vote-year">{esc(default_year)}</div></article>
-            <article class="card"><strong>Доклады в выборке</strong><div class="metric" id="vote-total">0</div></article>
-            <article class="card"><strong>Слушали</strong><div class="metric" id="vote-heard">0</div></article>
-            <article class="card"><strong>Понравилось</strong><div class="metric" id="vote-liked">0</div></article>
-        </section>
-        <section class="vote-toolbar" aria-label="Фильтры голосования">
-            <label>Год
-                <select id="vote-year-filter"></select>
-            </label>
-            <label>Секция
-                <select id="vote-session-filter"></select>
-            </label>
-            <div class="vote-actions">
-                <button type="button" id="vote-send-teacher">Отправить голосование</button>
-                <button type="button" id="vote-export-csv">Экспорт CSV</button>
-                <button type="button" id="vote-export-json">Экспорт JSON</button>
-                <button type="button" id="vote-copy-json">Скопировать JSON</button>
-                <button type="button" id="vote-clear-year">Очистить год</button>
-            </div>
-        </section>
-        <p class="vote-status" id="vote-status" aria-live="polite"></p>
-        <section class="list" id="vote-list"></section>
-        <script type="application/json" id="talk-vote-data">{payload}</script>
-        <script>
-        (() => {{
-            const talks = JSON.parse(document.getElementById('talk-vote-data').textContent);
-            const storageKey = 'indology-talk-votes-v1';
-            const respondentKey = 'indology-talk-vote-respondent-v1';
-            const yearFilter = document.getElementById('vote-year-filter');
-            const sessionFilter = document.getElementById('vote-session-filter');
-            const list = document.getElementById('vote-list');
-            const status = document.getElementById('vote-status');
-            const respondentEmail = document.getElementById('vote-respondent-email');
-            const respondentName = document.getElementById('vote-respondent-name');
-            const stats = {{
-                year: document.getElementById('vote-year'),
-                total: document.getElementById('vote-total'),
-                heard: document.getElementById('vote-heard'),
-                liked: document.getElementById('vote-liked')
-            }};
-            const years = [...new Set(talks.map(t => t.year).filter(Boolean))].sort((a, b) => b - a);
-            let votes = loadVotes();
-            let respondent = loadRespondent();
-
-            function loadVotes() {{
-                try {{
-                    return JSON.parse(localStorage.getItem(storageKey) || '{{}}');
-                }} catch (error) {{
-                    return {{}};
-                }}
-            }}
-
-            function saveVotes() {{
-                localStorage.setItem(storageKey, JSON.stringify(votes));
-            }}
-
-            function loadRespondent() {{
-                try {{
-                    return JSON.parse(localStorage.getItem(respondentKey) || '{{}}');
-                }} catch (error) {{
-                    return {{}};
-                }}
-            }}
-
-            function saveRespondent() {{
-                respondent.email = respondentEmail.value.trim();
-                respondent.name = respondentName.value.trim();
-                localStorage.setItem(respondentKey, JSON.stringify(respondent));
-            }}
-
-            function renderRespondent() {{
-                respondentEmail.value = respondent.email || '';
-                respondentName.value = respondent.name || '';
-            }}
-
-            function escapeHtml(value) {{
-                return String(value || '').replace(/[&<>"']/g, ch => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[ch]));
-            }}
-
-            function currentYear() {{
-                return Number(yearFilter.value || years[0] || {json.dumps(default_year)});
-            }}
-
-            function currentRows() {{
-                const year = currentYear();
-                const session = sessionFilter.value || 'all';
-                return talks.filter(t => t.year === year && (session === 'all' || t.session === session));
-            }}
-
-            function renderYearOptions() {{
-                yearFilter.innerHTML = years.map(year => `<option value="${{year}}">${{year}}</option>`).join('');
-                yearFilter.value = String(years[0] || {json.dumps(default_year)});
-            }}
-
-            function renderSessionOptions() {{
-                const year = currentYear();
-                const sessions = [...new Set(talks.filter(t => t.year === year).map(t => t.session))].sort((a, b) => a.localeCompare(b, 'ru'));
-                const previous = sessionFilter.value;
-                sessionFilter.innerHTML = '<option value="all">Все секции</option>' + sessions.map(session => `<option value="${{escapeHtml(session)}}">${{escapeHtml(session)}}</option>`).join('');
-                sessionFilter.value = sessions.includes(previous) ? previous : 'all';
-            }}
-
-            function render() {{
-                const rows = currentRows();
-                const heard = rows.filter(t => votes[t.id]?.heard).length;
-                const liked = rows.filter(t => votes[t.id]?.liked).length;
-                stats.year.textContent = String(currentYear());
-                stats.total.textContent = String(rows.length);
-                stats.heard.textContent = String(heard);
-                stats.liked.textContent = String(liked);
-                list.innerHTML = rows.map(t => {{
-                    const vote = votes[t.id] || {{}};
-                    const meta = [t.series + ' ' + t.year, t.date, t.time, t.session, t.speaker].filter(Boolean).join(' · ');
-                    return `<article class="talk vote-row" data-id="${{escapeHtml(t.id)}}">
-                        <div class="vote-title">
-                            <strong><a href="${{escapeHtml(t.path)}}">${{escapeHtml(t.title)}}</a></strong>
-                            <div class="meta">${{escapeHtml(meta)}}</div>
-                        </div>
-                        <div class="vote-checks">
-                            <label><input type="checkbox" data-field="heard" ${{vote.heard ? 'checked' : ''}}>Слушал(а)</label>
-                            <label><input type="checkbox" data-field="liked" ${{vote.liked ? 'checked' : ''}}>Понравилось</label>
-                        </div>
-                        <label class="vote-note">
-                            <span>Комментарий для редактора</span>
-                            <textarea data-field="comment" maxlength="1000" placeholder="Например: доклад был онлайн, порядок изменился, выступление отменили, слушал(а) запись.">${{escapeHtml(vote.comment || '')}}</textarea>
-                        </label>
-                    </article>`;
-                }}).join('');
-            }}
-
-            function rowsForExport() {{
-                const exportedAt = new Date().toISOString();
-                const respondentForExport = {{
-                    respondent_email: respondentEmail.value.trim(),
-                    respondent_name: respondentName.value.trim(),
-                    visibility_mode: 'identified',
-                    exported_at: exportedAt,
-                    source_page: location.href
-                }};
-                return currentRows().map(t => ({{
-                    ...respondentForExport,
-                    id: t.id,
-                    year: t.year,
-                    series: t.series,
-                    date: t.date,
-                    time: t.time,
-                    session: t.session,
-                    speaker: t.speaker,
-                    title: t.title,
-                    heard: Boolean(votes[t.id]?.heard),
-                    liked: Boolean(votes[t.id]?.liked),
-                    comment: String(votes[t.id]?.comment || '').trim(),
-                    url: new URL(t.path, location.href).href
-                }}));
-            }}
-
-            function download(filename, mime, content) {{
-                const blob = new Blob([content], {{type: mime}});
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = filename;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                URL.revokeObjectURL(url);
-            }}
-
-            function csvEscape(value) {{
-                return '"' + String(value ?? '').replace(/"/g, '""') + '"';
-            }}
-
-            function setStatus(message) {{
-                status.textContent = message;
-                window.clearTimeout(setStatus.timer);
-                setStatus.timer = window.setTimeout(() => {{
-                    status.textContent = '';
-                }}, 5000);
-            }}
-
-            function requireRespondent() {{
-                saveRespondent();
-                if (!respondentEmail.value.trim()) {{
-                    setStatus('Укажите email заполняющего: экспорт и копирование по умолчанию не анонимны.');
-                    respondentEmail.focus();
-                    return false;
-                }}
-                if (respondentEmail.validity && !respondentEmail.validity.valid) {{
-                    setStatus('Проверьте формат email перед экспортом.');
-                    respondentEmail.focus();
-                    return false;
-                }}
-                return true;
-            }}
-
-            async function copyText(text) {{
-                if (navigator.clipboard?.writeText) {{
-                    await navigator.clipboard.writeText(text);
-                    return;
-                }}
-                const textarea = document.createElement('textarea');
-                textarea.value = text;
-                textarea.setAttribute('readonly', '');
-                textarea.style.position = 'fixed';
-                textarea.style.left = '-9999px';
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand('copy');
-                textarea.remove();
-            }}
-
-            document.getElementById('vote-export-csv').addEventListener('click', () => {{
-                if (!requireRespondent()) return;
-                const rows = rowsForExport();
-                const fields = ['respondent_email', 'respondent_name', 'visibility_mode', 'exported_at', 'source_page', 'id', 'year', 'series', 'date', 'time', 'session', 'speaker', 'title', 'heard', 'liked', 'comment', 'url'];
-                const csv = [fields.join(','), ...rows.map(row => fields.map(field => csvEscape(row[field])).join(','))].join('\\n');
-                download(`indology-talk-votes-${{currentYear()}}.csv`, 'text/csv;charset=utf-8', csv + '\\n');
-                setStatus('CSV-файл подготовлен для отправки редактору.');
-            }});
-
-            document.getElementById('vote-export-json').addEventListener('click', () => {{
-                if (!requireRespondent()) return;
-                download(`indology-talk-votes-${{currentYear()}}.json`, 'application/json;charset=utf-8', JSON.stringify(rowsForExport(), null, 2));
-                setStatus('JSON-файл подготовлен для отправки редактору.');
-            }});
-
-            document.getElementById('vote-copy-json').addEventListener('click', async () => {{
-                if (!requireRespondent()) return;
-                try {{
-                    await copyText(JSON.stringify(rowsForExport(), null, 2));
-                    setStatus('JSON скопирован. Его можно вставить в письмо или сообщение администратору.');
-                }} catch (error) {{
-                    setStatus('Не удалось скопировать JSON автоматически. Используйте экспорт JSON.');
-                }}
-            }});
-
-            const teacherFormUrl = {json.dumps(VOTE_TEACHER_FORM_URL)};
-            document.getElementById('vote-send-teacher').addEventListener('click', async () => {{
-                if (!requireRespondent()) return;
-                try {{
-                    await copyText(JSON.stringify(rowsForExport(), null, 2));
-                }} catch (error) {{
-                    setStatus('Не удалось скопировать JSON. Используйте «Экспорт JSON» и приложите файл к форме.');
-                    return;
-                }}
-                if (teacherFormUrl) {{
-                    window.open(teacherFormUrl, '_blank', 'noopener');
-                    setStatus('JSON скопирован и открыта форма голосования. Вставьте его в поле «JSON выгрузки» и отправьте.');
-                }} else {{
-                    setStatus('JSON скопирован. Вставьте его в форму голосования (ссылку на форму даст преподаватель).');
-                }}
-            }});
-
-            document.getElementById('vote-clear-year').addEventListener('click', () => {{
-                for (const talk of talks.filter(t => t.year === currentYear())) {{
-                    delete votes[talk.id];
-                }}
-                saveVotes();
-                render();
-            }});
-
-            list.addEventListener('change', event => {{
-                const input = event.target;
-                if (!input.matches('input[type="checkbox"]')) return;
-                const row = input.closest('[data-id]');
-                const id = row?.dataset.id;
-                const field = input.dataset.field;
-                if (!id || !field) return;
-                votes[id] = votes[id] || {{}};
-                votes[id][field] = input.checked;
-                saveVotes();
-                render();
-            }});
-
-            list.addEventListener('input', event => {{
-                const input = event.target;
-                if (!input.matches('textarea[data-field="comment"]')) return;
-                const row = input.closest('[data-id]');
-                const id = row?.dataset.id;
-                if (!id) return;
-                votes[id] = votes[id] || {{}};
-                votes[id].comment = input.value;
-                if (!votes[id].heard && !votes[id].liked && !votes[id].comment.trim()) {{
-                    delete votes[id];
-                }}
-                saveVotes();
-            }});
-
-            yearFilter.addEventListener('change', () => {{
-                renderSessionOptions();
-                render();
-            }});
-            sessionFilter.addEventListener('change', render);
-            respondentEmail.addEventListener('input', saveRespondent);
-            respondentName.addEventListener('input', saveRespondent);
-
-            renderRespondent();
-            renderYearOptions();
-            renderSessionOptions();
-            render();
-        }})();
-        </script>
-    """
+    body = _JINJA_ENV.get_template(
+        'voting_body.html'
+    ).render(
+        v000=(str(esc(default_year))),
+        v001=(str(payload)),
+        v002=(str(json.dumps(default_year))),
+        v003=(str(json.dumps(default_year))),
+        v004=(str(json.dumps(VOTE_TEACHER_FORM_URL)))
+    )
     write_text(
         "voting.html",
         page_shell(
@@ -3243,103 +2689,11 @@ def generate_known_relationships_page(data):
             "</tr>"
         )
 
-    body = f"""
-        <header>
-            <h1>Известные внесетевые связи</h1>
-            <p>Кураторский слой отношений между участниками, которые не всегда видны из совместных докладов, сессий или аффилиаций.</p>
-        </header>
-        <div class="article-container">
-            <article>
-            <div class="note">
-                Эта таблица не является доказательством сама по себе. Она хранит проверяемые сведения для редактора: научное руководство, ученичество, семейные связи, прежнюю работу и другие отношения, которые могут объяснять структуру поля, но не выводятся автоматически из конференционной сети.
-            </div>
-
-            <style>
-                #relationships-table th {{
-                    cursor: pointer;
-                    user-select: none;
-                    position: relative;
-                    padding-right: 20px;
-                }}
-                #relationships-table th:hover {{
-                    background-color: rgba(0, 0, 0, 0.05);
-                }}
-                #relationships-table th::after {{
-                    content: " ↕";
-                    font-size: 0.8em;
-                    color: #aaa;
-                    position: absolute;
-                    right: 5px;
-                }}
-                #relationships-table th.asc::after {{
-                    content: " ↑";
-                    color: #000;
-                }}
-                #relationships-table th.desc::after {{
-                    content: " ↓";
-                    color: #000;
-                }}
-            </style>
-
-            <table class="data" id="relationships-table">
-                <thead>
-                    <tr><th>Источник связи</th><th>Тип связи</th><th>Связанный участник</th><th>Период / время</th></tr>
-                </thead>
-                <tbody>{''.join(relation_rows)}</tbody>
-            </table>
-
-            <p class="footnote" style="margin-top: 10px; font-size: 0.9em; color: var(--text-muted, #666);">
-                <em>* Все сведения в перечне верифицированы согласно редактору.</em>
-            </p>
-
-            <script>
-            (function() {{
-                const table = document.getElementById('relationships-table');
-                if (!table) return;
-                const headers = table.querySelectorAll('th');
-                const tbody = table.querySelector('tbody');
-                
-                headers.forEach((header, index) => {{
-                    header.addEventListener('click', () => {{
-                        const rows = Array.from(tbody.querySelectorAll('tr'));
-                        const isAsc = header.classList.contains('asc');
-                        
-                        // Reset all headers
-                        headers.forEach(h => h.classList.remove('asc', 'desc'));
-                        
-                        header.classList.add(isAsc ? 'desc' : 'asc');
-                        
-                        rows.sort((rowA, rowB) => {{
-                            const cellA = rowA.cells[index].innerText.trim();
-                            const cellB = rowB.cells[index].innerText.trim();
-                            
-                            if (!cellA && cellB) return 1;
-                            if (cellA && !cellB) return -1;
-                            if (!cellA && !cellB) return 0;
-                            
-                            return isAsc 
-                                ? cellB.localeCompare(cellA, 'ru') 
-                                : cellA.localeCompare(cellB, 'ru');
-                        }});
-                        
-                        tbody.append(...rows);
-                    }});
-                }});
-            }})();
-            </script>
-
-            <h2>Как пополнять</h2>
-            <p>Добавляйте новые строки в <a href="curation/known_relationships.csv">curation/known_relationships.csv</a>.</p>
-
-            <h2>Как использовать</h2>
-            <ul>
-                <li>Не смешивать этот слой с соавторством: семейная, педагогическая или рабочая связь не означает совместную публикацию.</li>
-                <li>Использовать как объяснительный контекст для сетевых графов и гипотез, а не как самостоятельное обвинение.</li>
-                <li>Разводить направление связи: «учитель», «ученик», «супруг(а)», «работал у/на» имеют разные социальные смыслы.</li>
-            </ul>
-            </article>
-        </div>
-    """
+    body = _JINJA_ENV.get_template(
+        'known_relationships_body.html'
+    ).render(
+        v000=(str(''.join(relation_rows)))
+    )
     write_text(
         "known-relationships.html",
         page_shell(
@@ -3410,66 +2764,16 @@ def generate_registry_page(data):
             "</tr>"
         )
 
-    body = f"""
-        <header>
-            <h1>Индологи вне программы чтений</h1>
-            <p>Реестр индологов, которые <strong>ни разу не выступали</strong> на Зографских или Рериховских чтениях. Это отдельный от каталога докладчиков слой: эти учёные не входят в конференционную статистику ({esc(str(data.get('summary', {}).get('total_scholars', '')))} докладчиков / {esc(str(data.get('summary', {}).get('unique_presentations', '')))} докладов).</p>
-        </header>
-        <div class="article-container">
-            <article>
-            <div class="note">
-                Список собран из категорий Википедии и Wikidata (см. <a href="docs/roster-merge-design.md">дизайн слияния ростера</a>) и сопоставлен с базой докладов. Запись со статусом «требуется источник» помечена <span class="needs-source">(?)</span> и не считается подтверждённой. Полный каталог докладчиков — на <a href="index.html">главной странице</a> и в <a href="s/index.html">указателе учёных</a>.
-            </div>
-
-            <p class="footnote" style="font-size:0.9em;color:var(--text-muted,#666);">
-                Всего в реестре: <strong>{len(rows)}</strong> · с подтверждённым источником: <strong>{verified}</strong> · требуют источника: <strong>{len(rows) - verified}</strong>.
-            </p>
-
-            <style>
-                .needs-source {{ color: #b8860b; font-weight: 600; }}
-                #registry-table th {{ cursor: pointer; user-select: none; position: relative; padding-right: 20px; }}
-                #registry-table th::after {{ content: " ↕"; font-size: 0.8em; color: #aaa; position: absolute; right: 5px; }}
-                #registry-table th.asc::after {{ content: " ↑"; color: #000; }}
-                #registry-table th.desc::after {{ content: " ↓"; color: #000; }}
-            </style>
-
-            <table class="data" id="registry-table">
-                <thead>
-                    <tr><th>ФИО</th><th>Годы</th><th>Сфера</th><th>Роль</th><th>Аффилиация</th></tr>
-                </thead>
-                <tbody>{''.join(table_rows)}</tbody>
-            </table>
-
-            <script>
-            (function() {{
-                const table = document.getElementById('registry-table');
-                if (!table) return;
-                const headers = table.querySelectorAll('th');
-                const tbody = table.querySelector('tbody');
-                headers.forEach((header, index) => {{
-                    header.addEventListener('click', () => {{
-                        const tr = Array.from(tbody.querySelectorAll('tr'));
-                        const isAsc = header.classList.contains('asc');
-                        headers.forEach(h => h.classList.remove('asc', 'desc'));
-                        header.classList.add(isAsc ? 'desc' : 'asc');
-                        tr.sort((a, b) => {{
-                            const x = a.cells[index].innerText.trim();
-                            const y = b.cells[index].innerText.trim();
-                            if (!x && y) return 1;
-                            if (x && !y) return -1;
-                            return isAsc ? y.localeCompare(x, 'ru') : x.localeCompare(y, 'ru');
-                        }});
-                        tbody.append(...tr);
-                    }});
-                }});
-            }})();
-            </script>
-
-            <h2>Как пополнять</h2>
-            <p>Добавляйте или правьте строки в <a href="curation/non_participant_indologists.csv">curation/non_participant_indologists.csv</a>. Запись со <code>status=verified</code> обязана иметь непустой <code>source_url</code>. Сид-генератор — <code>tools/build_non_participant_registry.py</code>.</p>
-            </article>
-        </div>
-    """
+    body = _JINJA_ENV.get_template(
+        'registry_body.html'
+    ).render(
+        v000=(str(esc(str(data.get('summary', {}).get('total_scholars', ''))))),
+        v001=(str(esc(str(data.get('summary', {}).get('unique_presentations', ''))))),
+        v002=(str(len(rows))),
+        v003=(str(verified)),
+        v004=(str(len(rows) - verified)),
+        v005=(str(''.join(table_rows)))
+    )
     write_text(
         "indologists.html",
         page_shell(
@@ -5089,121 +4393,31 @@ def generate_findings_page(data, records):
 
     serialized_bridges = json.dumps(bridges_data, ensure_ascii=False)
 
-    body = f"""
-        <div class="lang-toggle-container">
-            <button id="lang-toggle-btn" onclick="toggleLanguage()">English</button>
-        </div>
-
-        <header>
-            <h1 class="bilingual-text" data-ru="Главные выводы статьи" data-en="Key Findings of the Article">Главные выводы статьи</h1>
-            <p class="bilingual-text" data-ru="Эта страница переводит последнюю версию статьи из режима доказательства в режим чтения сайта: что означают базовые числа архива и куда на сайте идти, чтобы проверить каждый вывод." data-en="This page translates the latest version of the article from proof mode to site reading mode: what the basic numbers of the archive mean and where to go on the site to verify each conclusion.">Эта страница переводит последнюю версию статьи из режима доказательства в режим чтения сайта: что означают базовые числа архива и куда на сайте идти, чтобы проверить каждый вывод.</p>
-        </header>
-
-        <aside class="caveat-block" role="note" aria-label="Article corpus pause">
-            <strong class="bilingual-text" data-ru="Корпус и статья пересчитаны" data-en="Corpus & Article Recalculated">Корпус и статья пересчитаны</strong>
-            <p class="bilingual-text" data-ru="Показатели статьи рассчитаны для текущего расширенного каталога: {esc(total_scholars)} ученых, {esc(unique_presentations)} уникальных докладов и {esc(author_participations)} авторских участий. Классификация масштаба аргумента выполнена по всем докладам и повторно проверена для предварительных L2/L3." data-en="Article metrics are computed for the current expanded catalog: {esc(total_scholars)} scholars, {esc(unique_presentations)} unique presentations, and {esc(author_participations)} author participations. Argument scale classification is applied to all papers and re-verified for preliminary L2/L3.">Показатели статьи рассчитаны для текущего расширенного каталога: {esc(total_scholars)} ученых, {esc(unique_presentations)} уникальных докладов и {esc(author_participations)} авторских участий. Классификация масштаба аргумента выполнена по всем докладам и повторно проверена для предварительных L2/L3.</p>
-        </aside>
-
-        {findings_style}
-
-        <!-- Interactive Cross-Cohort Orbit Scatter Plot -->
-        <section class="orbit-scatter-card">
-            <h2 class="bilingual-text" data-ru="Орбита перекрёстной когорты (Зограф × Рерих)" data-en="Cross-Cohort Orbit Scatter (Zograf × Roerich)">Орбита перекрёстной когорты (Зограф × Рерих)</h2>
-            <p class="bilingual-text" style="color:var(--muted); font-size:0.9rem;" data-ru="Каждая точка представляет исследователя. Смещение от пунктирной диагонали показывает баланс его активности между двумя площадками. Масштабируйте/наведите мышь для деталей, нажмите для перехода в профиль." data-en="Each dot represents a researcher. The offset from the dashed diagonal indicates their activity balance between the two venues. Hover for details, click to visit their profile.">Каждая точка представляет исследователя. Смещение от пунктирной диагонали показывает баланс его активности между двумя площадками. Масштабируйте/наведите мышь для деталей, нажмите для перехода в профиль.</p>
-            
-            <div id="scatter-chart-wrapper" style="position:relative; width:100%; overflow:hidden;">
-                <!-- Responsive SVG Plot -->
-                <svg id="scatter-svg" viewBox="0 0 800 480" style="width:100%; height:auto; background:rgba(0,0,0,0.15); border-radius:8px;"></svg>
-                <div id="scatter-tooltip"></div>
-            </div>
-
-            <div class="legend-container">
-                <div class="legend-item">
-                    <span class="legend-color" style="background:#ff7b00;"></span>
-                    <span class="bilingual-text" data-ru="Участвовал в обоих (Мост)" data-en="Attended both (Bridge)">Участвовал в обоих (Мост)</span>
-                </div>
-                <div class="legend-item">
-                    <span class="legend-color" style="background:#2b82c9;"></span>
-                    <span class="bilingual-text" data-ru="Только Зографские чтения" data-en="Zograf Readings only">Только Зографские чтения</span>
-                </div>
-                <div class="legend-item">
-                    <span class="legend-color" style="background:#b83280;"></span>
-                    <span class="bilingual-text" data-ru="Только Рериховские чтения" data-en="Roerich Readings only">Только Рериховские чтения</span>
-                </div>
-            </div>
-
-            <aside class="caveat-block" role="note" style="margin-top: 1.2rem; border-left: 3px solid var(--accent2); background: rgba(255,255,255,0.01);">
-                <strong class="bilingual-text" data-ru="Источниковедческая оговорка" data-en="Source Caveat">Источниковедческая оговорка</strong>
-                <p class="bilingual-text" data-ru="Этот график показывает распределение докладов исключительно на основе официально опубликованных программ. Наблюдаемый баланс является медийным фактом программы, а не полной академической биографией." data-en="This scatter plot depicts the distribution of presentations solely based on officially published program metadata. The observed balance is a structural fact of the programs, not a complete scholarly biography.">Этот график показывает распределение докладов исключительно на основе официально опубликованных программ. Наблюдаемый баланс является медийным фактом программы, а не полной академической биографией.</p>
-            </aside>
-        </section>
-
-        <h2 class="bilingual-text" data-ru="Сначала после сверки чисел" data-en="First, After Number Verification">Сначала после сверки чисел</h2>
-        <section class="grid">
-            {''.join(checked_cards)}
-        </section>
-
-        <h2 class="bilingual-text" data-ru="Остальные 9 визуальных гипотез" data-en="The Other 9 Visual Hypotheses">Остальные 9 визуальных гипотез</h2>
-        <section class="grid">
-            {''.join(hypothesis_cards)}
-        </section>
-
-        <h2 class="bilingual-text" data-ru="Как читать эти числа" data-en="How to Read These Numbers">Как читать эти числа</h2>
-        <section class="list">
-            <article class="talk">
-                <strong class="bilingual-text" data-ru="Не превращать компактность в обвинение" data-en="Do Not Turn Compactness Into Blame">Не превращать компактность в обвинение</strong>
-                <div class="meta bilingual-text" data-ru="Программы показывают публичный итог отбора, но не заявки, отказы и внутренние решения. Поэтому статья говорит о наблюдаемой компактности, возвращаемости и проницаемости, а не о доказанной закрытости." data-en="Programs show the public outcome of selection, not applications, rejections, or internal decisions. Therefore, the article refers to observed compactness, retention, and permeability, rather than proven exclusiveness.">Программы показывают публичный итог отбора, но не заявки, отказы и внутренние решения. Поэтому статья говорит о наблюдаемой компактности, возвращаемости и проницаемости, а не о доказанной закрытости.</div>
-            </article>
-            <article class="talk">
-                <strong class="bilingual-text" data-ru="Не читать город как биографию" data-en="Do Not Read City as Biography">Не читать город как биографию</strong>
-                <div class="meta bilingual-text" data-ru="Зографский формат часто дает город, а не учреждение. Региональный или периферийный маркер - начало вопроса о траектории участника, а не готовый ответ о его месте работы." data-en="The Zograf format frequently cites the city rather than the institution. A regional or peripheral marker is the beginning of a question about a participant's trajectory, not a ready answer about their employment.">Не читать город как биографию</div>
-            </article>
-            <article class="talk">
-                <strong class="bilingual-text" data-ru="Не считать микрокейс слабостью" data-en="Do Not Deem Micro-Case a Weakness">Не считать микрокейс слабостью</strong>
-                <div class="meta bilingual-text" data-ru="Для филологической, текстологической и историко-религиоведческой работы микрокейс часто является основной формой надежной аргументации. Неожиданность не в его наличии, а в почти полном отсутствии публичного жанра больших синтезов." data-en="For philological, textual, and historical-religious research, a micro-case is often the primary form of sound argument. The surprise is not its presence, but the near-total absence of a public genre of broad syntheses.">Для филологической, текстологической и историко-религиоведческой работы микрокейс часто является основной формой надежной аргументации. Неожиданность не в его наличии, а в почти полном отсутствии публичного жанра больших синтезов.</div>
-            </article>
-        </section>
-
-        <h2 class="bilingual-text" data-ru="Проверить на сайте" data-en="Verify on the Site">Проверить на сайте</h2>
-        <section class="link-block">
-            <strong class="bilingual-text" data-ru="Входы в данные" data-en="Data Gateways">Входы в данные</strong>
-            <div class="chip-list">
-                <a class="chip bilingual-text" href="../findings/visualisations.html" data-ru="Интерактивные визуализации" data-en="Interactive Visualizations">Интерактивные визуализации</a>
-                <a class="chip bilingual-text" href="../gumilyov/" data-ru="Шкала Гумилева" data-en="Gumilyov Scale">Шкала Гумилева</a>
-                <a class="chip bilingual-text" href="../generations/" data-ru="Поколения" data-en="Generations">Поколения</a>
-                <a class="chip bilingual-text" href="../videos/" data-ru="Видеоархив" data-en="Video Archive">Видеоархив</a>
-                <a class="chip bilingual-text" href="../conferences/" data-ru="Годы и программы" data-en="Years & Programs">Годы и программы</a>
-                <a class="chip bilingual-text" href="../themes/" data-ru="Тематические рубрики" data-en="Themes">Тематические рубрики</a>
-                <a class="chip bilingual-text" href="../findings/renou.html" data-ru="Слой Рену" data-en="Renou Layer">Слой Рену</a>
-                <a class="chip bilingual-text" href="../findings/renou-comparison.html" data-ru="Сравнение Рену" data-en="Renou Comparison">Сравнение Рену</a>
-                <a class="chip bilingual-text" href="../search.html" data-ru="Поиск по докладам" data-en="Search Papers">Поиск по докладам</a>
-                <a class="chip bilingual-text" href="../download-data.html" data-ru="CSV, JSON, SQLite" data-en="CSV, JSON, SQLite">CSV, JSON, SQLite</a>
-            </div>
-        </section>
-
-        <h2 class="bilingual-text" data-ru="Что пока держать в очереди проверки" data-en="What to Keep in the Verification Queue for Now">Что пока держать в очереди проверки</h2>
-        <section class="grid">
-            <article class="card">
-                <strong class="bilingual-text" data-ru="Публикационная конверсия" data-en="Publication Conversion">Публикационная конверсия</strong>
-                <div class="meta bilingual-text" data-ru="Пока не выносить как вывод: в БД есть PDF-источники, но нужен слой сопоставления доклада с публикацией, сборником или устойчивой серией." data-en="Do not frame as a firm finding yet: the database has PDF sources, but we need a layer linking presentations to papers, proceedings, or stable series.">Пока не выносить как вывод: в БД есть PDF-источники, но нужен слой сопоставления доклада с публикацией, сборником или устойчивой серией.</div>
-            </article>
-            <article class="card">
-                <strong class="bilingual-text" data-ru="Authority-слой для городов" data-en="Authority Layer for Cities">Authority-слой для городов</strong>
-                <div class="meta bilingual-text" data-ru="Городские метки уже можно визуализировать как публичную репрезентацию, но проверка реального места работы требует биографических и институциональных authority-записей." data-en="City labels can already be visualized as public representation, but verifying actual employment requires biographical and institutional authority records.">Городские метки уже можно визуализировать как публичную репрезентацию, но проверка реального места работы требует биографических и институциональных authority-записей.</div>
-            </article>
-            <article class="card">
-                <strong class="bilingual-text" data-ru="Возрастная гипотеза G3" data-en="Age Hypothesis G3">Возрастная гипотеза G3</strong>
-                <div class="meta bilingual-text" data-ru="Расширенный корпус не подтвердил старший возраст авторов широких обобщений; этот результат лучше держать как отрицательный контроль, а не как центральную визуальную гипотезу." data-en="The expanded corpus did not confirm the older age of authors of broad generalizations; this outcome is best kept as a negative control rather than a central visual hypothesis.">Расширенный корпус не подтвердил старший возраст авторов широких обобщений; этот результат лучше держать как отрицательный контроль, а не как центральную визуальную гипотезу.</div>
-            </article>
-        </section>
-
-        <aside class="caveat-block" role="note" aria-label="Scope note">
-            <strong class="bilingual-text" data-ru="Объем расширенного каталога" data-en="Expanded Catalog Volume">Объем расширенного каталога</strong>
-            <p class="bilingual-text" data-ru="Текущий каталог сайта и численные гипотезы статьи используют одну расширенную базу: {esc(total_scholars)} ученых, {esc(unique_presentations)} уникальных докладов, {esc(author_participations)} авторских участий. Программа Зографских чтений 2026 г. учитывается как предварительная." data-en="The current site catalog and numerical hypotheses use the same expanded database: {esc(total_scholars)} scholars, {esc(unique_presentations)} unique presentations, {esc(author_participations)} author participations. The 2026 Zograf Readings program is included as preliminary.">Текущий каталог сайта и численные гипотезы статьи используют одну расширенную базу: {esc(total_scholars)} ученых, {esc(unique_presentations)} уникальных докладов, {esc(author_participations)} авторских участий. Программа Зографских чтений 2026 г. учитывается как предварительная.</p>
-        </aside>
-
-        <!-- Dynamic Inline JS for Orbit Scatter Plot and Language Toggling placeholder -->
-    """
+    body = _JINJA_ENV.get_template(
+        'findings_body.html'
+    ).render(
+        v000=(str(esc(total_scholars))),
+        v001=(str(esc(unique_presentations))),
+        v002=(str(esc(author_participations))),
+        v003=(str(esc(total_scholars))),
+        v004=(str(esc(unique_presentations))),
+        v005=(str(esc(author_participations))),
+        v006=(str(esc(total_scholars))),
+        v007=(str(esc(unique_presentations))),
+        v008=(str(esc(author_participations))),
+        v009=(str(findings_style)),
+        v010=(str(''.join(checked_cards))),
+        v011=(str(''.join(hypothesis_cards))),
+        v012=(str(esc(total_scholars))),
+        v013=(str(esc(unique_presentations))),
+        v014=(str(esc(author_participations))),
+        v015=(str(esc(total_scholars))),
+        v016=(str(esc(unique_presentations))),
+        v017=(str(esc(author_participations))),
+        v018=(str(esc(total_scholars))),
+        v019=(str(esc(unique_presentations))),
+        v020=(str(esc(author_participations)))
+    )
     
     scatter_js = """
         <script>
@@ -11471,52 +10685,20 @@ def generate_section_pages(data):
                 '(<a href="docs/renou-precision-audit.md">аудит точности</a>).</p>'
             )
 
-        body = f"""
-        <header>
-            <h1>{esc(section["title"])}</h1>
-            <p>{esc(section["lead"])}</p>
-            <p class="lang-switch">См. также: <a href="{esc(sibling_path)}">{esc(sibling_title)}</a></p>
-        </header>
-        <div class="article-container">
-            <article>
-            <div class="note"><strong>Этап 1.</strong> Раздел открыт на существующих данных
-            2004–2026 годов. Исторический слой (XVIII век — середина XX века) и авторские
-            очерки готовятся отдельно: в корпусе пока нет ни одного человека, родившегося
-            до 1918 года, и притворяться, что раздел почти готов, было бы нечестно.</div>
-
-            {facet_note}
-
-            <h2>Счётчики</h2>
-            {_section_stat_cards(cards)}
-
-            <h2>Дисциплины</h2>
-            <p>Плоский справочник с указателем на родителя: зонтичная «индология» и
-            тринадцать предметных кодов. Границы дисциплины ратифицированы решением D1
-            (10-07-2026); справочник устроен так, что пересмотр границ меняет строки,
-            а не схему.</p>
-            {_discipline_table(selected)}
-
-            <h2>Поколения</h2>
-            <p>Срез по году рождения. Пустой год рождения означает «не установлен».</p>
-            {_generation_table(selected, generation_stats)}
-
-            <h2>География</h2>
-            {_city_table(geography_stats)}
-
-            <h2>Персоналии</h2>
-            <p>До 40 имён по числу докладов в архиве. Полный список — в
-            <a href="s/index.html">указателе исследователей</a>.</p>
-            {_scholar_links(selected)}
-
-            <h2>Что дальше</h2>
-            <ul>
-                <li>Этап 2 — исторический просопографический слой (~40 фигур XVIII — середины XX века).</li>
-                <li>Этап 3 — авторский очерк истории дисциплины и мемориальные очерки.</li>
-                <li>Этап 4 — библиографический спайн: труды, а не доклады.</li>
-            </ul>
-            </article>
-        </div>
-        """
+        body = _JINJA_ENV.get_template(
+            'section_body.html'
+        ).render(
+            v000=(str(esc(section["title"]))),
+            v001=(str(esc(section["lead"]))),
+            v002=(str(esc(sibling_path))),
+            v003=(str(esc(sibling_title))),
+            v004=(str(facet_note)),
+            v005=(str(_section_stat_cards(cards))),
+            v006=(str(_discipline_table(selected))),
+            v007=(str(_generation_table(selected, generation_stats))),
+            v008=(str(_city_table(geography_stats))),
+            v009=(str(_scholar_links(selected)))
+        )
         write_text(
             section["path"],
             page_shell(
@@ -11543,79 +10725,16 @@ def generate_sociology_page():
     absent_in_2026 = _senior_absence_rows(audit_rows, "absent_in_2026", bio_rows, exclude_person_ids=absent_after_2022_ids)
     absent_after_2022_en = _senior_absence_rows(audit_rows, "absent_after_2022", bio_rows, lang="en")
     absent_in_2026_en = _senior_absence_rows(audit_rows, "absent_in_2026", bio_rows, lang="en", exclude_person_ids=absent_after_2022_ids)
-    body = f"""
-        <header>
-            <h1>Социология российской индологии: как читать конференционный архив</h1>
-            <p>Институции, поколения, сетевые сообщества и конференционные площадки российской индологии.</p>
-            <p class="lang-switch"><a href="sociology-en.html">English version</a></p>
-        </header>
-        <div class="article-container">
-            <article>
-            <p>Эта страница шире, чем сюжет о гейткипинге: сам конфликтный кейс вынесен в <a href="gatekeeping.html">отдельный разбор</a>, а здесь поле описывается как живая инфраструктура: кто приходит на площадки, какие институты удерживают ядро, где возникают сетевые сообщества, как меняется поколенческий баланс и какие выводы нельзя делать без ручной проверки.</p>
-
-            <div class="note">
-                Для редакции и рецензентов эта страница устроена как гибрид: короткое эссе плюс проверяемые визуальные блоки. Конференционные программы показывают наблюдаемую публичную активность, а не полную академическую биографию.
-            </div>
-
-            <div class="evidence-badges">
-                <span class="badge"><strong>Наблюдение:</strong>&nbsp;строки программ</span>
-                <span class="badge"><strong>Метрика:</strong>&nbsp;сеть и годы участия</span>
-                <span class="badge"><strong>Гипотеза:</strong>&nbsp;механизм отсутствия</span>
-                <span class="badge"><strong>Ручная проверка:</strong>&nbsp;биография и мотив</span>
-            </div>
-
-            <h2>1. Институциональная экология</h2>
-            <p>Российская индология держится не только на формальных центрах РАН и классических университетах. В архиве видны музейные, библиотечные, региональные, независимые и межинституциональные траектории. Это особенно важно для молодых и средних поколений: горизонтальные коллаборации часто возникают за пределами одной кафедры или лаборатории.</p>
-
-            <div class="two-col">
-                <div class="mini-card"><strong>Формальные площадки.</strong><br>Зографские и Рериховские чтения фиксируют публичную витрину поля: кто приглашен, кто регулярно возвращается, какие темы получают место в программе.</div>
-                <div class="mini-card"><strong>Сетевые сообщества.</strong><br>Неформальные группы видны через повторные совместные темы, общие сессии, межгородские связи и внешнюю активность.</div>
-            </div>
-
-            <h2>2. Поколения и смена присутствия</h2>
-            <p>Для социологии науки важны не только новички, но и исчезновения из программы. Сама по себе пустота в строке календаря ничего не доказывает: это может быть смерть, болезнь, возрастной уход из активной конференционной жизни, политический контекст после 2022 года, эмиграция, личный выбор или программный фильтр. Поэтому ниже отсутствия разведены на разные гипотезы и снабжены внешней биографической проверкой.</p>
-
-            <img class="article-figure" src="assets/img/sociology_generation_lifecycle.svg" alt="Матрица первого и последнего появления участников в архиве">
-            <div class="article-caption">Рис. 1. Матрица показывает жизненный цикл наблюдаемого присутствия: когда участники впервые появились в программах и в какой период последний раз видны в корпусе. Это не рейтинг и не биография, а карта публичной конференционной видимости.</div>
-
-            <img class="article-figure" src="assets/img/senior_absence_timeline.svg" alt="Таймлайн присутствия частых участников старшего поколения">
-            <div class="article-caption">Рис. 2. Таймлайн помогает увидеть, что «после 2022» и «в 2026» являются разными вопросами. После 2022 года часть отсутствий может быть связана с политическим контекстом вокруг РФ и эмиграцией из РФ, или невозможностью принять участие из недружественных стран. Для старшего поколения, отсутствующего только в программе 2026 года, первым делом проверяются здоровье, возраст и биографический уход из активной конференционной жизни.</div>
-
-            <h3>Частые участники старшего поколения, которых не видно после 2022 года</h3>
-            <table class="data">
-                <thead><tr><th>Участник</th><th>Год рождения</th><th>Докладов до 2023</th><th>Последний год</th><th>Внешняя проверка</th></tr></thead>
-                <tbody>{absent_after_2022}</tbody>
-            </table>
-
-            <h3>Частые участники старшего поколения, отсутствующие в программе 2026 года</h3>
-            <p>В этой таблице не повторяются люди из пост-2022 списка. Для оставшихся строк фактор здоровья, возраста и личной биографии является более вероятной первой проверкой, чем политическая цензура или программный конфликт.</p>
-            <table class="data">
-                <thead><tr><th>Участник</th><th>Год рождения</th><th>Докладов до 2026</th><th>Последний год</th><th>Внешняя проверка</th></tr></thead>
-                <tbody>{absent_in_2026}</tbody>
-            </table>
-
-            <p>Машиночитаемая очередь проверки собирается в <a href="analytics_output/senior_absence_audit.csv">senior_absence_audit.csv</a>, а внешние биографические источники — в <a href="curation/senior_biographical_verification.csv">senior_biographical_verification.csv</a>. Строки со статусом «нужен более сильный источник» не должны использоваться для публичных биографических утверждений без ручной проверки.</p>
-
-            <h2>3. Сетевые посредники</h2>
-            <p>Термин «брокер» в русском тексте звучит слишком экономически и иногда сбивает. Для страницы и подписей лучше использовать «сетевой посредник», «участник-связка» или «связующий участник». Тогда смысл остается тем же: это не начальник и не самый продуктивный автор, а человек, через которого разные группы оказываются соединены.</p>
-
-            <h2>4. Гейткипинг как частный сюжет</h2>
-            <p>Сюжет об исключении, программных фильтрах и поколенческом конфликте вынесен на отдельную страницу: <a href="gatekeeping.html">академический гейткипинг</a>. Так <code>sociology.html</code> остается обзорной рамкой, а более острый анализ не подменяет всю социологию науки.</p>
-
-            <h2>5. Что должен проверить редактор</h2>
-            <img class="article-figure" src="assets/img/sociology_review_dashboard.svg" alt="Панель очередей человеческой проверки">
-            <div class="article-caption">Рис. 3. Панель показывает, где вычисления прекращаются и начинается редакторская работа: {coauthor_count} строк потенциального соавторства, {len(audit_rows)} строк отсутствия старших участников, {len(bio_rows)} внешних биографических проверок и {network_check_count} сетевых ограничений.</div>
-            <ul>
-                <li>Списки отсутствующих участников: смерть, болезнь, смена темы, эмиграция, личный выбор и программный фильтр выглядят одинаково в голой таблице.</li>
-                <li>Соавторство: строка с двумя именами в программе не всегда означает устойчивую научную коллаборацию.</li>
-                <li>Аффилиации: РАН, университет, музей, библиотека и независимый статус не всегда исчерпывают реальное место работы.</li>
-                <li>Сетевые выводы: совместная сессия, совместный доклад, тема и институция являются разными типами связи.</li>
-            </ul>
-
-            <p>Редакционные решения по аудитории, именованию людей и силе утверждений вынесены в <a href="docs/sociology-gatekeeping-editorial-decisions-ru.md">русский мета-документ</a> и <a href="docs/sociology-gatekeeping-editorial-decisions.md">английскую версию</a>.</p>
-            </article>
-        </div>
-    """
+    body = _JINJA_ENV.get_template(
+        'sociology_body.html'
+    ).render(
+        v000=(str(absent_after_2022)),
+        v001=(str(absent_in_2026)),
+        v002=(str(coauthor_count)),
+        v003=(str(len(audit_rows))),
+        v004=(str(len(bio_rows))),
+        v005=(str(network_check_count))
+    )
     write_text(
         "sociology.html",
         page_shell(
@@ -11630,59 +10749,16 @@ def generate_sociology_page():
             extra_head=ARTICLE_STYLE,
         ),
     )
-    body_en = f"""
-        <header>
-            <h1>Sociology of Russian Indology: how to read a conference archive</h1>
-            <p>Institutions, generations, network communities, and programme visibility.</p>
-            <p class="lang-switch"><a href="sociology.html">Русская версия</a></p>
-        </header>
-        <div class="article-container">
-            <article>
-            <p>This page is broader than the gatekeeping case. It treats the archive as a field observatory: who appears in conference programmes, which institutions hold the visible core, where network communities emerge, and which conclusions require human review.</p>
-            <div class="note">For editors and reviewers, the page is designed as a hybrid: a short essay plus inspectable visual evidence. Programme data show public conference activity, not a complete scholarly biography.</div>
-            <div class="evidence-badges">
-                <span class="badge"><strong>Observation:</strong> programme records</span>
-                <span class="badge"><strong>Metric:</strong> network and participation years</span>
-                <span class="badge"><strong>Hypothesis:</strong> mechanism of absence</span>
-                <span class="badge"><strong>Human review:</strong> biography and motive</span>
-            </div>
-
-            <h2>1. Institutional ecology</h2>
-            <p>Russian Indology is not held only by RAS institutes and classical universities. The corpus also shows museum, library, regional, independent, and inter-institutional trajectories. This matters because horizontal collaboration often appears outside a single department or laboratory.</p>
-            <div class="two-col">
-                <div class="mini-card"><strong>Formal venues.</strong><br>Zograf and Roerich Readings register a public face of the field: who is invited, who returns, and which themes receive programme space.</div>
-                <div class="mini-card"><strong>Network communities.</strong><br>Informal communities are visible through repeated themes, shared sessions, cross-city ties, and external activity, but should not be reduced to the American "invisible college" model.</div>
-            </div>
-
-            <h2>2. Generations and changing presence</h2>
-            <p>Absence from a programme is not self-explanatory. It may reflect death, illness, age-related withdrawal from active conference life, the post-2022 political context around Russia, emigration, personal choice, or programme filtering. The page therefore separates post-2022 absence from the 2026 programme case.</p>
-            <img class="article-figure" src="assets/img/sociology_generation_lifecycle.svg" alt="Matrix of first and last observed appearances">
-            <div class="article-caption">Figure 1. The matrix shows when participants first entered the programmes and when they were last visible in the corpus. It is a map of public conference visibility, not a biography or ranking.</div>
-            <img class="article-figure" src="assets/img/senior_absence_timeline.svg" alt="Timeline of frequent senior-generation participants">
-            <div class="article-caption">Figure 2. The timeline separates two questions: post-2022 absences, which may reflect the political context around Russia, emigration from Russia, or inability to participate from unfriendly countries; and 2026 absences, where age, health, and withdrawal from active conference life must be checked first for senior participants.</div>
-
-            <h3>Frequent senior-generation participants not visible after 2022</h3>
-            <table class="data"><thead><tr><th>Participant</th><th>Born</th><th>Talks before 2023</th><th>Last year</th><th>External check</th></tr></thead><tbody>{absent_after_2022_en}</tbody></table>
-
-            <h3>Frequent senior-generation participants absent from the 2026 programme</h3>
-            <p>This table does not repeat people already listed in the post-2022 group. For the remaining senior-generation rows, health, age, and biographical withdrawal are the first explanations to check.</p>
-            <table class="data"><thead><tr><th>Participant</th><th>Born</th><th>Talks before 2026</th><th>Last year</th><th>External check</th></tr></thead><tbody>{absent_in_2026_en}</tbody></table>
-
-            <p>The machine-readable review queue is <a href="analytics_output/senior_absence_audit.csv">senior_absence_audit.csv</a>; curated external biographical checks are in <a href="curation/senior_biographical_verification.csv">senior_biographical_verification.csv</a>.</p>
-
-            <h2>3. Network mediators</h2>
-            <p>The Russian page avoids using "broker" as the main public term. The intended meaning is a network mediator: a participant through whom otherwise weakly connected groups become connected.</p>
-
-            <h2>4. Gatekeeping as a focused case</h2>
-            <p>The more charged question of programme filters and generational conflict is separated into <a href="gatekeeping-en.html">the gatekeeping page</a>. This keeps the sociology page as a broad field overview.</p>
-
-            <h2>5. What the editor should check</h2>
-            <img class="article-figure" src="assets/img/sociology_review_dashboard.svg" alt="Human review dashboard">
-            <div class="article-caption">Figure 3. The dashboard marks the boundary between computation and editorial review: {coauthor_count} potential coauthorship lines, {len(audit_rows)} senior-absence rows, {len(bio_rows)} external biographical checks, and {network_check_count} network caveats.</div>
-            <p>Editorial choices about audience, naming, and claim strength are recorded in the <a href="docs/sociology-gatekeeping-editorial-decisions.md">meta-document</a>.</p>
-            </article>
-        </div>
-    """
+    body_en = _JINJA_ENV.get_template(
+        'sociology_en_body.html'
+    ).render(
+        v000=(str(absent_after_2022_en)),
+        v001=(str(absent_in_2026_en)),
+        v002=(str(coauthor_count)),
+        v003=(str(len(audit_rows))),
+        v004=(str(len(bio_rows))),
+        v005=(str(network_check_count))
+    )
     write_text(
         "sociology-en.html",
         page_shell(
@@ -11787,111 +10863,11 @@ def _gatekeeping_centrality_block(lang="ru"):
 def generate_gatekeeping_page():
     centrality_ru = _gatekeeping_centrality_block("ru")
     centrality_en = _gatekeeping_centrality_block("en")
-    body = f"""
-        <header>
-            <h1>Гейткипинг как проверяемая гипотеза: сетевые посредники и программа 2026 года</h1>
-            <p>Сетевые эффекты, конфликт поколений и институциональные фильтры в российской индологии.</p>
-            <p class="lang-switch"><a href="gatekeeping-en.html">English version</a></p>
-        </header>
-        <div class="article-container">
-            <article>
-            <div class="note warning-note">
-                Эта страница формулирует «институциональный фильтр» как гипотезу, а не как доказанное обвинение. Данные архива показывают структуру присутствия и отсутствия; мотивы программной селекции требуют внешней проверки и редакторской осторожности.
-            </div>
-
-            <div class="evidence-badges">
-                <span class="badge"><strong>Наблюдение:</strong>&nbsp;отсутствия в программе</span>
-                <span class="badge"><strong>Метрика:</strong>&nbsp;центральность и связность</span>
-                <span class="badge"><strong>Гипотеза:</strong>&nbsp;институциональный фильтр</span>
-                <span class="badge"><strong>Не доказано:</strong>&nbsp;мотив и намерение</span>
-            </div>
-
-            <h2>Наланда: позитивная модель допуска</h2>
-            <p>В классическом и популярном употреблении gatekeeper не обязательно является цензором. В примере Наланды «привратник» описывается как интеллектуальный порог: он защищает вход в сложную ученую традицию, проверяет подготовку и тем самым поддерживает стандарты сообщества (<a href="http://nalanda-insatiableinoffering.blogspot.com/2009/10/what-was-role-of-gatekeepers-at.html" rel="noopener">обсуждение роли gatekeepers at Nalanda University</a>).</p>
-            <p>Для рецензируемого текста это важная контрольная рамка: легитимный гейткипинг возможен, когда критерии понятны, соразмерны качеству работы и открыты для сильных, но неконвенциональных заявок. Нелегитимная версия начинается там, где контроль стандартов подменяется закрытым доступом, кумовством, фаворитизмом или наказанием за периферийность и отсутствие правильной аффилиации.</p>
-            <p>В самом предании о Наланде порог доброжелателен: по рассказам, сохраненным паломниками (Сюаньцзан, Ицзин), допуск в обитель шел через диспут у ворот - состязание доводов, а не проверка анкеты, знакомства или аффилиации; храмовые дварапалы, стражи порога, грозны только вовне и гостеприимны изнутри. Эта доброжелательная модель служит здесь мерилом: современная практика, в которой допуск подменяется сегрегацией по знакомству, бюрократической волокитой и крючкотворством при формально открытом отборе, противоречит не высоте стандарта, а самой рамке дварапал - порог остался, доброжелательность испарилась. Как и все на этой странице, контраст моделей - структурный, а не персонально-обвинительный.</p>
-
-            <h3>Где позитивная функция может исчезать</h3>
-            <p>В более жесткой, но все еще проверяемой версии гипотезы старшее поколение не просто поддерживает стандарт, а отсекает наиболее ярких представителей среднего поколения уже после того, как они накопили собственную связность и методологическую самостоятельность. Тогда речь идет не о защите поля от слабых работ, а о программном ограничении сетевых посредников.</p>
-            <ul>
-                <li><strong>Кумовство и фаворитизм:</strong> если состав программы объясняется близостью к организационному кругу лучше, чем качеством заявок, позитивная функция gatekeeping ослабевает.</li>
-                <li><strong>Неконвенциональные методы:</strong> корпусные данные и цифровые методы могут отсекаться не потому, что они ненаучны, а потому, что комитет не способен или не готов оценить их научную ценность; кейс Гасунса должен проверяться именно в этой рамке.</li>
-                <li><strong>Периферия и аффилиация:</strong> исследователь без классической институциональной опоры может быть уязвим не из-за качества работы, а из-за отсутствия узнаваемого институционального щита.</li>
-                <li><strong>Псевдонаука как слабое объяснение:</strong> если процедура подачи заявок скрыта и внешние участники фактически не знают, как войти в программу, фильтрация псевдонауки не выглядит главным механизмом отбора.</li>
-                <li><strong>Двойной стандарт строгости:</strong> высокая планка научной строгости не работает как оправдание, если старшим и «своим» участникам прощается снижение качества.</li>
-                <li><strong>Методологическая чистота:</strong> это может быть сильным принципом, но не доказательством само по себе; даже выпускники Восточного факультета СПбГУ и других сильных школ могут нарушать собственные методологические стандарты.</li>
-            </ul>
-
-            <h2>Смена сетевой парадигмы: от иерархии к распределенному посредничеству</h2>
-            <p>В перспективе современной социологии науки и структурного анализа научных коммуникаций архив позволяет обсуждать поколенческий сдвиг: часть связности поля создается не только вертикальными институциями, но и горизонтальными сетевыми посредниками.</p>
-
-            <p>Однако анализ динамики графа научных связей за последние годы демонстрирует феномен «структурных дыр» (по Р. Бёрту) и формирование новых узлов плотности. Молодые ученые, обладая более гибкими междисциплинарными связями и цифровой мобильностью, начали выступать в роли <strong>сетевых посредников</strong>. Они соединяют ранее изолированные академические кластеры, инициируют горизонтальные коллаборации и формируют собственные площадки, в том числе за пределами аффилиаций РАН и классических университетов.</p>
-
-            <h2>Теоретический фундамент: от монополии к сетевым сообществам</h2>
-            <p>Текущие процессы можно описывать через несколько осторожных концептов социологии науки:</p>
-            <ul>
-                <li><strong>Поле и символический капитал:</strong> программа конференции является не только расписанием, но и механизмом публичного признания.</li>
-                <li><strong>Boundary work:</strong> программная селекция может выглядеть как защита границ дисциплины, даже когда ее социальный эффект похож на исключение.</li>
-                <li><strong>Сетевые сообщества:</strong> горизонтальные группы могут сохранять активность вне одной площадки и тем самым становиться менее зависимыми от локального центра.</li>
-            </ul>
-
-            <h3>Что именно проверяется</h3>
-            <p>Кейс 2026 года не следует смешивать с пост-2022 исчезновениями из корпуса. После 2022 года часть отсутствий может быть связана с политическим контекстом вокруг РФ и эмиграцией из РФ, или невозможностью принять участие из недружественных стран. В 2026 году проверяется другой механизм: локальная программная селекция и личные отношения внутри поля.</p>
-
-            <img class="article-figure" src="assets/img/gatekeeping_hypothesis_matrix.svg" alt="Матрица альтернативных гипотез отсутствия">
-            <div class="article-caption">Рис. 1. Матрица показывает, какие объяснения сильнее для пост-2022 отсутствий и какие — для программы 2026 года. Для рецензента важно, что гипотеза институционального фильтра становится сильнее только после проверки биографических, внешне-активностных и корпусных альтернатив.</div>
-
-            <h2>Методология визуализации и доказательная база</h2>
-            <p>Для наглядной демонстрации процесса используется сетевой анализ. Betweenness centrality здесь читается не как «качество ученого», а как мера того, насколько часто участник оказывается связующим звеном между частями наблюдаемой конференционной сети.</p>
-
-            <img class="article-figure" src="assets/img/brokerage_scatter.png" alt="Сетевая центральность vs Год первого доклада">
-            <div class="article-caption">Рис. 2. Каждая точка — участник архива: по горизонтали показан год первого появления в программах, по вертикали — насколько часто этот участник оказывается связующим звеном между разными частями сети. Красные точки нужно читать не как «лучших» или «самых продуктивных», а как людей, через которых проходят необычно многие связи для их поколения. В проверочный список добавлен А. В. Зорин; Сизова вынесена в очередь идентификации, потому что в текущем корпусе пока не найден устойчивый person_id.</div>
-
-            <h3>Не одна сеть, а несколько типов связей</h3>
-            <p>Рецензентская защита аргумента зависит от того, не смешиваем ли мы разные типы связи. Совместный доклад, одна сессия, общая тема, общее событие и общая институция отвечают на разные вопросы.</p>
-
-            <img class="article-figure" src="assets/img/gatekeeping_network_layers.svg" alt="Сравнение типов сетевых связей">
-            <div class="article-caption">Рис. 3. Слои сети разведены по смыслу. Это нужно, чтобы визуально убедительный граф не подменял вопрос: соавторство, сосуществование в сессии и общая тематическая область — не одно и то же.</div>
-
-            <h2>Измеренная центральность и мосты (H2411)</h2>
-            <p>Ниже — пересчитываемые таблицы по трём несмешиваемым слоям (коллаборация / сессия / событие) и список участников, наблюдаемых в обеих сериях. Регенерация: <code>python tools/compute_network_centrality.py</code>.</p>
-            {centrality_ru}
-
-            <h2>Документированные эпизоды подачи заявок: 2020 и 2025</h2>
-            <p>Программы фиксируют результат отбора, но не заявки и не мотивировки отказов. У автора архива сохраняются два письма оргкомитетов - редкий случай, когда этап подачи становится наблюдаемым. Имена подписантов приводятся потому, что подпись стоит на документе, хранящемся у автора; формулировки передаются пересказом, без дословного цитирования.</p>
-            <ul>
-                <li><strong>Рериховские чтения, декабрь 2020.</strong> Заявка «Новое в санскритской компьютерной лингвистике» (тезисы от 11.12.2020) на тему года «Текст и смыслопорождение в культуре». Отказ от 13.12.2020 за подписью В. В. Вертоградовой от имени оргкомитета с мотивировкой: несоответствие проблематике конференции, которая имеет «не прикладной, а фундаментальный характер». Наблюдаемый контекст: прикладные по характеру темы составляют 4-8% программ обеих серий, поэтому мотивировка «прикладного характера» не опирается на наблюдаемый тематический состав программ; тот же автор выступал на этой серии в 2019 г. и вернулся в нее в 2024 г.</li>
-                <li><strong>Дубянские чтения, 2025 (5-я конференция, ИКВИА НИУ ВШЭ).</strong> Заявка «А.А. Зализняк как санскритолог» (29.06.2025) - история и методология индологии, заявная категория серии с первых чтений. Отказ от 11.08.2025 за подписью Т. А. Дубянской от имени оргкомитета без тематической мотивировки: рекордное количество заявок при ограниченном времени программы потребовало более строгого отбора.</li>
-            </ul>
-            <p>Сопоставление с 2021 годом показательно: на первых Дубянских чтениях (18-20.11.2021, РУДН, эра организатора Р. В. Псху) тот же автор с докладом того же класса - «Санскритский триптих В. А. Кочергиной», секция «История индологии» - был принят. Одна серия, один класс темы, один автор; между 2021 и 2025 переменной является состав оргкомитета.</p>
-            <table>
-                <thead><tr><th>Площадка / эра</th><th>Год</th><th>Заявка или доклад</th><th>Класс темы</th><th>Исход</th></tr></thead>
-                <tbody>
-                    <tr><td>Дубянские, эра Псху (РУДН)</td><td>2021</td><td>«Санскритский триптих В. А. Кочергиной»</td><td>история индологии</td><td>принят</td></tr>
-                    <tr><td>Дубянские, эра Дубянской (ВШЭ)</td><td>2025</td><td>«А.А. Зализняк как санскритолог»</td><td>история индологии</td><td>отклонен (объем заявок)</td></tr>
-                    <tr><td>Рериховские</td><td>2005</td><td>«Из истории наборных шрифтов нагари» (программа - в переписке с организатором)</td><td>история индологии / книжная культура</td><td>принят (после отказа «слишком молодой»; при поддержке В. М. Алпатова)</td></tr>
-                    <tr><td>Рериховские</td><td>2019</td><td>«Возможности понимания и написания термина „санскрит"»</td><td>санскритология</td><td>принят</td></tr>
-                    <tr><td>Рериховские</td><td>2020</td><td>«Новое в санскритской компьютерной лингвистике»</td><td>санскритология / цифровые методы</td><td>отклонен («прикладной характер»)</td></tr>
-                    <tr><td>Рериховские</td><td>2024</td><td>«Принципы построения верениц древнеиндийских имён» (Вишнусахасранама)</td><td>текстология</td><td>принят</td></tr>
-                    <tr><td>Зографские</td><td>2026</td><td>- (синхронное отсутствие пула, см. кейс 2026)</td><td>смешанный</td><td>отсутствие из программы</td></tr>
-                </tbody>
-            </table>
-            <p>Строка Зографа-2026 - наблюдение отсутствия, а не заявка; участие Р. В. Псху в отборе 2026 г. отражает знание автора и публичными документами не подтверждено. Таблица в целом не доказывает мотив ни в одном случае: она фиксирует наблюдаемую конфигурацию, в которой исход заявки одного класса от одного автора сильнее связан с площадкой и составом комитета, чем с классом темы или с тематической мотивировкой, используемой в отказах. Такая конфигурация совместима с гипотезой избирательного фильтра и несовместима с гипотезой систематического тематического фильтра программ.</p>
-            <p>У ранних строк есть документированная предыстория. Выступлению автора на Рериховских чтениях 2005 г. («Из истории наборных шрифтов нагари»; программа чтений 28-29.11.2005 сохранилась в переписке с организатором) предшествовал отказ с мотивировкой «слишком молодой» (по слову автора; заявка 2004 г. упомянута в письме 2005 г.). Заявку 2005 г. поддержал В. М. Алпатов - по рекомендации Е. П. Челышева; в письме от 24.11.2005 автор передает его оценку: работа информативна, причин не допускать к выступлению нет. Публичный онлайн-архив серии начинается с 2007 г., поэтому программа 2005 г. вошла в корпус настоящего архива по этой переписке (23 доклада; амортизация корпуса 03.10.2026, разметка - вручную по закрытым словарям). Это важная оговорка в обе стороны: поле, отклоняющее заявки по возрасту и по «прикладному характеру», одновременно содержит старших коллег, готовых за молодого периферийного исследователя поручиться - внутри того же поля действует и противоположный отсеву механизм. Это дополнительный аргумент читать страницу структурно, а не как портрет отдельных лиц.</p>
-
-            <h2>Кейс 2026 года: проверка нулевой гипотезы</h2>
-            <p>В кейсе 2026 года проверяется синхронное отсутствие из программы пула активных исследователей молодого и среднего поколения: М. Гасунс, О. Ерченков, В. Дмитриева, А. Зорин и Сизова как строка дополнительной идентификации. Имена приводятся для аудита источников; интерпретация остается структурной, а не персонально-обвинительной.</p>
-
-            <p>Нулевая гипотеза проста: эти авторы могли снизить активность, сменить тему, не подать заявку или выйти из поля. Гипотеза институционального фильтра становится сильнее только если внешние источники показывают продолжающуюся активность, а программа одновременно теряет именно связующую группу. Этот шаг должен быть оформлен как отдельная таблица внешней проверки, а не как риторическое утверждение.</p>
-
-            <blockquote>
-                Осторожная формула для рецензируемого текста: «наблюдаемая конфигурация совместима с гипотезой институционального фильтра, но не доказывает мотив; для усиления вывода нужны внешние данные об активности исключенной группы и документированная проверка альтернативных объяснений».
-            </blockquote>
-
-            <p>Внесетевые отношения, которые не выводятся из совместных докладов или сессий, вынесены в <a href="known-relationships.html">отдельную страницу</a>. Редакционные решения по аудитории, именованию людей и силе утверждений вынесены в <a href="docs/sociology-gatekeeping-editorial-decisions-ru.md">русский мета-документ</a> и <a href="docs/sociology-gatekeeping-editorial-decisions.md">английскую версию</a>.</p>
-            </article>
-        </div>
-    """
+    body = _JINJA_ENV.get_template(
+        'gatekeeping_body.html'
+    ).render(
+        v000=(str(centrality_ru))
+    )
     write_text(
         "gatekeeping.html",
         page_shell(
@@ -11906,98 +10882,11 @@ def generate_gatekeeping_page():
             extra_head=ARTICLE_STYLE,
         ),
     )
-    body_en = f"""
-        <header>
-            <h1>Gatekeeping as a testable hypothesis: network mediators and the 2026 programme</h1>
-            <p>Network effects, generational conflict, and institutional filters in Russian Indology.</p>
-            <p class="lang-switch"><a href="gatekeeping.html">Русская версия</a></p>
-        </header>
-        <div class="article-container">
-            <article>
-            <div class="note warning-note">This page treats "institutional filtering" as a hypothesis, not as a proven accusation. The archive can show presence, absence, and network effects; motive and intent require external evidence and editorial caution.</div>
-            <div class="evidence-badges">
-                <span class="badge"><strong>Observation:</strong> programme absence</span>
-                <span class="badge"><strong>Metric:</strong> centrality and connectivity</span>
-                <span class="badge"><strong>Hypothesis:</strong> institutional filter</span>
-                <span class="badge"><strong>Not proven:</strong> motive and intent</span>
-            </div>
-
-            <h2>Nalanda: a positive model of admission control</h2>
-            <p>In classical and popular usage, a gatekeeper is not necessarily a censor. In the Nalanda example, the gatekeeper is described as an intellectual threshold: a role that protects entry into a demanding learned tradition, checks preparation, and thereby maintains communal standards (<a href="http://nalanda-insatiableinoffering.blogspot.com/2009/10/what-was-role-of-gatekeepers-at.html" rel="noopener">discussion of gatekeepers at Nalanda University</a>).</p>
-            <p>For peer review, this positive model is a useful control. Legitimate gatekeeping is possible when criteria are visible, proportional to scholarly quality, and open to strong but unconventional submissions. The illegitimate version begins where standards are replaced by closed access, nepotism, favoritism, or penalties for peripheral status and missing institutional affiliation.</p>
-            <p>Within the Nalanda tradition itself the threshold is benevolent: in the accounts preserved by the pilgrims (Xuanzang, Yijing), admission to the monastery ran through a disputation at the gate - a contest of arguments, not of forms, acquaintances, or affiliations - and the temple dvarapalas, guardians of the threshold, are fierce only from the outside and hospitable within. This benevolent model serves here as a yardstick: a modern practice in which admission is replaced by segregation by acquaintance, bureaucratic delay, and pettifogging under a formally open call contradicts not the height of the standard but the dvarapala frame itself - the threshold remains, the benevolence has evaporated. As everywhere on this page, the contrast of models is structural, not a personal accusation.</p>
-
-            <h3>Where the positive function may disappear</h3>
-            <p>In the stronger but still testable version of the hypothesis, the senior generation is not merely defending standards; it may be excluding unusually visible middle-generation participants after they have already accumulated their own network connectivity and methodological independence.</p>
-            <ul>
-                <li><strong>Nepotism and favoritism:</strong> if programme composition is better explained by proximity to the organizing circle than by proposal quality, the positive function of gatekeeping weakens.</li>
-                <li><strong>Unconventional methods:</strong> corpus data and digital methods may be filtered not because they are unscientific, but because the committee is unable or unwilling to evaluate their value; the Gasuns case should be tested in this frame.</li>
-                <li><strong>Periphery and affiliation:</strong> a researcher without a recognizable institutional shield may be vulnerable for reasons unrelated to scholarly quality.</li>
-                <li><strong>Pseudoscience as a weak explanation:</strong> if the submission procedure is hidden and external participants do not know how to enter the programme, filtering pseudoscience is unlikely to be the main selection mechanism.</li>
-                <li><strong>Double standard of rigor:</strong> a high scholarly bar cannot justify selection if senior or in-group participants are forgiven declining quality.</li>
-                <li><strong>Methodological purity:</strong> this may be a strong principle, but it is not proof by itself; even graduates of the Faculty of Asian and African Studies at St Petersburg University and other strong schools may violate their own methodological standards.</li>
-            </ul>
-
-            <h2>From hierarchy to distributed mediation</h2>
-            <p>The archive allows us to discuss a generational shift: some of the field's connectivity is produced not only by vertical institutions, but also by horizontal network mediators.</p>
-            <p>Network mediators connect otherwise weakly linked clusters, initiate horizontal collaboration, and build venues outside a single RAS or classical-university affiliation.</p>
-
-            <h2>Theoretical frame</h2>
-            <ul>
-                <li><strong>Field and symbolic capital:</strong> a conference programme is not just a schedule; it is also a mechanism of public recognition.</li>
-                <li><strong>Boundary work:</strong> programme selection may appear as disciplinary boundary maintenance while producing exclusion-like effects.</li>
-                <li><strong>Network communities:</strong> horizontal groups may remain active outside one venue and become less dependent on a local centre.</li>
-            </ul>
-
-            <h3>What is being tested</h3>
-            <p>The 2026 case should not be mixed with post-2022 absences. Post-2022 absence may reflect the political context around Russia, emigration from Russia, or inability to participate from unfriendly countries. The 2026 case tests a different mechanism: local programme selection and personal relations inside the field.</p>
-            <img class="article-figure" src="assets/img/gatekeeping_hypothesis_matrix.svg" alt="Matrix of alternative absence hypotheses">
-            <div class="article-caption">Figure 1. The matrix separates explanations for post-2022 absences and the 2026 programme case. The institutional-filter hypothesis becomes stronger only after biographical, external-activity, and corpus-completeness alternatives are checked.</div>
-
-            <h2>Visualization and evidence</h2>
-            <p>Betweenness centrality is used here not as a quality score, but as a measure of how often a participant links otherwise separate parts of the observed conference network.</p>
-            <img class="article-figure" src="assets/img/brokerage_scatter.png" alt="Network centrality by first observed year">
-            <div class="article-caption">Figure 2. Each point is a participant. Red points should be read as unusually connective for their generation, not as "better" or "more productive" scholars. Zorin is included in the target set; Sizova remains in the identity-check queue because the corpus does not yet contain a stable person ID.</div>
-
-            <h3>Several networks, not one</h3>
-            <p>Joint presentation, same session, same topic, same event, and same institution answer different questions. The argument is stronger when these layers are kept separate.</p>
-            <img class="article-figure" src="assets/img/gatekeeping_network_layers.svg" alt="Comparison of network edge types">
-            <div class="article-caption">Figure 3. The layers are separated by meaning so that a visually persuasive graph does not answer the wrong question.</div>
-
-            <h2>Measured centrality and bridges (H2411)</h2>
-            <p>The tables below are recomputed from the live archive on three non-mixed layers (collaboration / session / event) plus people observed in both series. Recipe: <code>python tools/compute_network_centrality.py</code>.</p>
-            {centrality_en}
-
-            <h2>Documented application-stage episodes: 2020 and 2025</h2>
-            <p>Programmes record the outcome of selection, but not the submissions or the stated reasons for rejection. The archive's author holds two committee letters - a rare case where the application stage becomes observable. Signatories are named because their signatures stand on documents held by the author; the wording is paraphrased, not quoted verbatim.</p>
-            <ul>
-                <li><strong>Roerich Readings, December 2020.</strong> Submission "Novoe v sanskritskoy kompyuternoy lingvistike" ("New in Sanskrit computational linguistics"; abstract dated 11.12.2020) for the year theme "Text and sense-generation in culture". Rejection of 13.12.2020, signed by V. V. Vertogradova on behalf of the committee, with the rationale: non-correspondence to the conference problematic, which has "not an applied but a fundamental character" (paraphrase). Observable context: applied topics constitute 4-8% of both series' programmes, so an "applied character" rationale is not grounded in the observed thematic composition of the programmes; the same author presented in this series in 2019 and returned to it in 2024.</li>
-                <li><strong>Dubyanskiy Readings, 2025 (5th conference, HSE).</strong> Submission "A.A. Zaliznyak as a Sanskrit Scholar" (29.06.2025) - history and methodology of Indology, a declared category of the series since its first edition. Rejection of 11.08.2025, signed by T. A. Dubyanskaya on behalf of the committee, without a thematic rationale: a record number of submissions under limited programme time required a stricter selection.</li>
-            </ul>
-            <p>The 2021 contrast is telling: at the first Dubyanskiy Readings (18-20.11.2021, RUDN, the era of organizer R. V. Pskhu) the same author with a talk of the same class - "The Sanskrit Triptych of V. A. Kochergina", section "History of Indology" - was accepted. One series, one topic class, one author; between 2021 and 2025 the variable is the composition of the organizing committee.</p>
-            <table>
-                <thead><tr><th>Venue / era</th><th>Year</th><th>Submission or talk</th><th>Topic class</th><th>Outcome</th></tr></thead>
-                <tbody>
-                    <tr><td>Dubyanskiy, Pskhu era (RUDN)</td><td>2021</td><td>"The Sanskrit Triptych of V. A. Kochergina"</td><td>history of Indology</td><td>accepted</td></tr>
-                    <tr><td>Dubyanskiy, Dubyanskaya era (HSE)</td><td>2025</td><td>"A.A. Zaliznyak as a Sanskrit Scholar"</td><td>history of Indology</td><td>rejected (volume of submissions)</td></tr>
-                    <tr><td>Roerich Readings</td><td>2005</td><td>"From the history of Nagari typefaces" (programme - in correspondence with the organizer)</td><td>history of Indology / book culture</td><td>accepted (after a "too young" rejection; supported by V. M. Alpatov)</td></tr>
-                    <tr><td>Roerich Readings</td><td>2019</td><td>"Understanding and writing the term 'Sanskrit'"</td><td>Sanskrit studies</td><td>accepted</td></tr>
-                    <tr><td>Roerich Readings</td><td>2020</td><td>"New in Sanskrit computational linguistics"</td><td>Sanskrit studies / digital methods</td><td>rejected ("applied character")</td></tr>
-                    <tr><td>Roerich Readings</td><td>2024</td><td>"Principles of name-chains in the Vishnusahasranama"</td><td>textology</td><td>accepted</td></tr>
-                    <tr><td>Zograf Readings</td><td>2026</td><td>- (synchronous absence of a pool, see the 2026 case)</td><td>mixed</td><td>absent from the programme</td></tr>
-                </tbody>
-            </table>
-            <p>The Zograf 2026 row is an observed absence, not a submission; R. V. Pskhu's role in the 2026 selection reflects the author's knowledge and is not confirmed by public documents. The table as a whole proves no motive in any case: it records an observed configuration in which the outcome of a same-class submission by the same author correlates more strongly with the venue and the composition of the committee than with the topic class or with the thematic rationale used in rejections. This configuration is compatible with a selective-filter hypothesis and incompatible with a systematic thematic filter at the programme level.</p>
-            <p>The early rows have a documented prehistory. The author's 2005 appearance at the Roerich Readings ("From the history of Nagari typefaces"; the programme of 28-29.11.2005 is preserved in correspondence with the organizer) was preceded by a rejection with the rationale "too young" (per the author's account; the 2004 submission is mentioned in the 2005 letter). The 2005 submission was supported by V. M. Alpatov - on the recommendation of E. P. Chelyshev; in the letter of 24.11.2005 the author conveys his assessment: the work is informative, and there are no reasons not to admit it. The series' public online archive begins in 2007, so the 2005 programme entered this archive's corpus through that correspondence (23 presentations; corpus amendment of 03.10.2026, classified manually under the closed vocabularies). The caveat cuts both ways: a field that rejects submissions by age and by "applied character" also contains senior colleagues ready to vouch for a young peripheral researcher - the mechanism opposite to filtering operates inside the same field. This is a further argument for reading the page structurally rather than as a portrait of individuals.</p>
-
-            <h2>The 2026 case</h2>
-            <p>The 2026 case tests the synchronous absence of an active group: M. Gasuns, O. Erchenkov, V. Dmitrieva, A. Zorin, and Sizova as an additional identity-check row. Names are used for source auditability; the interpretation remains structural rather than personal.</p>
-            <p>The null hypothesis is simple: these authors may have reduced activity, shifted topics, not applied, or left the field. The institutional-filter hypothesis becomes stronger only if external sources show continuing activity while the programme loses a connective group.</p>
-            <blockquote>A cautious peer-reviewable formula: "the observed configuration is compatible with an institutional-filter hypothesis, but does not prove motive; stronger claims require external evidence of continued activity and documented testing of alternative explanations."</blockquote>
-            <p>Known extra-network relations that cannot be inferred from co-presentations or sessions are stored on a <a href="known-relationships.html">separate reviewable page</a>. Audience, naming, and claim-level choices are recorded in the <a href="docs/sociology-gatekeeping-editorial-decisions.md">editorial meta-document</a>.</p>
-            </article>
-        </div>
-    """
+    body_en = _JINJA_ENV.get_template(
+        'gatekeeping_en_body.html'
+    ).render(
+        v000=(str(centrality_en))
+    )
     write_text(
         "gatekeeping-en.html",
         page_shell(
@@ -12090,58 +10979,15 @@ def generate_classification_criteria_page(records):
         writer = csv.DictWriter(handle, fieldnames=ledger_fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(ledger_rows)
-    body = f"""
-        <header>
-            <h1>Критерии классификации докладов</h1>
-            <p>Обновленная схема отделяет дисциплинарную принадлежность, тематические мезоуровни, масштаб аргументации и формат участия. Частные поправки к программе 2024 г. стали общими правилами, после чего по ним повторно размечен весь расширенный корпус.</p>
-        </header>
-        <section class="grid">
-            <article class="card"><strong>Рубрика</strong><div class="meta">Основная дисциплина вопроса: этнография, история индологии, религиоведение, лингвистика, литература и другие крупные входы.</div></article>
-            <article class="card"><strong>Мезоуровни</strong><div class="meta">Несколько пересекающихся указателей: ритуалистика, этимологии, Гималаи, метрика, космология, эпохи и т. д.</div></article>
-            <article class="card"><strong>L1-L3</strong><div class="meta">Масштаб вывода, а не территория предмета: конкретный объект; традиция/региональная конфигурация; широкое обобщение.</div></article>
-            <article class="card"><strong>Формат</strong><div class="meta">Онлайн и видео являются метаданными участия и доступности, но не входят в название или тематическую рубрику.</div></article>
-        </section>
-        <h2>Правила нормализации метаданных</h2>
-        <section class="list">
-            <article class="talk"><strong>Институция отделяется от географии</strong><p>Городская помета в программе, включая «СПб» или «Санкт-Петербург», используется как географический сигнал и не публикуется как аффилиация. Аффилиацией считается названное учреждение.</p></article>
-            <article class="talk"><strong>Открытая траектория продолжается до контрсвидетельства</strong><p>Если институция подтверждена и не зафиксированы окончание работы или новая аффилиация, она может заполнять последующие пропуски и городские пометы как предположение, явно отмеченное знаком «(?)». Явная конечная дата или свидетельство о смене прекращают такой перенос.</p></article>
-            <article class="talk"><strong>Метаданные не входят в название</strong><p>Начальная скобочная помета, распознанная как учреждение, например «(СПбГУ).», переносится в поле аффилиации для любого доклада. Содержательные скобки в заголовках не удаляются.</p></article>
-            <article class="talk"><strong>Видео является также состоянием доклада</strong><p>Сохранившаяся и сопоставленная запись отмечается плашкой на карточке доклада и его странице; отдельный каталог видео сохраняется как обзор исходных записей и сопоставлений.</p></article>
-        </section>
-        <h2>Правила аргументационного масштаба</h2>
-        <section class="list">
-            <article class="talk"><strong>L1 Микроуровень</strong><p>Конкретный текст, предмет, ритуал, слово, экспедиция, авторское сопоставление или ограниченный тип артефактов. Упоминание региона, народа, языка или двух сравниваемых традиций не повышает уровень автоматически.</p></article>
-        </section>
-        <h3>Примеры L1: разные годы и докладчики</h3>
-        <section class="list">{scale_examples[1]}</section>
-        <section class="list">
-            <article class="talk"><strong>L2 Региональный уровень</strong><p>Аргумент должен описывать устойчивую конфигурацию традиции, ареала, школы, исторической среды или нескольких серий объектов, а не только локализовать материал.</p></article>
-        </section>
-        <h3>Примеры L2: разные годы и докладчики</h3>
-        <section class="list">{scale_examples[2]}</section>
-        <section class="list">
-            <article class="talk"><strong>L3 Синтетический уровень</strong><p>Требуется заявленное широкое сравнительное, цивилизационное или методологическое обобщение, выходящее за один корпус и одну региональную конфигурацию.</p></article>
-        </section>
-        <h3>Примеры L3: разные годы и докладчики</h3>
-        <section class="list">{scale_examples[3]}</section>
-        <h2>Выводы из экспертных поправок</h2>
-        <section class="list">
-            <article class="talk"><strong>География не равна масштабу</strong><p>Невары, Ассам, Гималаи, Бенгалия или язык куллуи обозначают материал исследования; без обобщающего тезиса это L1.</p></article>
-            <article class="talk"><strong>Сравнение не равно макросинтезу</strong><p>Сравнение вариантов одной игры знания или одного литературного ответа остается микрокейсом, если вывод ограничен этими объектами.</p></article>
-            <article class="talk"><strong>Рубрика и мезоуровень не конкурируют</strong><p>Доклад имеет одну основную дисциплинарную рубрику и одновременно несколько тематических маршрутов поиска.</p></article>
-            <article class="talk"><strong>История индологии выделяется отдельно</strong><p>Экспедиции, путешественники и история научного освоения материала не должны исчезать в общем остаточном классе.</p></article>
-            <article class="talk"><strong>Мезоуровней достаточно при контролируемом расширении</strong><p>Полный проход наполнил сквозные контуры буддизма, философии, ведийских исследований, эпосов, рукописей и рецепции; повторившееся предложение «Сикхские исследования» добавлено как новый мезоуровень, а единичные предложения оставлены в аудиторской выгрузке.</p></article>
-        </section>
-        <h3>Пять решений перепроверки: разные годы и докладчики</h3>
-        <section class="list">{expert_review_examples}</section>
-        <h2>Проверочная выборка</h2>
-        <p>Эти вручную разобранные случаи служат контрольным набором для проверки применения рубрик, мезоуровней и масштаба аргументации.</p>
-        <section class="list">{''.join(reviewed_cards)}</section>
-        <section class="link-block">
-            <strong>Машиночитаемый журнал решений</strong>
-            <div class="chip-list"><a class="chip" href="analytics_output/classification_overrides.csv">classification_overrides.csv</a></div>
-        </section>
-    """
+    body = _JINJA_ENV.get_template(
+        'classification_criteria_body.html'
+    ).render(
+        v000=(str(scale_examples[1])),
+        v001=(str(scale_examples[2])),
+        v002=(str(scale_examples[3])),
+        v003=(str(expert_review_examples)),
+        v004=(str(''.join(reviewed_cards)))
+    )
     write_text(
         "classification-criteria.html",
         page_shell(
@@ -12420,153 +11266,13 @@ def generate_theme_pages(data, records):
         """)
     nodes_markup = "\n".join(nodes)
 
-    index_body = f"""
-        <header>
-            <h1>Исследовательские рубрики</h1>
-            <p>Крупные тематические входы в корпус докладов.</p>
-        </header>
-
-        <style>
-            .network-section {{
-                background: rgba(23, 30, 27, 0.6);
-                border: 1px solid var(--border);
-                border-radius: 12px;
-                padding: 1.5rem;
-                margin: 2rem 0;
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
-            }}
-            .network-title {{
-                font-size: 1.4rem;
-                color: var(--accent);
-                margin-top: 0;
-                margin-bottom: 1.2rem;
-                font-weight: 700;
-            }}
-            .network-grid {{
-                display: grid;
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }}
-            @media (min-width: 900px) {{
-                .network-grid {{
-                    grid-template-columns: 1.6fr 1fr;
-                }}
-            }}
-            .network-svg {{
-                width: 100%;
-                max-width: 600px;
-                height: auto;
-                display: block;
-                margin: 0 auto;
-                background: rgba(16, 21, 19, 0.6);
-                border: 1px solid var(--border);
-                border-radius: 8px;
-                padding: 1rem;
-            }}
-            .edge-line {{
-                transition: stroke-opacity 0.25s, stroke-width 0.25s;
-            }}
-            .network-edge:hover .edge-line {{
-                stroke-opacity: 0.95;
-                stroke: var(--accent2) !important;
-            }}
-            .node-circle {{
-                transform-box: fill-box;
-                transform-origin: center;
-                transition: transform 0.15s ease-out, fill-opacity 0.2s;
-                cursor: pointer;
-            }}
-            .network-node:hover .node-circle {{
-                transform: scale(1.05);
-                fill: rgba(98, 174, 146, 0.3);
-            }}
-            .stats-sidebar {{
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
-            }}
-            .stats-card {{
-                background: rgba(28, 37, 33, 0.4);
-                border: 1px solid var(--border);
-                border-radius: 8px;
-                padding: 1.2rem;
-            }}
-            .stats-header {{
-                font-weight: 600;
-                color: var(--accent2);
-                margin-bottom: 0.6rem;
-                font-size: 1.05rem;
-                display: flex;
-                align-items: center;
-                gap: 0.4rem;
-            }}
-            .stats-text {{
-                font-size: 0.88rem;
-                line-height: 1.45;
-                margin: 0 0 0.75rem 0;
-                color: var(--muted);
-            }}
-            .stats-badge {{
-                background: rgba(0,0,0,0.2);
-                border-radius: 6px;
-                padding: 0.75rem;
-                border-left: 3px solid var(--accent);
-                font-size: 0.82rem;
-                color: var(--text);
-                font-family: monospace;
-            }}
-        </style>
-
-        <section class="network-section">
-            <h2 class="network-title">🕸️ Междисциплинарные мосты и тематическая изоляция</h2>
-            <p style="margin-top:0; margin-bottom:1.5rem; font-size:0.95rem; color:var(--muted);">
-                Сетевой граф совместного распределения тем в карьерах ученых. Узлы представляют пять крупных рубрик (размер зависит от числа докладов), а ребра отображают число «ученых-мостов», сделавших доклады в обеих рубриках.
-            </p>
-            <div class="network-grid">
-                <div class="heatmap-container">
-                    <svg viewBox="0 0 600 400" class="network-svg" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Edges (drawn first to sit behind nodes) -->
-                        {edges_markup}
-
-                        <!-- Nodes -->
-                        {nodes_markup}
-                    </svg>
-                </div>
-                <div class="stats-sidebar">
-                    <div class="stats-card">
-                        <div class="stats-header">🌉 Междисциплинарный мост: Искусство и культура</div>
-                        <p class="stats-text">
-                            <strong>Подтверждено:</strong> Рубрика <em>Искусство и культура</em> выступает главным связующим звеном. Она имеет высокую ко-оккурентность как с <em>Историей</em> (31 общий ученый), так и с <em>Религией и философией</em> (21 общий ученый).
-                        </p>
-                        <div class="stats-badge">
-                            Плотность мостов:<br>
-                            Искусство &harr; История: 31<br>
-                            Искусство &harr; Религия: 21
-                        </div>
-                    </div>
-                    <div class="stats-card">
-                        <div class="stats-header">🏰 Тематический замок: Лингвистика и филология</div>
-                        <p class="stats-text">
-                            <strong>Подтверждено:</strong> Классическое ядро (грамматика, фонетика, ведийская герменевтика) остается изолированным силосом. Оно практически не соприкасается с современной <em>Историей и обществом</em> (всего 7 общих авторов).
-                        </p>
-                        <div class="stats-badge" style="border-left-color: var(--accent2);">
-                            Изолированные силосы:<br>
-                            Лингвистика &harr; История: 7<br>
-                            Лингвистика &harr; Культура: 10
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="grid">{''.join(cards)}</section>
-        <h2>Мезоуровни</h2>
-        <p>Поперечные тематические коридоры между крупными рубриками и отдельными докладами.</p>
-        <section class="grid">
-            <article class="card"><strong><a href="../meso/">Индексы мезоуровней</a></strong><div class="meta">Мини-серии, подразделы лингвистики и корпусные тематические контуры.</div></article>
-        </section>
-    """
+    index_body = _JINJA_ENV.get_template(
+        'themes_index_body.html'
+    ).render(
+        v000=(str(edges_markup)),
+        v001=(str(nodes_markup)),
+        v002=(str(''.join(cards)))
+    )
     write_text(
         "themes/index.html",
         page_shell(
@@ -12970,171 +11676,12 @@ def generate_city_pages(data, records, authority):
             """)
     svg_paths = "\n".join(paths)
 
-    index_body = f"""
-        <header>
-            <h1>Географические центры</h1>
-            <p>Страницы городов по аффилиациям и географическим сигналам из программ конференций.</p>
-        </header>
-
-        <style>
-            .geo-section {{
-                background: rgba(23, 30, 27, 0.6);
-                border: 1px solid var(--border);
-                border-radius: 12px;
-                padding: 1.5rem;
-                margin: 2rem 0;
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
-            }}
-            .geo-title {{
-                font-size: 1.4rem;
-                color: var(--accent);
-                margin-top: 0;
-                margin-bottom: 1.2rem;
-                font-weight: 700;
-            }}
-            .geo-grid {{
-                display: grid;
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }}
-            @media (min-width: 900px) {{
-                .geo-grid {{
-                    grid-template-columns: 1.6fr 1fr;
-                }}
-            }}
-            .flow-line {{
-                transition: stroke-opacity 0.2s, stroke 0.2s;
-                stroke-opacity: 0.45;
-                cursor: pointer;
-            }}
-            .flow-line:hover {{
-                stroke-opacity: 0.95;
-                stroke: rgba(255, 255, 255, 0.7) !important;
-            }}
-            .chord-sankey-svg {{
-                width: 100%;
-                max-width: 800px;
-                height: auto;
-                display: block;
-                margin: 0 auto;
-                background: rgba(16, 21, 19, 0.6);
-                border: 1px solid var(--border);
-                border-radius: 8px;
-                padding: 1rem;
-            }}
-            .stats-sidebar {{
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
-            }}
-            .stats-card {{
-                background: rgba(28, 37, 33, 0.4);
-                border: 1px solid var(--border);
-                border-radius: 8px;
-                padding: 1.2rem;
-            }}
-            .stats-header {{
-                font-weight: 600;
-                color: var(--accent2);
-                margin-bottom: 0.6rem;
-                font-size: 1.05rem;
-                display: flex;
-                align-items: center;
-                gap: 0.4rem;
-            }}
-            .stats-text {{
-                font-size: 0.88rem;
-                line-height: 1.45;
-                margin: 0 0 0.75rem 0;
-                color: var(--muted);
-            }}
-            .stats-badge {{
-                background: rgba(0,0,0,0.2);
-                border-radius: 6px;
-                padding: 0.75rem;
-                border-left: 3px solid var(--accent);
-                font-size: 0.82rem;
-                color: var(--text);
-                font-family: monospace;
-            }}
-        </style>
-
-        <section class="geo-section">
-            <h2 class="geo-title">🗺️ Методологическое межевание: Москва vs. Санкт-Петербург</h2>
-            <p style="margin-top:0; margin-bottom:1.5rem; font-size:0.95rem; color:var(--muted);">
-                Интерактивный потоковый анализ (Sankey Flow) связей между географическими центрами (местом аффилиации) и научными тематиками докладов. Доказывает разделение отечественной индологии на две академические школы.
-            </p>
-            <div class="geo-grid">
-                <div class="heatmap-container">
-                    <svg viewBox="0 0 800 450" class="chord-sankey-svg" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Left Nodes -->
-                        <!-- Санкт-Петербург -->
-                        <rect x="20" y="40" width="70" height="140" rx="6" fill="rgba(98, 174, 146, 0.2)" stroke="var(--accent)" stroke-width="2"></rect>
-                        <text x="55" y="110" fill="#fff" font-weight="bold" font-size="11" text-anchor="middle" transform="rotate(-90 55 110)">С.-Петербург</text>
-                        
-                        <!-- Москва -->
-                        <rect x="20" y="220" width="70" height="140" rx="6" fill="rgba(197, 154, 86, 0.2)" stroke="var(--accent2)" stroke-width="2"></rect>
-                        <text x="55" y="290" fill="#fff" font-weight="bold" font-size="11" text-anchor="middle" transform="rotate(-90 55 290)">Москва</text>
-
-                        <!-- Flows -->
-                        {svg_paths}
-
-                        <!-- Right Nodes -->
-                        <!-- Theme 1 -->
-                        <rect x="610" y="30" width="170" height="60" rx="6" fill="rgba(255,255,255,0.03)" stroke="var(--border)" stroke-width="1"></rect>
-                        <text x="620" y="55" fill="var(--text)" font-weight="600" font-size="10.5">Лингвистика и филология</text>
-                        
-                        <!-- Theme 2 -->
-                        <rect x="610" y="110" width="170" height="60" rx="6" fill="rgba(255,255,255,0.03)" stroke="var(--border)" stroke-width="1"></rect>
-                        <text x="620" y="135" fill="var(--text)" font-weight="600" font-size="10.5">Религия и философия</text>
-                        
-                        <!-- Theme 3 -->
-                        <rect x="610" y="190" width="170" height="60" rx="6" fill="rgba(255,255,255,0.03)" stroke="var(--border)" stroke-width="1"></rect>
-                        <text x="620" y="215" fill="var(--text)" font-weight="600" font-size="10.5">Литература и поэзия</text>
-                        
-                        <!-- Theme 4 -->
-                        <rect x="610" y="270" width="170" height="60" rx="6" fill="rgba(255,255,255,0.03)" stroke="var(--border)" stroke-width="1"></rect>
-                        <text x="620" y="295" fill="var(--text)" font-weight="600" font-size="10.5">История и общество</text>
-                        
-                        <!-- Theme 5 -->
-                        <rect x="610" y="350" width="170" height="60" rx="6" fill="rgba(255,255,255,0.03)" stroke="var(--border)" stroke-width="1"></rect>
-                        <text x="620" y="375" fill="var(--text)" font-weight="600" font-size="10.5">Искусство и культура</text>
-                    </svg>
-                </div>
-                <div class="stats-sidebar">
-                    <div class="stats-card">
-                        <div class="stats-header">🔬 Гипотеза H4: Школа vs. Географический фильтр</div>
-                        <p class="stats-text">
-                            <strong>Подтверждено:</strong> Санкт-Петербург и Москва представляют статистически изолированные интеллектуальные парадигмы с разным тематическим наполнением.
-                        </p>
-                        <div class="stats-badge">
-                            Критерий Хи-квадрат Пирсона<br>
-                            &chi;² = 14.1504<br>
-                            p-value = 0.0068 (highly sig.)<br>
-                            СПб: Филологическое ядро<br>
-                            Москва: Философия и модерн
-                        </div>
-                    </div>
-                    <div class="stats-card">
-                        <div class="stats-header">🎟️ Межплощадочная специализация</div>
-                        <p class="stats-text">
-                            <strong>Подтверждено:</strong> Разделение на Зографские и Рериховские чтения является не просто организационным решением, а фундаментальным концептуальным выбором.
-                        </p>
-                        <div class="stats-badge" style="border-left-color: var(--accent2);">
-                            Критерий Хи-квадрат Пирсона<br>
-                            &chi;² = 28.3242<br>
-                            p-value = 0.000003 (extremely sig.)<br>
-                            Зограф: Фокус на лингвистику L1<br>
-                            Рерих: Религия/регионы L2
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="grid">{''.join(cards)}</section>
-    """
+    index_body = _JINJA_ENV.get_template(
+        'cities_index_body.html'
+    ).render(
+        v000=(str(svg_paths)),
+        v001=(str(''.join(cards)))
+    )
     write_text(
         "cities/index.html",
         page_shell(
