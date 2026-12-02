@@ -5,19 +5,19 @@
 
 ## 1. High-Level Executive Summary
 
-- **Total Unique Scholars Identified**: 276
+- **Total Unique Scholars Identified**: 274
 - **Total Historical Presentations/Talks**: 1411
-- **Scholars in Zograf Readings only**: 162
-- **Scholars in Roerich Readings only**: 72
-- **Scholars Active in BOTH Conferences (Overlapping Cohort)**: 42
+- **Scholars in Zograf Readings only**: 160
+- **Scholars in Roerich Readings only**: 71
+- **Scholars Active in BOTH Conferences (Overlapping Cohort)**: 43
 
 ## 2. Overlapping Cohort (The Core of Russian Indology)
 These scholars are active in both major Petersburg (Zograf) and Moscow (Roerich) forums, representing the intellectual bridge of the community:
 
 | Scholar Name | Total Talks | Zograf Talks | Roerich Talks | Active Period |
 | :--- | :---: | :---: | :---: | :---: |
+| Александрова Наталия Владимировна | 29 | 13 | 16 | 2005–2026 |
 | Корнеева Наталья Афанасьевна | 29 | 15 | 14 | 2008–2026 |
-| Александрова Наталия Владимировна | 28 | 12 | 16 | 2005–2026 |
 | Тавастшерна Сергей Сергеевич | 28 | 16 | 12 | 2004–2026 |
 | Рыжакова Светлана Игоревна | 27 | 22 | 5 | 2004–2026 |
 | Цветкова Светлана Олеговна | 27 | 15 | 12 | 2007–2026 |
@@ -98,7 +98,7 @@ The complete structured lists have been generated and exported to the `analytics
 ## 6. Демографический тренд: возраст участников на день конференции
 
 > Возраст = год начала конференции − год рождения участника (погрешность ≤1 год).
-> Год рождения известен для **234** из 276 учёных (42 отсутствуют, см. `missing_birth_years.md`).
+> Год рождения известен для **236** из 274 учёных (38 отсутствуют, см. `missing_birth_years.md`).
 
 ### Зографские чтения (май, Санкт-Петербург)
 
@@ -115,7 +115,7 @@ The complete structured lists have been generated and exported to the `analytics
 | 2013 | 2013-05-15 | 36 | 49.2 | 46.0 | 37.0–60.8 | 27–82 |
 | 2014 | 2014-05-14 | 38 | 48.1 | 45.5 | 36.8–60.2 | 27–75 |
 | 2015 | 2015-05-25 | 40 | 48.4 | 47.0 | 37.0–59.5 | 23–84 |
-| 2016 | 2016-05-11 | 41 | 47.9 | 46 | 35.5–60.0 | 22–85 |
+| 2016 | 2016-05-11 | 42 | 48.0 | 46.0 | 36.2–59.5 | 22–85 |
 | 2017 | 2017-05-16 | 41 | 47.7 | 47 | 35.0–56.5 | 25–86 |
 | 2018 | 2018-05-15 | 46 | 49.2 | 48.5 | 36.0–59.2 | 26–87 |
 | 2019 | 2019-05-14 | 53 | 46.4 | 45 | 34.0–53.5 | 22–88 |
@@ -131,7 +131,7 @@ The complete structured lists have been generated and exported to the `analytics
 
 | Год | Дата | N | Ср. возраст | Медиана | P25–P75 | Мин–Макс |
 | :---: | :--- | :---: | :---: | :---: | :--- | :--- |
-| 2005 | 2005-11-28 | 15 | 51.0 | 49 | 39.0–68.0 | 22–73 |
+| 2005 | 2005-11-28 | 18 | 52.3 | 54.0 | 38.2–68.2 | 22–76 |
 | 2008 | 2008-12-09 | 19 | 51.2 | 52 | 36.0–67.0 | 20–79 |
 | 2009 | 2009-12-09 | 20 | 48.4 | 44.5 | 33.2–63.8 | 22–76 |
 | 2010 | 2010-12-09 | 31 | 48.7 | 44 | 33.0–66.0 | 22–83 |
@@ -153,7 +153,7 @@ The complete structured lists have been generated and exported to the `analytics
 
 We analyze the structure of Russian Indological conferences through the lens of participation networks. Unlike traditional bibliometric networks (which map who cites whom), our networks map **co-presence and shared scholarly context**. They help identify institutional centers of gravity, disciplinary clustering, and bridge scholars between the Zograf and Roerich readings.
 
-**Nodes Generated:** 358
+**Nodes Generated:** 356
 
 **Edges Generated:** 8254
 
