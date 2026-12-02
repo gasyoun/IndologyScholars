@@ -6,7 +6,7 @@
     "pipeline_version": "2026-05-25",
     "generator": "generate_publication_pages.py"
   },
-  "file_count": 4350,
+  "file_count": 4343,
   "files": [
     {
       "path": "404.html",
@@ -20,23 +20,23 @@
     },
     {
       "path": "analytics_output/age_cohort_trend.csv",
-      "size_bytes": 2392,
-      "sha256": "8e9baaa378bc6f20c624b47c524368163fda522d3a1205aa1f1b9cd51033476d"
+      "size_bytes": 2396,
+      "sha256": "ecb0c73375413d0883ed190bec029f982c04aea929cd3b0704ffd7b847df6fb6"
     },
     {
       "path": "analytics_output/authority_coverage.csv",
-      "size_bytes": 31762,
-      "sha256": "bbd9231c197f6ad6b1cd35ea62e7c2823d536b2c721ca2e6c9a038ee8fce0fcc"
+      "size_bytes": 31598,
+      "sha256": "ca903ec1847d9211844aafbf4f2ef6529d4d41928e6ff3625c180ee4e75e842b"
     },
     {
       "path": "analytics_output/authority_review_queue.csv",
-      "size_bytes": 168898,
-      "sha256": "bc466cdb8a4f994deddfa0c035e07c482dcc838843fb7ad31cfe3e6dc9b9e0f7"
+      "size_bytes": 168282,
+      "sha256": "6ba4779a3daeb4c7f4cce2d9d2bbf7f5f380a24cff209c8b28991ae08ffdb5b1"
     },
     {
       "path": "analytics_output/birth_year_gap_audit.csv",
-      "size_bytes": 5905,
-      "sha256": "a5b735427ed7f5b223865ed447bd3a0e3c1c5c4f9e724a15769dd75979aa1fb2"
+      "size_bytes": 3243,
+      "sha256": "f1ffbf2b0a957379be789b28328be97dde6e18ab34a7c088363c9caafdb04a8c"
     },
     {
       "path": "analytics_output/birth_year_proxy_estimates.csv",
@@ -71,7 +71,7 @@
     {
       "path": "analytics_output/closedness_metrics.csv",
       "size_bytes": 283,
-      "sha256": "7daa886fa8dccb61450b3f46cd91c228d4c91e55a9930ef64e8d3302ecb1d915"
+      "sha256": "49377d9abdd75edef28fcb8b98eeb2f61f014768b28b0bdba90c2d094df9997a"
     },
     {
       "path": "analytics_output/coauthorship_review.csv",
@@ -80,33 +80,33 @@
     },
     {
       "path": "analytics_output/cocitation_network_data.json",
-      "size_bytes": 1109926,
-      "sha256": "bec78867174549f2c4829df77af60a8d7ef04f4a60c1e8f425e74c1fe7053732"
+      "size_bytes": 1153397,
+      "sha256": "0e8adcfc4542a9de1de1499b051fa68d33ffb321f3a861719f35edeb0692d238"
     },
     {
       "path": "analytics_output/cocitation_network_edges.csv",
-      "size_bytes": 832648,
-      "sha256": "733a93e47b77cf39ec3de7c1d57de31431bb9c8da1a43c9b669fde2bdc7a8a30"
+      "size_bytes": 867665,
+      "sha256": "95129585d5b12219580dbeab267cdac3565182dbbe115c296014aeef3659395b"
     },
     {
       "path": "analytics_output/cocitation_network_metrics.json",
-      "size_bytes": 13357,
-      "sha256": "09a35e34f3e79f0c00362bffcac897174dc392d9db59a17157e9a656f929b16b"
+      "size_bytes": 12196,
+      "sha256": "02644a0ee2b390416d462f998abd56e0a051136482da982c6cc0990b1f8e203f"
     },
     {
       "path": "analytics_output/cocitation_network_nodes.csv",
-      "size_bytes": 22332,
-      "sha256": "56040e7709bffadf32b49531610ac4bbed0a8b3e1536678ccf4f0fe79508cb59"
+      "size_bytes": 22508,
+      "sha256": "8354c649e659a7cbb422fcdceda6bd97cf8f5d7b54068fed7cfc0a8a7626fbb6"
     },
     {
       "path": "analytics_output/cocitation_report.md",
-      "size_bytes": 6611,
-      "sha256": "a9abbe4f16c3651ca8f78c666267133587c07a23ec88bd591496ccc87edff9cb"
+      "size_bytes": 6415,
+      "sha256": "72080a555743f6007c66cff1ed6aba05a5c6f85e0c3a85b3eac8f2d1a2898675"
     },
     {
       "path": "analytics_output/cohort_survival.csv",
       "size_bytes": 9589,
-      "sha256": "6006f5d12e920e4d8839f105bda835a06c05f9e46ad0b3fa326528506780345d"
+      "sha256": "0535623b34e939b95ee9c60bbcbbba4ff288a05c24a04915633b56d146752aa2"
     },
     {
       "path": "analytics_output/community_lenses/figures/captions.json",
@@ -246,12 +246,12 @@
     {
       "path": "analytics_output/coverage_bias_audit.csv",
       "size_bytes": 2077,
-      "sha256": "d5b1f607d15cb196bd0c9fd0439b2abb7f24d892691b5eeaa1d394a6a02d10d1"
+      "sha256": "65b57d6ec80d39852d4633f2cabdc11e967fd4649b3a8d2c4a44c74e408d9d8e"
     },
     {
       "path": "analytics_output/data_quality_report.json",
       "size_bytes": 1929,
-      "sha256": "5a35f464999caf7733c0ee6632378b77517a1203dd9f525eb365917887046aa8"
+      "sha256": "0e6a0fe58b9f04d0c685950e4e2fb1fa728969ec3bbc86164481dbd958e365f1"
     },
     {
       "path": "analytics_output/debut_timing.csv",
@@ -350,8 +350,8 @@
     },
     {
       "path": "analytics_output/field_provenance_biographical.csv",
-      "size_bytes": 250786,
-      "sha256": "1f8819e162a0d9e42a7f35fdeab6d5b513aca7068624b6c713e04340047e6740"
+      "size_bytes": 251542,
+      "sha256": "1b9c4e37e5da88ce20ea71d73e641f8668bb45e4d1e5c909ac377d8f9b35ebc2"
     },
     {
       "path": "analytics_output/field_provenance_themes.csv",
@@ -405,13 +405,13 @@
     },
     {
       "path": "analytics_output/human_review_index.csv",
-      "size_bytes": 1177644,
-      "sha256": "def18750b6413fedae90723684ef0c48712df309112f435048b4fd6f20bb8e10"
+      "size_bytes": 1172285,
+      "sha256": "749f312ade990680666ad8c48efba80623b2b38f4e8abd1dd26c7f0e77c0b81e"
     },
     {
       "path": "analytics_output/human_review_summary.json",
-      "size_bytes": 2105,
-      "sha256": "8647145d392ff2123ac8fe4e9a1ae566d00da1d0f9f36baaee5c55b511c7c179"
+      "size_bytes": 2016,
+      "sha256": "c4bf7852cfaf9a016479203f5318cbcec877625f99d8af3258b1d1fda0ac5e2a"
     },
     {
       "path": "analytics_output/id_migration_presentation.csv",
@@ -430,43 +430,18 @@
     },
     {
       "path": "analytics_output/id_stability_changed_ids.csv",
-      "size_bytes": 99,
-      "sha256": "d415e5cf3dd0f05b8821395f12e9f7c9e9ff7b0c4b40ff455f130e9bd0f87cb6"
+      "size_bytes": 98,
+      "sha256": "ac98105330ccf5925e11b336935d636debe11064166382a9b375f51fd360286f"
     },
     {
       "path": "analytics_output/identity_alias_candidates.csv",
-      "size_bytes": 1861,
-      "sha256": "1b0f69b67d72cf2892f24b1e7e71b805f56d39da1562fb96dbb1b06dbcab9a88"
+      "size_bytes": 187,
+      "sha256": "549dce7b29bd28a486555d34a26f2db7cfeb416e7c7c6e8172f059e77f3e2e58"
     },
     {
       "path": "analytics_output/identity_trend_summary.json",
-      "size_bytes": 271,
-      "sha256": "d0c82fea8293f1ab70dbe8888ec358d7aa48692260d4d0cdfcbf09cd6ff5e724"
-    },
-    {
-      "path": "analytics_output/indology_feed/renou_coverage.csv",
-      "size_bytes": 284,
-      "sha256": "d34ea8b5a067805e5515cd96e26b9348e42c074052e43ec36540c3117455837b"
-    },
-    {
-      "path": "analytics_output/indology_feed/renou_export_index.csv",
-      "size_bytes": 6394,
-      "sha256": "3e924af6df2638fa0743e1f814d1863cc9ecdf321922b51cbe3f006755975a3c"
-    },
-    {
-      "path": "analytics_output/indology_feed/renou_message_matches.csv",
-      "size_bytes": 4694451,
-      "sha256": "ca6cbe9d591757ff8bac031e9d8483cf7ce0bdf24f954e16291acf5ab5e97a0a"
-    },
-    {
-      "path": "analytics_output/indology_feed/renou_register_summary.csv",
-      "size_bytes": 76210,
-      "sha256": "8864920e54b0649109a06138f5ce4d1535755a8d7aaaba654bf2d85774444f34"
-    },
-    {
-      "path": "analytics_output/indology_feed/renou_state_summary.csv",
-      "size_bytes": 46301,
-      "sha256": "1df6822ce30dcaace785bfbe597832b6dc1319521984bca475877d09810ff443"
+      "size_bytes": 272,
+      "sha256": "61c1a650a3544c89d8fc5b41c00297e7992b410c6d05c8152e4644354f6e21f0"
     },
     {
       "path": "analytics_output/inter_rater_reliability_plan.csv",
@@ -551,17 +526,17 @@
     {
       "path": "analytics_output/network_edges.csv",
       "size_bytes": 730880,
-      "sha256": "d4f2020d1e305d054c48351aaa3d63b0ecb3e9c395d64a11297fd069237cb650"
+      "sha256": "d890b3bcb4fca959c696e4bb3e2586784fe58324cdc9036cd0afa999dd4db41e"
     },
     {
       "path": "analytics_output/network_nodes.csv",
-      "size_bytes": 30908,
-      "sha256": "f2b77f569069ba8e434ecc31df75a7cee296e7cf78fd21b7a459983cde62f660"
+      "size_bytes": 30798,
+      "sha256": "74e6d3e02b9ed65202dc62fd453c710f0bbe4560d7b37e51dd8767e0ee507bb6"
     },
     {
       "path": "analytics_output/network_robustness_checks.csv",
       "size_bytes": 2033,
-      "sha256": "b7e8f751f2e31de86111cba636a916c030bfd4eb64d6975dd4394e481729de6b"
+      "sha256": "56298ddacca6a1c966f7d72093370def683d7d3d7e724d8e18880f51dbb246d1"
     },
     {
       "path": "analytics_output/network_series_bridges.csv",
@@ -571,12 +546,12 @@
     {
       "path": "analytics_output/newcomer_rate_by_year.csv",
       "size_bytes": 921,
-      "sha256": "fb6a544dca4533e68cf728bff39bc0b2e81c980636a4a62febaecfd20a114df9"
+      "sha256": "e0b5f30ca5988733f5a94077bb627d65c34fa5832fbd0a36699a53aefee1523c"
     },
     {
       "path": "analytics_output/nlp_cache.npz",
-      "size_bytes": 176082,
-      "sha256": "b7bb0e46d6e0211f424080a72fc3cf53503ab98b390eea7341c90e954798d0b5"
+      "size_bytes": 176718,
+      "sha256": "4a6cffa4eb444f0e28ff6ba10591b69d2c1850eca17c0edfcc25f0f881ef3b69"
     },
     {
       "path": "analytics_output/no_affiliation_history.md",
@@ -615,173 +590,173 @@
     },
     {
       "path": "analytics_output/renou_coverage.csv",
-      "size_bytes": 219,
-      "sha256": "e79e6e8faa302bed9c5cfe7c9b1bbf67c16564aad893576c685433f9be206a78"
+      "size_bytes": 217,
+      "sha256": "df26443b05aff0b0632eea3a25dc8cacdbe9944c59cd5c0c43ac25fe4192977d"
     },
     {
       "path": "analytics_output/renou_cross_site_register_comparison.csv",
-      "size_bytes": 7772,
-      "sha256": "417056b4ecaa92f7275282669219d399585fee394b39ee903fee39fc29fca6b3"
+      "size_bytes": 7751,
+      "sha256": "4f8a1aede01648f2906693bdfa57fbd274f1599c62b1675d9487d35e24b63427"
     },
     {
       "path": "analytics_output/renou_cross_site_state_comparison.csv",
-      "size_bytes": 2737,
-      "sha256": "b679cbb7028e112219bab6072ad203124dc1866d94d46340f794d8820b3fe36c"
+      "size_bytes": 2731,
+      "sha256": "d73665d05545067d3f232b7f1b8c5f585242a27b83dc9853e113c12611aa3b42"
     },
     {
       "path": "analytics_output/renou_export_index.csv",
-      "size_bytes": 2423,
-      "sha256": "1e7d375ea7191db489b250177cf0bf1ac2688517083f1d54ed23b9cef18bebbd"
+      "size_bytes": 2398,
+      "sha256": "4cbfb647e5dd0394a39a595dfeea7e556aa387d263f70a92a2296d35f5f93e57"
     },
     {
       "path": "analytics_output/renou_presentation_matches.csv",
-      "size_bytes": 618419,
-      "sha256": "1a959b1bc47646b9c1cbee261d523da919928fd2f59da0cc030e54ea5e7df873"
+      "size_bytes": 616838,
+      "sha256": "479698f479ca0e4af76ef2eb0e9d2794d838e3819e3e0d04fbd9b976593a6404"
     },
     {
       "path": "analytics_output/renou_presentations.csv",
-      "size_bytes": 828645,
-      "sha256": "386a1909ce11fc375cffb95a8ea0de9fb4837ad344d6f3a69f940bc852424f16"
+      "size_bytes": 827259,
+      "sha256": "d64142c54c1f97d9d2cf1065bcc11a901462cc63df17c0af838020e4dabd351b"
     },
     {
       "path": "analytics_output/renou_register_atharva_presentations.csv",
-      "size_bytes": 2120,
-      "sha256": "57ec752ba03c0cb2c745788aa95600cfd1802a0271594ce7e352359800591111"
+      "size_bytes": 2116,
+      "sha256": "8ec2febb17dcdc8fedf2c7c16e5c64d5392068cf0ee180fc89154fbef0fcd750"
     },
     {
       "path": "analytics_output/renou_register_bauddha_presentations.csv",
-      "size_bytes": 102817,
-      "sha256": "57237640d452778010fe1aea91a078495a5f2a08333c5b6dabe45ba6597abfab"
+      "size_bytes": 102664,
+      "sha256": "b45f45bab48d4931c100f1087a4f0526a00974675c74f3e7f0741ff7cb634a99"
     },
     {
       "path": "analytics_output/renou_register_bhasya_presentations.csv",
-      "size_bytes": 17396,
-      "sha256": "20296959a1ce856b69f335cf447c0c7cb6ce1dfcecb1a8cb7fedd2bc45e9584a"
+      "size_bytes": 17370,
+      "sha256": "fe7c563c283f13a3fc476427bd89c208c7c1bc958343dbd778fcb03250820326"
     },
     {
       "path": "analytics_output/renou_register_brahmana_presentations.csv",
-      "size_bytes": 6381,
-      "sha256": "19247213a83e18625efb3ba89c6f8f1b81dec2292e129a4dd00e6981c9ec20ff"
+      "size_bytes": 6370,
+      "sha256": "cd6572c5e57f074ad8e0c6eb305fc62c83db3c8d921c503ec6c6375660b2e385"
     },
     {
       "path": "analytics_output/renou_register_epic_presentations.csv",
-      "size_bytes": 37457,
-      "sha256": "4e1b28a207b5cdda0786069c0e06152a86d45bd0a2248b616107507c0211f991"
+      "size_bytes": 37401,
+      "sha256": "99c8ff35e5387f4fd374765db5ebb9b3bd827860503e9b9b2cde4a3f54fe662b"
     },
     {
       "path": "analytics_output/renou_register_epig_presentations.csv",
-      "size_bytes": 9283,
-      "sha256": "ae002f93f49d6bf785cec3c13945e14e866381447f339bccba0573e30e3204fb"
+      "size_bytes": 9267,
+      "sha256": "000378136872b9159fd8c84e2e73fb56f4c5af4777ec17e0b37f560d5b552511"
     },
     {
       "path": "analytics_output/renou_register_hors_inde_presentations.csv",
-      "size_bytes": 1390,
-      "sha256": "8be6d52e27907f93e43d50ce1132a05ac8987e016752230cfec74a8f385ba33b"
+      "size_bytes": 1387,
+      "sha256": "53ab0ecd272aea972e1b72a4715251af296bc92df2c108372863f50414db2f91"
     },
     {
       "path": "analytics_output/renou_register_jaina_presentations.csv",
-      "size_bytes": 6709,
-      "sha256": "2fee46d0a543a1a9c4c3c4f0a2e8f9ca06139b40c6b37f8135378106613a3eae"
+      "size_bytes": 6699,
+      "sha256": "30a88cfbecf1535ab23a2f1a9c1b38ef441bd0f5a8c7f188021d40a95c05d6bc"
     },
     {
       "path": "analytics_output/renou_register_karika_presentations.csv",
-      "size_bytes": 1165,
-      "sha256": "e35a5ce8b4c96ce53046f2663ad52bd48627a253337207344c487d3ea9a43c5e"
+      "size_bytes": 1163,
+      "sha256": "76b53c59ee01a70fdabaf796d00f8bf796a58e6f2fbfef798a0933b22ade9a28"
     },
     {
       "path": "analytics_output/renou_register_katha_presentations.csv",
-      "size_bytes": 36207,
-      "sha256": "852e613f2ea73b265e64a56ac7b82c72f89f3d3d57bfc528ecc197b5c2b42a4b"
+      "size_bytes": 36156,
+      "sha256": "39c7f0b1e7b072ddf65d2e161c1324e0ed4c5f7f1db94630a3564dbe0f7493c8"
     },
     {
       "path": "analytics_output/renou_register_kavya_presentations.csv",
-      "size_bytes": 183395,
-      "sha256": "f9a3c7e7e1afe08f8361c78f04b51aa4d75708432646bfa5335c5d2cf97af021"
+      "size_bytes": 183093,
+      "sha256": "0a578ce2d72363286a3b9504142f23c1be2c24abb974a8393aa2a294ce86e4c7"
     },
     {
       "path": "analytics_output/renou_register_natya_presentations.csv",
-      "size_bytes": 25099,
-      "sha256": "dd205346622bf8d2b27c5b3304191c526aa4d602a45bc07d094ba1510fc94a61"
+      "size_bytes": 25059,
+      "sha256": "34e76f9b5aabaafad61b47c0b7f48295f443a4e4405824fc74aa7169c29a1f14"
     },
     {
       "path": "analytics_output/renou_register_purana_presentations.csv",
-      "size_bytes": 25083,
-      "sha256": "50c7d031a4d7d2c5d7fd960e9173853a41d34b902a2f6a73c7c2e075624e3a53"
+      "size_bytes": 25042,
+      "sha256": "d177f986adeb3b0352df72276cb1b03f55b2a8003ab6527394f4aab6d8cbd5e8"
     },
     {
       "path": "analytics_output/renou_register_rgveda_presentations.csv",
-      "size_bytes": 9997,
-      "sha256": "18a82276f0e4b82386a54dc804d193a15601bdaa111de9d652b5aabebcbcca61"
+      "size_bytes": 9978,
+      "sha256": "9bff6a0d7b368e65ffdfbbb798ab1612fecb0556282e9d34f9e193c3c2ea2ed9"
     },
     {
       "path": "analytics_output/renou_register_smrti_presentations.csv",
-      "size_bytes": 2599,
-      "sha256": "cd2dc4e5af1971ed304ee918d564b795ed0a255ebfc13639b4752dbfad11cc17"
+      "size_bytes": 2594,
+      "sha256": "e22b20f3d3edd25927f1b7c9d302d15436a9bbde245d749f90725839629ade30"
     },
     {
       "path": "analytics_output/renou_register_summary.csv",
-      "size_bytes": 1501,
-      "sha256": "ed5b34893ddc8b7aa6a9401cf4340ef972f1c11a6b63456ad2bbe9bf77af67a7"
+      "size_bytes": 1481,
+      "sha256": "4ed97af8261577beee963f57ff61f846377b8f3fe3616242cedf4daa94ccf8e9"
     },
     {
       "path": "analytics_output/renou_register_sutra_presentations.csv",
-      "size_bytes": 16777,
-      "sha256": "58f5dd0f9642e491a0b9b720ca4d2d57a40d86df6950efc965debf078e8ed8a3"
+      "size_bytes": 16751,
+      "sha256": "e019fa541bd99f96a0e199a501d74877cee210ef9350009923d3435e3eb7f25a"
     },
     {
       "path": "analytics_output/renou_register_tantra_presentations.csv",
-      "size_bytes": 30662,
-      "sha256": "043db0d4a9ae88673613d5a10682c643108b1628397164df6a394d0d73ac93a0"
+      "size_bytes": 30614,
+      "sha256": "196f319907961f2d9da4277daa6fe9813b91f1e4495835a0276b7c33c5a8ac46"
     },
     {
       "path": "analytics_output/renou_register_upanisad_presentations.csv",
-      "size_bytes": 7475,
-      "sha256": "9bd216945f75e5144ba74c79ef734d61b3b9fe6c12806c85436bc34db5e87f62"
+      "size_bytes": 7463,
+      "sha256": "0a5ef95d248b5a9f988f7413001d2cd8c4f05e1f50b40906a67506f0028f1ac5"
     },
     {
       "path": "analytics_output/renou_register_vyakarana_presentations.csv",
-      "size_bytes": 13308,
-      "sha256": "98a3f2791981b91a9b7a3a917949885957b11b7a182bc0f812e6df6017d22193"
+      "size_bytes": 13287,
+      "sha256": "5f8f8e3e9835064882149f208180ca9a74d4eaceb7742b7d538399822dff51f8"
     },
     {
       "path": "analytics_output/renou_scholar_summary.csv",
-      "size_bytes": 21598,
-      "sha256": "3766f228da5c4473b8632469ab9379c762983c7ec09cafb2aef4b58edc18fa8a"
+      "size_bytes": 21321,
+      "sha256": "2077bbd00fee5b7c3823f458e127b84cf1129bb898084917b9c48f7e5667b3f7"
     },
     {
       "path": "analytics_output/renou_state_i_presentations.csv",
-      "size_bytes": 56553,
-      "sha256": "35e71d61b0e9311ae83759073259451f1403047153aa6179f6c0a3b8e68900c3"
+      "size_bytes": 56457,
+      "sha256": "395ee2df95c0b6ac1adc34013fcd71b7f4992016a019f6d3618ba780570d7ffa"
     },
     {
       "path": "analytics_output/renou_state_ii_presentations.csv",
-      "size_bytes": 14864,
-      "sha256": "409ecf58cf50f1a72ac40b2552bcdf80ca0b4d252d8a6ec03a2cf53f78e74dde"
+      "size_bytes": 14841,
+      "sha256": "0ee4f2a1a5569212c02192ab7ee63dd8100cb6bf41bc729d7ddf5d336957570c"
     },
     {
       "path": "analytics_output/renou_state_iii_presentations.csv",
-      "size_bytes": 86556,
-      "sha256": "2c0493ad4de0a008c812b4647991b8d499d6a783025f19bd1b1bc8f683f3b302"
+      "size_bytes": 86422,
+      "sha256": "36c729180a1c9eeac4da85e1115a69ac2bf9f3e3a5b3fd9c10ab9b3c8fd775d8"
     },
     {
       "path": "analytics_output/renou_state_iv_presentations.csv",
-      "size_bytes": 194820,
-      "sha256": "7b1e40b8920ee9552bf96f1e57547d6d89826d8961c60f9c347bebd56a7c9f95"
+      "size_bytes": 194500,
+      "sha256": "899eff5d4e045a4af734aa11447370a1274b2eb7bf793dde51536e1df3a893d7"
     },
     {
       "path": "analytics_output/renou_state_summary.csv",
-      "size_bytes": 465,
-      "sha256": "e403e491b668f368c3d5e16d78416d1a5b66642612f33fc4afb1e7ef5fc05936"
+      "size_bytes": 459,
+      "sha256": "69d2688f9ff37ef958648608cb924daa98f94e2c997c122c1b801f209f664b64"
     },
     {
       "path": "analytics_output/renou_state_v_presentations.csv",
-      "size_bytes": 123562,
-      "sha256": "fac8e4c2634a140621df19c5851a893916b515a11fb488e71b871690773bbf4a"
+      "size_bytes": 123377,
+      "sha256": "ad66a4d4f114f2a8f04b5e73cc0e8d62f347519f52b0ebe3164e28b2eb7489c3"
     },
     {
       "path": "analytics_output/renou_year_summary.csv",
-      "size_bytes": 2710,
-      "sha256": "90454b32132ac5119e465dbbf951505a0b2227dcc3b53eac54b96974e2b4a73a"
+      "size_bytes": 2686,
+      "sha256": "e37e7c5a5d965443132065ac7aaec7e03f64e005297489e383def493b4a3fb1e"
     },
     {
       "path": "analytics_output/rinc_lookup_queue.csv",
@@ -790,8 +765,8 @@
     },
     {
       "path": "analytics_output/roerich_only_indologists.csv",
-      "size_bytes": 5264,
-      "sha256": "03a2f94d7b95d018f7761a9df622d119b5580d0a816f225e271113e2eadebfc4"
+      "size_bytes": 5250,
+      "sha256": "e1453f7079c2bf3594ea307fbf2d769955ec4d91672e281f7574f6726e5049ac"
     },
     {
       "path": "analytics_output/roster_participant_links.csv",
@@ -875,8 +850,8 @@
     },
     {
       "path": "analytics_output/total_indologists.csv",
-      "size_bytes": 24013,
-      "sha256": "45a9eb1a769dabe6266239d66c14e5dd9413d29c338943e7ff7254b3f87d3cac"
+      "size_bytes": 23924,
+      "sha256": "b8909f1ffb5e41e0cf4ecc40a46bf35e88a3e98bc2dd06468c9b50aebea81a8f"
     },
     {
       "path": "analytics_output/vak_journals.csv",
@@ -925,8 +900,8 @@
     },
     {
       "path": "analytics_output/zograf_only_indologists.csv",
-      "size_bytes": 11950,
-      "sha256": "6f9068363f32022efc495103ed943ede56a9315b80a90a9c52e04c0342dc2683"
+      "size_bytes": 11804,
+      "sha256": "dafd06b61e5e0b75a4c52bc7591326e9abc0a2954271bbee8faa4c2838cd9a4a"
     },
     {
       "path": "assets/Roboto-Bold.ttf",
@@ -1025,8 +1000,8 @@
     },
     {
       "path": "assets/nlp_data.js",
-      "size_bytes": 430771,
-      "sha256": "3f66c67870a15d677eca903964dea6502d5866bd4144e903b4932dcb3bd041cd"
+      "size_bytes": 430811,
+      "sha256": "dfd2ade9a98f9dd349a97259f7d2f69d47a90dab95b2fd506c262f509a92dc86"
     },
     {
       "path": "assets/og-image.png",
@@ -8234,6 +8209,11 @@
       "sha256": "85505db68098df7c1c695a0860131322c5107932f346d4331d8f971a45bfa9cc"
     },
     {
+      "path": "assets/og/scholar_chekhonadskaya-nina.png",
+      "size_bytes": 35521,
+      "sha256": "fb27d7c5039e6745946000cbdd2cc5283707eb55b49bc6d66291e51250421e1a"
+    },
+    {
       "path": "assets/og/scholar_chekhonadskaya.png",
       "size_bytes": 29937,
       "sha256": "fab18c49e29dbbebd23c3e1c9d0012c0a25b1b506c4e8182c9dc3caa03575f3b"
@@ -9219,6 +9199,11 @@
       "sha256": "16b3efbbee9aa31a6eb29bf10f60b0058812ce070829bf9fb7050c190403ac73"
     },
     {
+      "path": "assets/og/scholar_rybakov-rostislav.png",
+      "size_bytes": 35852,
+      "sha256": "b9c70526066bd6dddb9476418792a7daeef0742261b19c3ecf053f6f2a1e4c61"
+    },
+    {
       "path": "assets/og/scholar_rybakov.png",
       "size_bytes": 32070,
       "sha256": "7bc74442362389dce0d32ac087ff2ca4db0156742e1b36e945884f40d7c0c388"
@@ -9870,8 +9855,8 @@
     },
     {
       "path": "conferences/roerich-2005.html",
-      "size_bytes": 33346,
-      "sha256": "24c8da92fe5239fcfe583f489bb23898f5bf35877438a4a6e6a853233f98f209"
+      "size_bytes": 33369,
+      "sha256": "7d8c46027b0241ae7e06f7db63321c5b6d9fb88b961423fba8a0d455c2b959e6"
     },
     {
       "path": "conferences/roerich-2008.html",
@@ -10010,8 +9995,8 @@
     },
     {
       "path": "conferences/zograf-2016.html",
-      "size_bytes": 57324,
-      "sha256": "dfcdd457c1749e4ff59a8009fccd88535c3baad161fa09041649c0c1f527fce6"
+      "size_bytes": 57331,
+      "sha256": "5941536e05c6ac788dfa7f5b79133d4fa6368ed30e31ccfcd34fd6436dc09b96"
     },
     {
       "path": "conferences/zograf-2017.html",
@@ -10125,8 +10110,8 @@
     },
     {
       "path": "curation/person_aliases.csv",
-      "size_bytes": 4954,
-      "sha256": "1b3d8a48e9fa1d28f6aefe9d14cf4a7c641606d0da657d30b4e1ff68c3bf6f36"
+      "size_bytes": 5723,
+      "sha256": "0c76750f4870488f3b42cfe9171201f8110c131391eadf6659aa14c718e11bf3"
     },
     {
       "path": "curation/person_disciplines.csv",
@@ -10176,7 +10161,7 @@
     {
       "path": "data-quality.html",
       "size_bytes": 11069,
-      "sha256": "6cdb04c3905d785d69dc3ec0d6c2f2f60bfaa810b237050c5d434f95d91021a0"
+      "sha256": "b26d96cafb8be8e7f85f43c2a45e67482143a1c79cb0aeeefed20484dc0acc16"
     },
     {
       "path": "data_dictionary.md",
@@ -10186,7 +10171,7 @@
     {
       "path": "datapackage.json",
       "size_bytes": 32282,
-      "sha256": "e9d95da0966c58bd3fcabce0fa45064411f82e9148ba391cf658762d48d8a9bc"
+      "sha256": "03ba9113dec936951ca14251b6aa4aa7e6e81ef12c308ebfcf2acf2a121216ca"
     },
     {
       "path": "docs.html",
@@ -10350,13 +10335,13 @@
     },
     {
       "path": "docs/development-en.md",
-      "size_bytes": 19788,
-      "sha256": "8028accf786ead4fcc55e790beb1b1dd4d8012e47611ff428756531fa896c553"
+      "size_bytes": 19791,
+      "sha256": "17bf34f73358014e685b2a1b75e7a7b3ab500c0c33f176a7fd841cf63960b7dd"
     },
     {
       "path": "docs/development.md",
-      "size_bytes": 26459,
-      "sha256": "b830ca9fb2537da8938c8a885d0d92247f5a936b9b6a58ef79e978fe3f5aa2ca"
+      "size_bytes": 26464,
+      "sha256": "df2f171197d3bb7121fceda4a4574168b780d220c111ed9980bcbcec7caf11be"
     },
     {
       "path": "docs/external-phase5-enrichment-runbook.md",
@@ -10485,23 +10470,23 @@
     },
     {
       "path": "download-data.html",
-      "size_bytes": 37531,
-      "sha256": "e1805e04c89eafeec67aae5a66f02a778175a01c235adcd918b05566d2cdbaf7"
+      "size_bytes": 37530,
+      "sha256": "4ade9b1e89927cd583fb35d5eb11998807d86c721657f6085266e37eecb9febd"
     },
     {
       "path": "en.html",
       "size_bytes": 9775,
-      "sha256": "fa27ed495ff4f389a2a3f3d8a89a969027eb698e46734b5092e98c67ee9f6116"
+      "sha256": "cced5e91d49f0e0e85b6d4f6e825840df020ef1dfae9f6afc677ff8d5704c609"
     },
     {
       "path": "findings/gender.html",
       "size_bytes": 27252,
-      "sha256": "9d14aaf205fb98045bed4f71afe50a4d7755961d5df405d2b478c9d92e475f5f"
+      "sha256": "e5486ffadf6bfe36a10dbee8a876cb57b12900397960eb7619411f66a8e1f5a7"
     },
     {
       "path": "findings/index.html",
-      "size_bytes": 122900,
-      "sha256": "a82365759f519462dfe29ae4cc98e7a25742fa84aebc6de054782f2615022146"
+      "size_bytes": 122907,
+      "sha256": "cf1946fbaf3c0b1cff0dfa38ef95de4ae59259a449a04b83f9454071640eea41"
     },
     {
       "path": "findings/mobility.html",
@@ -10525,8 +10510,8 @@
     },
     {
       "path": "findings/visualisations.html",
-      "size_bytes": 495900,
-      "sha256": "8efb6f7e7db7a3f20c575c06fdb01b7c64818a16b3faf4cbaab1c0b4cac8b70b"
+      "size_bytes": 496403,
+      "sha256": "9c60cdd9141f467b20b4f00f065ec2a647f786b8b0bae11be98ca716101e52f5"
     },
     {
       "path": "gatekeeping-en.html",
@@ -10540,8 +10525,8 @@
     },
     {
       "path": "generations/index.html",
-      "size_bytes": 99096,
-      "sha256": "c2c94b8fb3b8a8236f8a51457349d8bc5e605f3fbd8284cafc25b23046462fac"
+      "size_bytes": 98653,
+      "sha256": "014dd6f21a99db429b523f508abf57261748fff570413af687690d1a13cba706"
     },
     {
       "path": "gumilyov/index.html",
@@ -10550,8 +10535,8 @@
     },
     {
       "path": "gumilyov/level-1.html",
-      "size_bytes": 1248409,
-      "sha256": "e07979dd9f597479b2c17e20e37edb3a2cc194b86a3a5f3839c15b3f93425ebc"
+      "size_bytes": 1248439,
+      "sha256": "86edb4c8e7a75fa116405e0aabc92531ecba3b6d2d0655c895fc0cecd45984cf"
     },
     {
       "path": "gumilyov/level-2.html",
@@ -10576,17 +10561,17 @@
     {
       "path": "index.html",
       "size_bytes": 40558,
-      "sha256": "ef30d8618e77edee0be3097d483e1e32d6d2e698ec123e9d79928d171a519441"
+      "sha256": "4a2941814c3ec52956434e876998ab7ab8e053765dee448be0e70564e9336160"
     },
     {
       "path": "indologists.html",
       "size_bytes": 40819,
-      "sha256": "6c08178925cd571326edf2ae7496a15e150309ddb41829b93ac94abb1bf0515f"
+      "sha256": "3d890e6367210f1643de4b03bd760c874599fee41a8350199314222923dab6f4"
     },
     {
       "path": "indologiya-v-rossii.html",
       "size_bytes": 20494,
-      "sha256": "6789e60753857a99ae6c9e02a82814392b4c256af9774d969095a7d7c9d9c3f9"
+      "sha256": "92725f65ceabd980b980d94fd8ec3958aa272a99bc870774279eacbc731f18ec"
     },
     {
       "path": "institutions/if-ran.html",
@@ -10600,8 +10585,8 @@
     },
     {
       "path": "institutions/iv-ran.html",
-      "size_bytes": 201456,
-      "sha256": "cc6995e8d271eea8ff8df02d2f578e586f2e5a39b64942c60a6302e3c66588be"
+      "size_bytes": 201474,
+      "sha256": "a4ad52641742c64a1d41dbcec60d1aebc035515e7153eb73acc7a516b8e6c60c"
     },
     {
       "path": "institutions/ivr-ran.html",
@@ -10615,8 +10600,8 @@
     },
     {
       "path": "institutions/mgu.html",
-      "size_bytes": 57785,
-      "sha256": "a67a652c5b52bad4591339aeb7936f129f2302b644ad0580522f3bd1cce69430"
+      "size_bytes": 57790,
+      "sha256": "19a5c74701c5a62842db070936bb3621936d8b058c84a2e18c893e4ba07f2c13"
     },
     {
       "path": "institutions/niu-vshe.html",
@@ -10685,13 +10670,13 @@
     },
     {
       "path": "meso/buddhist-studies.html",
-      "size_bytes": 250625,
-      "sha256": "dbfffc8c3d801c8a38bb97847f902984c22f943d7785bb3b737d9f46ba9f9774"
+      "size_bytes": 250632,
+      "sha256": "9a43fed70671ad16811f2d9b934484aa6c591ff6c093598829c8026e83cab6cf"
     },
     {
       "path": "meso/china-mongolia-inner-asia.html",
-      "size_bytes": 75579,
-      "sha256": "5fb9be11122d72f6213a52e5dbdedcbb1d276f49c2c11355c67a20e97c0b4de4"
+      "size_bytes": 75586,
+      "sha256": "64f833ad77cd9fb44931930669203d85e06dfb008a8de58fab374d0fd1b07bae"
     },
     {
       "path": "meso/colonial-encounters.html",
@@ -10700,8 +10685,8 @@
     },
     {
       "path": "meso/comparative-analysis.html",
-      "size_bytes": 87797,
-      "sha256": "e102ac3b4135d27b570aeaa570407728ffda71e57d3f16e067883e8a2f0181a3"
+      "size_bytes": 87802,
+      "sha256": "64dce338b9d57d9c11fb71cfdb1b1179e57484ec2ce2aebcdc9f6b859604d102"
     },
     {
       "path": "meso/cosmology.html",
@@ -10830,8 +10815,8 @@
     },
     {
       "path": "meso/pali-early-buddhism.html",
-      "size_bytes": 88769,
-      "sha256": "27a8c29b9c2aee08aa38c6542d690bb6411dfc66aa44ae5deafcfd4c73f349ef"
+      "size_bytes": 88776,
+      "sha256": "b35f772b525da1c6c6237d4ef6cea55bb9edc313a5cacb2f902c992e8f983715"
     },
     {
       "path": "meso/philosophy-epistemology.html",
@@ -10890,8 +10875,8 @@
     },
     {
       "path": "meso/vedic-studies.html",
-      "size_bytes": 107750,
-      "sha256": "33cb965461c88849e4b9c0bb5af55609fa7ae9e91ab985bdcbd9b178d401ecb9"
+      "size_bytes": 107758,
+      "sha256": "fcf95d62da5f8409cc9486446a2487d3ca31ec4f3dda004c4fc2eefd6b31ba53"
     },
     {
       "path": "meso/visual-material-culture.html",
@@ -11475,8 +11460,8 @@
     },
     {
       "path": "p/chudesa-i-propovedi-v-lesu-uruvilva-pervye-posledovateli-buddy-po-kitaiskoi-versii-biografii-bud.html",
-      "size_bytes": 12057,
-      "sha256": "fcd65b92cb8d0f7acbd1a1b18edafe4cfe42f4472de0f27a1cd7f9dcfd238846"
+      "size_bytes": 12063,
+      "sha256": "5c7f884107b52ee6334ec14cc2d960367ae8b93c4841060ae48028895a4a6a37"
     },
     {
       "path": "p/chudesnyi-sosud-manimekhalei-popytka-interpretatsii.html",
@@ -13910,8 +13895,8 @@
     },
     {
       "path": "p/nekotorye-nablyudeniya-o-volke-v-rigvede.html",
-      "size_bytes": 9931,
-      "sha256": "12e9cea07f90609dde1c632f34aa497d8d4657013d1d3f9cdd1d929e3ee262d5"
+      "size_bytes": 9938,
+      "sha256": "68d882810e894202d971a2593773003c401503f827ee4c8c74170cfb0096a966"
     },
     {
       "path": "p/nekotorye-osobennosti-kulta-belogo-startsa-v-sikkime-doklad-onlain.html",
@@ -14565,8 +14550,8 @@
     },
     {
       "path": "p/obraz-kolesnichego-v-drevneirlandskoi-i-drevneindiiskoi-traditsii.html",
-      "size_bytes": 10664,
-      "sha256": "fb812822fc6d7ca812cbe02ed44f8e2b868337b9e8d283397ed9cbb96a36c538"
+      "size_bytes": 10669,
+      "sha256": "01148cfff5accf07974bf15a1fcea36a6d399f629df449cfffaa8df94a4bc8ec"
     },
     {
       "path": "p/obraz-krishny-v-makhabkhagavata-purane.html",
@@ -14940,8 +14925,8 @@
     },
     {
       "path": "p/otkrytie-chtenii-vstupitelnoe-slovo.html",
-      "size_bytes": 9591,
-      "sha256": "dbac60396ae0526cc3411b1ff1e1f4071fd46e73a3beefa083b813fccc4d8988"
+      "size_bytes": 9601,
+      "sha256": "ffdc1a5d10b73d6c98689a2c3a0667ba498960f19d2c2ab88bac7171583307a4"
     },
     {
       "path": "p/otkrytie-indii-skvoz-prizmu-traditsionnogo-teksta-opyt-myslitelei-bengalskogo-vozrozhdeniya.html",
@@ -15010,8 +14995,8 @@
     },
     {
       "path": "p/page-12.html",
-      "size_bytes": 36085,
-      "sha256": "2079e314dd5ae045feb9beac12b128d5d76b12047fad04b99e2c0013b3f20d82"
+      "size_bytes": 36108,
+      "sha256": "965bfd8aebb949f99601f3dccfa6c51b4a72b2b49418fbeb3e7e648d5db91493"
     },
     {
       "path": "p/page-2.html",
@@ -15045,8 +15030,8 @@
     },
     {
       "path": "p/page-8.html",
-      "size_bytes": 61680,
-      "sha256": "345175a06fe9c3ca73515c8f64e0907fb56fd7e73ec66f402accabf6865274e7"
+      "size_bytes": 61687,
+      "sha256": "893d95ac89ce12983454434bf4aaa552c7e3811e6031630a012756899377dc1e"
     },
     {
       "path": "p/page-9.html",
@@ -18870,8 +18855,8 @@
     },
     {
       "path": "s/PERS_9d99092c.html",
-      "size_bytes": 795,
-      "sha256": "ed9dbd9d55331d28f252c27eef4ef3e324075e1b110ff7841e667a02ab3a3c95"
+      "size_bytes": 935,
+      "sha256": "d36baae72f95c6b2fd40578b0c2fad5472d61400655e6326d86c182fff04a0e6"
     },
     {
       "path": "s/PERS_9ddf9210.html",
@@ -19254,11 +19239,6 @@
       "sha256": "752860aeebc51cbc755571f1f33792aa3b9d25988dd8cc20ae4de43a5f2f8391"
     },
     {
-      "path": "s/PERS_dcead901.html",
-      "size_bytes": 850,
-      "sha256": "490551c3c7bc9ce997043cd43a9c7d6844f2bf65217d80953950308c2617878f"
-    },
-    {
       "path": "s/PERS_dd17649f.html",
       "size_bytes": 897,
       "sha256": "d238b9e0f5fe118b1e9cdad942f8dda46e44c09f586dd19c9a91b57b1681df55"
@@ -19275,8 +19255,8 @@
     },
     {
       "path": "s/PERS_de0a5fd9.html",
-      "size_bytes": 854,
-      "sha256": "fb45fe05f2412b64a3375fc7798208955fa9b6284ba3b9f702b318219d36f880"
+      "size_bytes": 927,
+      "sha256": "cad7ca4fe228654e4d9382ed4eff6f1ee37703edc4b4a5a87358b308c0051035"
     },
     {
       "path": "s/PERS_de59a2bc.html",
@@ -19469,11 +19449,6 @@
       "sha256": "aeb17c3a7e987801d17f33a97efe8d68646d1332a808871845f2c924db7799e6"
     },
     {
-      "path": "s/PERS_fa58484d.html",
-      "size_bytes": 850,
-      "sha256": "9f3493a7e919a91b02bf2bab9edf11fec840c3a648de432a6b98b8b475198354"
-    },
-    {
       "path": "s/PERS_fb25c80f.html",
       "size_bytes": 930,
       "sha256": "dc57ced0699efd3e0adc42ccf2f48f59de6e51ffa103ad44e0947674c1a80ccc"
@@ -19511,12 +19486,12 @@
     {
       "path": "s/akimushkina-ekaterina.html",
       "size_bytes": 25079,
-      "sha256": "dd6bb94094cb51b9bef585dfc0c8eab65fe0d724479503dbda8f7456832a56c8"
+      "sha256": "30abf3cfce210177668563811d6bcfcbdc5b2b9eed164e365c67cd1f678a8d2d"
     },
     {
       "path": "s/albedil-margarita.html",
       "size_bytes": 55655,
-      "sha256": "621a41458698764893edf3bb7eba0aae52871abf28643515e5c88d6ea27f0597"
+      "sha256": "258557cc05cfa895b139a28031f817c1598dd9dda4c364cc71494148e212ab42"
     },
     {
       "path": "s/albedil.html",
@@ -19529,11 +19504,6 @@
       "sha256": "cd3126e88a5c295d49801fe854c33371cb2f92420b977515cd9c309b083a5666"
     },
     {
-      "path": "s/aleksandrova.html",
-      "size_bytes": 24408,
-      "sha256": "ad3f7612bd2f88a39aa5a9b71e50b6f5c8d999f21fcdee22ce76ee2183faa7c0"
-    },
-    {
       "path": "s/aleshina-irina.html",
       "size_bytes": 23880,
       "sha256": "a1b9cdab65610e87be14e399f8ad9c551ce7dce38a1388552042cea16c91895c"
@@ -19541,12 +19511,12 @@
     {
       "path": "s/alexander-babin.html",
       "size_bytes": 49159,
-      "sha256": "81b8553b1a807a3a82976d51288032723f84d253c4a9cce7485fb27820cce4ab"
+      "sha256": "79f9fcd32a1693a33dababe936d074136023cdfdcddeb20a0187a2fa9c4187c1"
     },
     {
       "path": "s/alexander-dubyansky.html",
       "size_bytes": 60683,
-      "sha256": "4c15508c5a511569b3620bd591bc669b1c9e0fd194409397afbe1597d31fecd4"
+      "sha256": "20b2ce081012868093a281272fcde83fb202ea7436e9081e4c70066a85354a34"
     },
     {
       "path": "s/alexey-vigasin.html",
@@ -19561,12 +19531,12 @@
     {
       "path": "s/anastasia-fiveyskaya.html",
       "size_bytes": 30896,
-      "sha256": "9bf3a11547d2892d28688b5abb378375c65bd877236f66642ee61f94c386dc78"
+      "sha256": "ac28d028f5c8a588bdc176fb5e20cf4cd78fb91430b37c82ab92186e962a1aa8"
     },
     {
       "path": "s/anastasia-guriya.html",
       "size_bytes": 40398,
-      "sha256": "4dd153746f98fc416799dbb75ead54ba6c7cb1b803684d060b14c73390a601cb"
+      "sha256": "8de2dc00b0591295788038287ea4ea50ca0dec81d6b1355ad5f9b9b5a0a0aaa5"
     },
     {
       "path": "s/anastasia-krylova.html",
@@ -19576,7 +19546,7 @@
     {
       "path": "s/anastasia-lozhkina.html",
       "size_bytes": 38355,
-      "sha256": "056c048ad478c25a0ec9978cd925b2a2e1689ca9a2a9555e40f1705ba0576e57"
+      "sha256": "160cecf88ec54a2d83a65894864a8f7c5555263ad7416ca6753f01f3f8871db1"
     },
     {
       "path": "s/anikeeva.html",
@@ -19596,7 +19566,7 @@
     {
       "path": "s/anokhina.html",
       "size_bytes": 21318,
-      "sha256": "7ad75448528b9083eaa595ebb6c698e5676e124321f5d83feeeec0a5f9729138"
+      "sha256": "366994af2dae35ed16edb7e5809cdddda9995d54a9626265ae31fa004c7dcaa4"
     },
     {
       "path": "s/antonova-koka.html",
@@ -19611,7 +19581,7 @@
     {
       "path": "s/areg-mekhakyan.html",
       "size_bytes": 60210,
-      "sha256": "9f05c54b33fbf1d624e748440810f19a1f400e33f10bc129b7d821d2ebf18a4a"
+      "sha256": "02b5114d993188ff4de52dae8a2a2e51382343df97a12beb36db9f8374bf6228"
     },
     {
       "path": "s/atmanova-8c4df7.html",
@@ -19621,7 +19591,7 @@
     {
       "path": "s/atmanova-yuliya.html",
       "size_bytes": 34312,
-      "sha256": "3fdca7fd7206b8ae8e089b822ca277f9e1d0e1cd9a2e405d6fb72d6780a26490"
+      "sha256": "3216e2999a3db735fd8251f5622d3e27f26852cea57acf5dcc223beb0c9c20b0"
     },
     {
       "path": "s/azarkina.html",
@@ -19646,7 +19616,7 @@
     {
       "path": "s/belimova-vlada.html",
       "size_bytes": 24495,
-      "sha256": "cd040fa61959163268f0f13141abe782e9ef0da4741935c1b6fd4af6db7e6f8b"
+      "sha256": "e4ede0f66183438049f94cbceb2018fa2b68aad8b4147b904290f92be7c0d2ca"
     },
     {
       "path": "s/belov-vladimir.html",
@@ -19746,12 +19716,12 @@
     {
       "path": "s/bryleva-natalya.html",
       "size_bytes": 26608,
-      "sha256": "aea7189c1bb4ef50a57279c2a491f50ec09ec386a20716d8767f92bde184d395"
+      "sha256": "59980cb8160c985c50366c1240ac5d31504d117c58915f59d9d4f9b2356be1ee"
     },
     {
       "path": "s/burmistrov-sergei.html",
       "size_bytes": 42951,
-      "sha256": "bf425f46171a90c7b13d765909f1265df0b58c1f7240ba8e952e21b8ba8c56da"
+      "sha256": "7bf79a31556c8a6fc9e0a814d755368131200f62c78c3601d736ec8952e5e5cc"
     },
     {
       "path": "s/bushuev-evgenii.html",
@@ -19759,24 +19729,24 @@
       "sha256": "c632a5ae59403b5ca7974d609dba4ca4da3ba5747c34dcffa7132349490405e3"
     },
     {
-      "path": "s/chekhonadskaya.html",
-      "size_bytes": 22467,
-      "sha256": "5dcf4309ca3595516cf6a92ec1f4ac7ab8a30c7a814c8ac972a43211e32c7058"
+      "path": "s/chekhonadskaya-nina.html",
+      "size_bytes": 22939,
+      "sha256": "874178c120d0a78d4bc3384ad9ceff8464041ffde97c589b0817561a495118ae"
     },
     {
       "path": "s/chelnokova-anna.html",
       "size_bytes": 41957,
-      "sha256": "ebf393be0292f77f88075bd6141dcaf4977cc57fa795512dc13499bf029dfefc"
+      "sha256": "384761d046e4d57f5430c9151f12d448421d8d477cd87afbca221b13eff14e11"
     },
     {
       "path": "s/chernavin-georgii.html",
       "size_bytes": 24869,
-      "sha256": "fa2971fcd889ddafb3fd1512211e599f8752c920af108998e52efc9b16c95180"
+      "sha256": "9d860e9ee8cd9d1ad75eaf618d0fbe47626970116dc80d6ae050143d0c75e71d"
     },
     {
       "path": "s/chistyakov.html",
       "size_bytes": 21677,
-      "sha256": "e366f1543b7d5e328a0df37cb9ea63a30222926665b29447515720800f4af511"
+      "sha256": "10c6db90a7d4959e20a540b8456d1db21ffa852e274bf73f6de8cf7140814877"
     },
     {
       "path": "s/dandaron-bidiya.html",
@@ -19786,7 +19756,7 @@
     {
       "path": "s/daria-vorobyeva.html",
       "size_bytes": 49011,
-      "sha256": "54ee94606593b3616e550fc956fd0f22296e82fefd1ae8bc2ca85234ced8385b"
+      "sha256": "12b98fde8bb242628eeccddefe6f9aad1e25aa43c4a112596a7dbcefaafd8090"
     },
     {
       "path": "s/demchenko-maksim.html",
@@ -19826,12 +19796,12 @@
     {
       "path": "s/dmitry-komissarov.html",
       "size_bytes": 43911,
-      "sha256": "bb13b17502180d017b11e50406efbac6d6efeeab3267a944a7c24e459d3fea4a"
+      "sha256": "354aaccb098c2c3805bf1ba67c095c40dee0dced604b54422f9c05618a7362f5"
     },
     {
       "path": "s/dmitry-zhutaev.html",
       "size_bytes": 52671,
-      "sha256": "025c9aa5e90bc29b42d3ff9d44aa002d94fc5b8ac374f6d984062e6b4825a580"
+      "sha256": "7ff63262bad529e395daf98a1492c4bc04698e1af745967734504606e806c463"
     },
     {
       "path": "s/donchenko-sergei.html",
@@ -19851,7 +19821,7 @@
     {
       "path": "s/drobyshev-yulii.html",
       "size_bytes": 48323,
-      "sha256": "794f26145d3644744a9dc2d7422f8d9ad2030b3dd0b9605a8608d9e3774e2919"
+      "sha256": "3b714ea0618ff875fcf4eccba9c5b73e491f8a0615cc6653d262c8437e6f663a"
     },
     {
       "path": "s/druzhinin-vladimir.html",
@@ -19881,12 +19851,12 @@
     {
       "path": "s/dylykova-vilena.html",
       "size_bytes": 31170,
-      "sha256": "55cbd93d282140abcd6609fcf4b3e8482a39cdab81801a41e4492a547ffecdcc"
+      "sha256": "d0348b0610814ad2e433042b1d9b84ebcb2dee29fd34b230333db9d303142926"
     },
     {
       "path": "s/dzhunkova.html",
       "size_bytes": 22491,
-      "sha256": "1f95f73ad957ee76c23ddaf2498cd4620aa6edeeb03c55f2f2ff527426c41bce"
+      "sha256": "5e615191cb030fef0eba2db1668e40c1a84f610d5ae446ba810165342d6ccd16"
     },
     {
       "path": "s/e-n-anikeeva.html",
@@ -19920,18 +19890,13 @@
     },
     {
       "path": "s/elizarenkova-tatyana.html",
-      "size_bytes": 23524,
-      "sha256": "7fbdfed42073aad3d101595b8a0c4fa11bfc98700ea9616e9b8b7514e9c051ee"
-    },
-    {
-      "path": "s/elizarenkova.html",
-      "size_bytes": 22512,
-      "sha256": "7d2838f68a065bfb2bcad1006a6dcf42ee1bfd350ec4fcd3d625a228599c24a8"
+      "size_bytes": 25507,
+      "sha256": "728d6feae4cdc7c55f1dfd8c80c34e247524855968ca2314cec727e83a6c91db"
     },
     {
       "path": "s/elizaveta-kuzina.html",
       "size_bytes": 38012,
-      "sha256": "132bcd4650df197c8e35cab68217a94f71366d35d57b7ca90c7d1ebea23a7f80"
+      "sha256": "f7d8d4f1514224addb69edf52c3733c64167c47baca810f8dbdebb2bbf7900fb"
     },
     {
       "path": "s/erchenkov-oleg.html",
@@ -19946,7 +19911,7 @@
     {
       "path": "s/ermakova-tatyana.html",
       "size_bytes": 52795,
-      "sha256": "ab30ae44e8ab813b701bd8a7b68673bd08cf9110cb3ecc3c02756c26b21235bc"
+      "sha256": "22366e537c884e28ee934039499edc72a4e89e3f2fce4aad10d5e0e7b76b6e9e"
     },
     {
       "path": "s/erman-vladimir.html",
@@ -19971,7 +19936,7 @@
     {
       "path": "s/evgrafov.html",
       "size_bytes": 22122,
-      "sha256": "1370e84833456f1c0473c95a608cafc3c71953b2bd175235f5fad6a8b35c9835"
+      "sha256": "ec107ba676b0977487dc338c82c2469f3a12e457692e90d21646380074feed92"
     },
     {
       "path": "s/fagradyan-marina.html",
@@ -19981,7 +19946,7 @@
     {
       "path": "s/fedorova-natalya.html",
       "size_bytes": 23247,
-      "sha256": "e24a68a169d6360f1c8089ab68151f4a232d9a895f9368d91ca2f93e8e8785ca"
+      "sha256": "c4609438bea7fb73a0bc3552e65f5d84aa452c9301ff160958c0b0e6950094a1"
     },
     {
       "path": "s/fialko.html",
@@ -19996,12 +19961,12 @@
     {
       "path": "s/fomin-maksim.html",
       "size_bytes": 36213,
-      "sha256": "79aff7c9ee624c84432b2041c8aded24f20302a0793c67f98abd64383c46b053"
+      "sha256": "3c5f7c1723f013bcaaf3a7112061ec48ba76300916bc8eb42b0f4236060fd261"
     },
     {
       "path": "s/galimova-elmira.html",
       "size_bytes": 25300,
-      "sha256": "0becccb0490a4677654df90710d3bf8e40818feed0af50da41e2dbe7aa266d0f"
+      "sha256": "ff465cc99348cd2bf1d355ab47cb3cfe45b325cf879fe1d3ad27a029ee9d58a1"
     },
     {
       "path": "s/garalite.html",
@@ -20016,7 +19981,7 @@
     {
       "path": "s/gavrikov-denis.html",
       "size_bytes": 24109,
-      "sha256": "026128bcd8f60e5b518a8a5d4b647337b8e08a4312b11053cfc666fc2a74554c"
+      "sha256": "5bda6db2dbc8fdcc4d837cdbaa50cd27f8c1690d9ea1690f1339294009df058f"
     },
     {
       "path": "s/gladkova-anna.html",
@@ -20066,7 +20031,7 @@
     {
       "path": "s/ignatova-mariya.html",
       "size_bytes": 24302,
-      "sha256": "365705bfb692e4cbc3f79439094368bdcfacf302368ce0bcf7238857225faacf"
+      "sha256": "14b9cceceb990badcc3c98dc97f99f4631a74eaafa8ac152e39f21d46cf4d3c4"
     },
     {
       "path": "s/ilin-grigorii.html",
@@ -20075,13 +20040,13 @@
     },
     {
       "path": "s/index.html",
-      "size_bytes": 102358,
-      "sha256": "703088fb52a69bca3a17636886636221c11a7e7f5aef876babb77bb283f20474"
+      "size_bytes": 101788,
+      "sha256": "f9d223f3da2c2b1bb3d16e403cd805eefa37fdc5e438d4051a852312a39f82e6"
     },
     {
       "path": "s/itkin-ilya.html",
       "size_bytes": 24150,
-      "sha256": "3bf4995396614b22bb2d439141ca5a166bd41d24549598de0a1a8aad43c02b06"
+      "sha256": "ccafb25e32c62de478a8bac1de0a8e83dfb10c898aed4e4691897e4b9427279c"
     },
     {
       "path": "s/ivanov-vladimir.html",
@@ -20105,8 +20070,8 @@
     },
     {
       "path": "s/kalinina.html",
-      "size_bytes": 22810,
-      "sha256": "b3eedc25095404163e5c00623db71cdef6669f9e0b0f959564f4d425d02354d3"
+      "size_bytes": 22789,
+      "sha256": "288b4acdbd12305a83af96ea9155f40654bd2c5352231aa166114fde344c888c"
     },
     {
       "path": "s/kalyanov-vladimir.html",
@@ -20126,12 +20091,12 @@
     {
       "path": "s/karysheva-irina.html",
       "size_bytes": 24372,
-      "sha256": "fa10e5532e38749bc1fe6b51b8b270bff5906870dd3c6f0a4fdbeb7a6a757c28"
+      "sha256": "548ee08bc79aee3e480837a46ba2d77a0d868064b6b2d0fa3ff8291a5209a605"
     },
     {
       "path": "s/kasym-sofya.html",
       "size_bytes": 23949,
-      "sha256": "5adf8c0182d6588c83740a1180b3e3fe4c116c93dc439dd18a4ea8ea49742d61"
+      "sha256": "cf610933ec49b00b680afcb0a94edae2de4c85a03abaeb8db0927ca4bb37034e"
     },
     {
       "path": "s/kavalevskaya-anna.html",
@@ -20166,12 +20131,12 @@
     {
       "path": "s/khokhlov-aleksandr.html",
       "size_bytes": 27487,
-      "sha256": "9d1c216c387e264411342260ea46a7d48cbcd8f1a0e7042db23b2fabf4b0de4b"
+      "sha256": "44709f5305d3fdea53e48e179987bf7122a53732389005e4315c496ee3fa801f"
     },
     {
       "path": "s/khomichenkene-aleta.html",
-      "size_bytes": 23237,
-      "sha256": "59082503d215be7cf9cdb5f51195c1cb03a5147b80109e168cd1ee44d161a6ee"
+      "size_bytes": 23239,
+      "sha256": "114a295a212ddc226cd61aee216e83233d61382fd295420b3dcf10d2151398f2"
     },
     {
       "path": "s/khomutinnikova.html",
@@ -20196,7 +20161,7 @@
     {
       "path": "s/kitinov-baatr.html",
       "size_bytes": 39719,
-      "sha256": "7b1fcb19a652aace61f0fcfe2208137211ae7714d4b98f6d3d3f309d203a2c50"
+      "sha256": "f0a42cbc4bd4b4fd3acc62bd42bd8e89f5e66da8fa5a6a53cdbf119bd1f778db"
     },
     {
       "path": "s/kitinov.html",
@@ -20295,8 +20260,8 @@
     },
     {
       "path": "s/korobov-vladimir.html",
-      "size_bytes": 32093,
-      "sha256": "32dc2f14d598d6d5649e9767c87db006cdb8da611f952719a8bf99e259e2682e"
+      "size_bytes": 32091,
+      "sha256": "94e5b8b23f4a052c590d8b644d26c66155d99d5e5b81cf987b91a1ed2d74de81"
     },
     {
       "path": "s/korobov.html",
@@ -20366,7 +20331,7 @@
     {
       "path": "s/kroitser-svetlana.html",
       "size_bytes": 27034,
-      "sha256": "5e79597823c674e51c970aaead490c4267a48dea9542eb44707a975859e70b11"
+      "sha256": "88b041304f79350d1df46a00e4aae5fda92ea973b4f3b5557029b206f0e80f7d"
     },
     {
       "path": "s/krylova.html",
@@ -20395,13 +20360,13 @@
     },
     {
       "path": "s/kudryavtseva-dec06b.html",
-      "size_bytes": 23430,
-      "sha256": "df7ab71a5986963ee33aa7bdc0837143f458cb3898dddc914f4f559a6a1187d1"
+      "size_bytes": 23449,
+      "sha256": "0e211430d38d99667fa2cfcc3211fc426cd21f14731d796acf6041815f30cc25"
     },
     {
       "path": "s/kudryavtseva-f935aa.html",
       "size_bytes": 23522,
-      "sha256": "60ec243b67c6494c25d523ca9f015fdc2072da90f081ddae6c7d62be4a7c5a47"
+      "sha256": "dc53480356067b385f9215e536ab352e1040dec4efb15901092abca04869ccbe"
     },
     {
       "path": "s/kulikov.html",
@@ -20451,7 +20416,7 @@
     {
       "path": "s/lelyukhin-dmitrii.html",
       "size_bytes": 44077,
-      "sha256": "eb256cc8285d3f7c89c5d83f21155c6b7d7c0ab5f44e678c3584cf021e26b59b"
+      "sha256": "6c4903b580a7dcad276a32bf63418ed1f33b518b171981035963f8f39d5dd59f"
     },
     {
       "path": "s/lelyukhin.html",
@@ -20476,12 +20441,12 @@
     {
       "path": "s/leonov-mikhail.html",
       "size_bytes": 30569,
-      "sha256": "527f6c6405aed2d8d2d4a62fad2d33e6f2c4fb0708525d5d5a64b90dc2ef40b8"
+      "sha256": "1b45708b24e1bdb3e03049aefddbe113573b159fc04bdeb2b0322c22566ea4d6"
     },
     {
       "path": "s/lepekhova-elena.html",
       "size_bytes": 36277,
-      "sha256": "7de9adadab0ebcfcf5b9f9231208086d8b847e51d0d4345974806a81141bd181"
+      "sha256": "6f9a274502d2c86bd9a72ec128181252d93ee1fee1667a85e9344db83bf503b7"
     },
     {
       "path": "s/lepekhova.html",
@@ -20491,7 +20456,7 @@
     {
       "path": "s/lev-titlin.html",
       "size_bytes": 37376,
-      "sha256": "5fda3f4d6afc77548ca81a83579d6c87893a9dd9c9f802d00811d7059a5c341d"
+      "sha256": "a24efb20214e463e3e540b797e1198b5802a74b49b36ec3a60183b63e00efadd"
     },
     {
       "path": "s/lidova-natalya.html",
@@ -20516,12 +20481,12 @@
     {
       "path": "s/lundysheva-olga.html",
       "size_bytes": 25585,
-      "sha256": "7ba4acfbdcf47c4d5464549844a357d0b33caf638e2beb98e5e826a49d5623d3"
+      "sha256": "16c4067ea4a44dc79d11b12a9929589617b94408aeb78b26e7b957ec984dac9a"
     },
     {
       "path": "s/luzhinskaya-polina.html",
       "size_bytes": 30635,
-      "sha256": "de07bef136d7db42e56224b6fb785bcc20b84c38532706b2632f19b1050feec8"
+      "sha256": "2020c31a62961c2797d5bb8b3f59f8c32f42ee8ae978345a108315142f3582ed"
     },
     {
       "path": "s/luzhinskaya.html",
@@ -20536,7 +20501,7 @@
     {
       "path": "s/lyulina-anastasiya.html",
       "size_bytes": 41067,
-      "sha256": "92e5418a05a84ee0e9761c80938113162af57a728b19daddb5098ec08ffb02fa"
+      "sha256": "8a90918bb24cdc730332fe9d504b0e4197b5b0fc615860cfc9845eca075108f0"
     },
     {
       "path": "s/m-a-ovchinnikova.html",
@@ -20601,12 +20566,12 @@
     {
       "path": "s/mazhitov-sattar.html",
       "size_bytes": 25739,
-      "sha256": "871814098c311bcfb82ab27effa63a7ad55647cda553c842b9b6fb2c1f3a0c38"
+      "sha256": "e43421dd7799586b900afdfe243f5e64e2b2a62de680379ed3c6263c34bd06c3"
     },
     {
       "path": "s/mazurina-valentina.html",
       "size_bytes": 32510,
-      "sha256": "e658ad300fff345d3a08a935464070c52202caf07d34bb83c384f2492abf141a"
+      "sha256": "dfe203b5839038e78523524bae8662a86783112ba81d2c64ec7801e86e7fb821"
     },
     {
       "path": "s/meitarchiyan-margarita.html",
@@ -20661,7 +20626,7 @@
     {
       "path": "s/molina-anna.html",
       "size_bytes": 30637,
-      "sha256": "f8a47332d5e9fd5d31c9884cc72837b71dd63f3a45df21f14ba5188b72129659"
+      "sha256": "0f605718a283285610bc8cc3304ffd98afaf78ff5a0f9d064a7200869f8dd118"
     },
     {
       "path": "s/motyleva-vera.html",
@@ -20671,7 +20636,7 @@
     {
       "path": "s/mrachkovskaya-arina.html",
       "size_bytes": 24380,
-      "sha256": "75ab33b8a5547020b7e35c1eb8eb1c2164953d560c8edda6cee4b6f7503d73a9"
+      "sha256": "33131ee170d080bc9e1f1742660293030a03c8e125288ff1be89b40c3585e261"
     },
     {
       "path": "s/n-v-khomutinnikova.html",
@@ -20685,18 +20650,18 @@
     },
     {
       "path": "s/natalia-alexandrova.html",
-      "size_bytes": 72691,
-      "sha256": "eb113ad5d98c3593c568913cacbf5c0729316177b9c7f0bc9f8c3018ff620fc8"
+      "size_bytes": 74461,
+      "sha256": "26df72c3ddf455973e30f4195aa6b21d5006b2a329422dd17b9e4ac084ee3906"
     },
     {
       "path": "s/natalia-kanaeva.html",
       "size_bytes": 34448,
-      "sha256": "ea6f1f1e41dba99c9392ae8477cc0ad9d65cce19b451bedb7be10510fcc9da68"
+      "sha256": "1e676a9bba0686e4bb645866f89ea457dac3bbd96ad5f06a59386a7d59b8e4bd"
     },
     {
       "path": "s/natalia-korneeva.html",
       "size_bytes": 74831,
-      "sha256": "a5f71e2531916f24c5fa373858db96282bf6b91001ad668259c4ecb15330393d"
+      "sha256": "80be79086c259bb9db65695dc841e7e5ce2bad644243dc16fcb5a4a85f088206"
     },
     {
       "path": "s/natalia-lidova.html",
@@ -20716,7 +20681,7 @@
     {
       "path": "s/nemchinov-viktor.html",
       "size_bytes": 27089,
-      "sha256": "51f903f063519bd21900bb1e39698766d21133c963587ceffe6070d5838491cf"
+      "sha256": "8a5fab61e7982192f8ef9ea64e0453fc79f98eb2a6990f2b97390aa193e7afc8"
     },
     {
       "path": "s/nesterkin-sergei.html",
@@ -20731,7 +20696,7 @@
     {
       "path": "s/nikolai-gordiichuk.html",
       "size_bytes": 42456,
-      "sha256": "e8de00494f58e7c6074526594e863706bdc1fab36cb91fb738dc6a2893f559c7"
+      "sha256": "9904a82324e502b89d7bd167d3fa5c099b320e70bf505f694b0a7fef4a8e4b93"
     },
     {
       "path": "s/nikolskaya-kseniya.html",
@@ -20741,7 +20706,7 @@
     {
       "path": "s/nina-budzishevska.html",
       "size_bytes": 22974,
-      "sha256": "33802184af0afed39807e029496b9779c14fee8b0e5d6cd783324d45b0c55b49"
+      "sha256": "5a0bbea85511ccd44236429b0053fdc27ffd6ec0aa2efbbae14d0f13d0d1fd2b"
     },
     {
       "path": "s/novoselova-evgeniya.html",
@@ -20756,12 +20721,12 @@
     {
       "path": "s/ofertas-stanislav.html",
       "size_bytes": 45568,
-      "sha256": "36a8fcf4a112cfdaac4badb95f7ee57e1ad1cf758f2931d590e7c34df8d99d90"
+      "sha256": "acbd87fbf6b4d06ff851466e023c1083379f4e6798aa162aa241112e3dea3844"
     },
     {
       "path": "s/ogneva-elena.html",
       "size_bytes": 52522,
-      "sha256": "35fd08eaadf2b1780ae60d518646df0f101f08b5306d193aa66938fa68d1f92e"
+      "sha256": "25d35f131a326c0c97bddff7318a15a64111a3f0c932268c42e9e113237b243d"
     },
     {
       "path": "s/oldenburg-sergei.html",
@@ -20771,7 +20736,7 @@
     {
       "path": "s/olga-vecherina.html",
       "size_bytes": 54809,
-      "sha256": "10b0a576cb8395e4cb512430df46e0d72066dc9436f94e4f175585b391c45a4b"
+      "sha256": "a7efaf4282cdcca5c215a30c0083d81f1189306a444140e20d0ba0b6263d4c4e"
     },
     {
       "path": "s/oranskaya-tatyana.html",
@@ -20786,7 +20751,7 @@
     {
       "path": "s/osokin.html",
       "size_bytes": 24899,
-      "sha256": "8fa73fd43f69e8c3ec5776e9cf04df8a48ab876e72398c3d9b8d31851f9c385a"
+      "sha256": "ea2ede00cfae450e46dabc60814b8d181c54233d2879f9ef6adb58b353c1cf7f"
     },
     {
       "path": "s/ostrovskaya-elena.html",
@@ -20796,7 +20761,7 @@
     {
       "path": "s/ovchinnikova.html",
       "size_bytes": 24394,
-      "sha256": "1523ce7db00097ff3c12f60b35534ab7a26908ef08c2c2a7b75a1e5bcbdbbd2a"
+      "sha256": "976d0b6e348adae8dd7ee184cef2ac07891fa703c0395c0cf3ee4f8c5cdfdca0"
     },
     {
       "path": "s/ovsyaniko-kulikovskii-dmitrii.html",
@@ -20860,8 +20825,8 @@
     },
     {
       "path": "s/popova-irina.html",
-      "size_bytes": 38310,
-      "sha256": "855c4becc76b56172092e0a71f99c6f19790c289a53b63e8d2255b328e6725d2"
+      "size_bytes": 38326,
+      "sha256": "4fe8be1c6630cc8b9ab265ef1f6f1cc943f0f646ba019875a6a42639f602084c"
     },
     {
       "path": "s/predtechenskaya.html",
@@ -20881,12 +20846,12 @@
     {
       "path": "s/rada-krapivina.html",
       "size_bytes": 36406,
-      "sha256": "e26963769ae6efde5878213484f7729b2987a223929c67b0236f3e8a4bc6576e"
+      "sha256": "248806b6f9baa7943e853e651d7f9cbab57a0052fdf705bacefe7cbfde53804a"
     },
     {
       "path": "s/ramdkhari.html",
       "size_bytes": 22970,
-      "sha256": "326e095b8ae6915ada3ea90bd32964535aade799d8048df28d2edf24836591a0"
+      "sha256": "97e7b91f6e599325eede6c091ef6651b4d3c4ce74668227af27b1becca03e6f0"
     },
     {
       "path": "s/ratushnyi-danila.html",
@@ -20941,7 +20906,7 @@
     {
       "path": "s/rusanov-maksim.html",
       "size_bytes": 39657,
-      "sha256": "2c771b4b07f30bc72d99937828b73aa15f054562366a92e1443baf9098bb9f04"
+      "sha256": "79c7a8b0c4620569e88a1e0caf6f27fe1711840017e964c26c239c8ad0e34ad6"
     },
     {
       "path": "s/rusanov.html",
@@ -20949,14 +20914,14 @@
       "sha256": "4c2b0948a50aa75f49123268f0ff1f08f47f36bb26715500245a983315671498"
     },
     {
-      "path": "s/rybakov.html",
-      "size_bytes": 21471,
-      "sha256": "ac19d7cc9faba6fd77c2ab52cd9386492f9eb050d9906fd068b2c212f5f0424e"
+      "path": "s/rybakov-rostislav.html",
+      "size_bytes": 22378,
+      "sha256": "72f9aabe9ae0d4cbad2153074d9608550705e504534323d111e8410f96536198"
     },
     {
       "path": "s/rybakova-anna.html",
-      "size_bytes": 44035,
-      "sha256": "675c2ab18c71571d03a452f6f78235f6a60027781805c00b74ff45928724c73e"
+      "size_bytes": 43981,
+      "sha256": "2a2d8880986967f0bf9567fe54249e3bbd9474820abf5c981e4d8ce73238c355"
     },
     {
       "path": "s/ryzhakova-svetlana.html",
@@ -20971,7 +20936,7 @@
     {
       "path": "s/sabirova-rimma.html",
       "size_bytes": 36749,
-      "sha256": "77ff41f0d56d8f469dbe4b48d892a032f9fcc9d5e0f4c71357397f74ad0ae275"
+      "sha256": "213aaa4094569a30c711fe31e9ccba8e855346d534ba4cc958a127b1de3d7208"
     },
     {
       "path": "s/sabirova.html",
@@ -21021,7 +20986,7 @@
     {
       "path": "s/sergeeva-varvara.html",
       "size_bytes": 24224,
-      "sha256": "ee11ca5cac9683ea55a1728db74803113f8f2d5b6eec8ecac8e2d765d9c2fcf6"
+      "sha256": "8706621ffde592af08ea2e1c202bfdc52b3d7d28f7d27825676f76141746e85b"
     },
     {
       "path": "s/sergey-kullanda.html",
@@ -21031,7 +20996,7 @@
     {
       "path": "s/sergey-tavastsherna.html",
       "size_bytes": 70800,
-      "sha256": "adef94bb9a7d1c05cbb709bc97e91b1acc09494e0c33b35920ce26657e505110"
+      "sha256": "6e329a56f6ced35af991e49fc4a30180343f51d4232d8076ec1570f622de1dd0"
     },
     {
       "path": "s/shalakhov-evgenii.html",
@@ -21051,7 +21016,7 @@
     {
       "path": "s/sharygin-gleb.html",
       "size_bytes": 27540,
-      "sha256": "5f0ef0d963a2b35c7d9eeebf84c2ea642e5941435ca7be2ef1c838146b89183e"
+      "sha256": "38c03f820767de7d2a0c02812d0727598e8d10db7e08416858de49512b0d6100"
     },
     {
       "path": "s/shcherbak-mariya.html",
@@ -21066,7 +21031,7 @@
     {
       "path": "s/sheremetev.html",
       "size_bytes": 22230,
-      "sha256": "75b117a796543eaaf154701a8b2c535e42589e77dfaeafec6ce4ce8f9e651ad3"
+      "sha256": "6b97ba34084cfedbb8780a000fe95b2646ae7c336589dcdb6f24575649b542b8"
     },
     {
       "path": "s/shifner-anton.html",
@@ -21081,7 +21046,7 @@
     {
       "path": "s/shomakhmadov-safarali.html",
       "size_bytes": 42798,
-      "sha256": "b948fe87f786d86dff993d7d969c0748c439da5b06e800c4ed55a97f1ef1b3d1"
+      "sha256": "008f8e2163636d67217dffb56a35926b27680a10982913d86517c544a6e86b94"
     },
     {
       "path": "s/shomakhmadov.html",
@@ -21096,7 +21061,7 @@
     {
       "path": "s/shrestkha-krishna.html",
       "size_bytes": 43389,
-      "sha256": "19ff93268c29aca2c2021abb0cca50c3eb5558505c2f519eedcccfb6afe25e0e"
+      "sha256": "b3a377f891560561bd7e24445dc362c70d1689731fba86d83f1d906f0c706954"
     },
     {
       "path": "s/shrestkha.html",
@@ -21106,7 +21071,7 @@
     {
       "path": "s/shustova-alla.html",
       "size_bytes": 49200,
-      "sha256": "38880303b07d39b09aed7c4b8506a5b776a0c8646f538d756ee6f0bed887d3ba"
+      "sha256": "417209ad9f01678ec295fb2e16df3174e81b9d791fbf67b92411a53e28004849"
     },
     {
       "path": "s/skorokhodova-tatyana.html",
@@ -21156,7 +21121,7 @@
     {
       "path": "s/sofia-tsvetkova.html",
       "size_bytes": 67054,
-      "sha256": "1030c91596bb10f68c6e948e9e9b49cb1fef80a2e5d7d3c58c8cfc27786615e1"
+      "sha256": "3fac1687f81b0e199d46b1b1665b451026e0e6d0e7b57d04367928b0dfd93575"
     },
     {
       "path": "s/sokolova-irina.html",
@@ -21230,8 +21195,8 @@
     },
     {
       "path": "s/svetlov-roman.html",
-      "size_bytes": 23784,
-      "sha256": "9e4458b6b220c4913cc0f2c5cf6ab4c0dfe52228598becdd390f26986a449664"
+      "size_bytes": 23793,
+      "sha256": "432f9e86d2347eced5b88fb9a3dac94354dd97785919988f4368f3fe903ab553"
     },
     {
       "path": "s/tanonova-elena.html",
@@ -21251,7 +21216,7 @@
     {
       "path": "s/terentev-andrei.html",
       "size_bytes": 33357,
-      "sha256": "51c213dc10303b6466ffb08e9b9135f16b8b7aa2113eab4e49487641085fddaa"
+      "sha256": "34dd8abad03b2ed37725e6bcb780016e6a7d9cd9d6e2996085e996dd642366ee"
     },
     {
       "path": "s/terentev.html",
@@ -21276,7 +21241,7 @@
     {
       "path": "s/tsendina-anna.html",
       "size_bytes": 24741,
-      "sha256": "947b7c022cab4cc0666f530932f0b45a188e2470f5726ed68ce70e73a3ae72f5"
+      "sha256": "8165157f8010609e80dd3e05f9eb3043b0fd811ad0f90acc31826b81d2603dff"
     },
     {
       "path": "s/tsvetkova-sofya.html",
@@ -21291,7 +21256,7 @@
     {
       "path": "s/tyulina-elena.html",
       "size_bytes": 50127,
-      "sha256": "e5b58539f5ab2aaaf89ec153a2f1c00adc50dfcd382e813fb80bba98c2d75c97"
+      "sha256": "11e67ca9d1d829ede8d934dc341d7488685494050c5d5878f421d46793bb7859"
     },
     {
       "path": "s/tyulyaev-semen.html",
@@ -21331,7 +21296,7 @@
     {
       "path": "s/usenko-ivan.html",
       "size_bytes": 23679,
-      "sha256": "38efc49f4b3959e663c3db296fb53654d8566586a947822dade7694cc7ba8f06"
+      "sha256": "9b865a6ca04f8dfea71aa255a335779335af302314ec962bcdc3c98fd63d3335"
     },
     {
       "path": "s/uspenskaya-elena.html",
@@ -21371,7 +21336,7 @@
     {
       "path": "s/vasilkov-yaroslav.html",
       "size_bytes": 61410,
-      "sha256": "7093aaacfe8dfc6119d2b27e76dc9968715bf86c65514d7e89a1d14584a3a665"
+      "sha256": "577958180c1f8d6ff3bd3fe688f983792c354ad9f89aaf5f2765f7085a269d17"
     },
     {
       "path": "s/vatman-semen.html",
@@ -21386,7 +21351,7 @@
     {
       "path": "s/vershinina.html",
       "size_bytes": 24223,
-      "sha256": "dc3687db30de0a6a0e7561395de7907a0ab93ef4e8541896afa8a73039da64e8"
+      "sha256": "3533fca9cf8a8eb35bb39093b2641b7eaea72beff6c6da3743e1c185550d0fe7"
     },
     {
       "path": "s/vertogradova-viktoriya.html",
@@ -21395,13 +21360,13 @@
     },
     {
       "path": "s/victoria-lysenko.html",
-      "size_bytes": 67989,
-      "sha256": "26f8ee93bc67aa4a45ce0d9d5be491e82d2b268c6e47ea9f0f5a6edfe54f9923"
+      "size_bytes": 68010,
+      "sha256": "c0e9db70045fa88b3e85aa53fc5d9f10a216350b58afd0c5e95cb567036b88e9"
     },
     {
       "path": "s/victoria-vertogradova.html",
       "size_bytes": 55788,
-      "sha256": "f2798fc027cf030cd4fa0e4b7119c1c0fb49018ddb74b5786a6f4923dd5a3043"
+      "sha256": "ad8cd292946f87303b0b13e46dee43c80df1d74293e7d0b0f048fa42d80310c7"
     },
     {
       "path": "s/vidunas-vitis.html",
@@ -21431,7 +21396,7 @@
     {
       "path": "s/vladimir-shokhin.html",
       "size_bytes": 34873,
-      "sha256": "d3712bcf37df24d2475a28e77ba8f8a34d5522468b68e413a04fafb0687fa655"
+      "sha256": "9542f91724313fb69370725a5b2d760a3f0ee9a21992fa1d3e9f5c1748fbbc42"
     },
     {
       "path": "s/vladimir.html",
@@ -21476,17 +21441,17 @@
     {
       "path": "s/vyrshchikov-evgenii.html",
       "size_bytes": 52712,
-      "sha256": "c2745ed02466d78eae57e99d414311b0d2b5d6722096507038097e71fe7676f4"
+      "sha256": "73187891130fad6d65f28cbd5ae47e7480e2df81732561eef5ece57fd699032c"
     },
     {
       "path": "s/yakovlev-viktor.html",
       "size_bytes": 37711,
-      "sha256": "3dcaad702e0d16c2a7f502ad7e3aa9a56db17d0d35e73fdd3cdcabebf7f8f984"
+      "sha256": "d1d8630838c82f8dc76d81e50d0ce8acd81d6f3e53d79fe10fee407c2234917f"
     },
     {
       "path": "s/yakovleva-mariya.html",
       "size_bytes": 30875,
-      "sha256": "6fa45133adf7186bb45bd0c92b92429e400a59f7d701a97aeefd693660caed1a"
+      "sha256": "44eccf8971896113efb121754ced102b42244ff1ce8ad3de5b3a920562c14f5b"
     },
     {
       "path": "s/yaskunas-valdas.html",
@@ -21546,12 +21511,12 @@
     {
       "path": "s/zheleznova-natalya.html",
       "size_bytes": 29109,
-      "sha256": "9bf58d7cc2651b554a893b28a43ad2d273855a6e2433476a3bcaee79dd119cb3"
+      "sha256": "99b6c636051e089265bc18e68270129332b196cc6caa1f6705e4b45a3ae624dc"
     },
     {
       "path": "s/zhukova-lyubov.html",
       "size_bytes": 31173,
-      "sha256": "dfc7cba2be09a8491d532c2da568a1ea8122bfa61fef43a9ff023b87ae465693"
+      "sha256": "5d0d1e173d83d7f23939b6120740bcd9119f51764e720d08cc49ac293d6d58ee"
     },
     {
       "path": "s/zhutaev-dmitrii.html",
@@ -21571,17 +21536,17 @@
     {
       "path": "s/zotov.html",
       "size_bytes": 24182,
-      "sha256": "bf00a990b4cb1388a70d91b6c65d9eda00635d4281cacd44385918720d008c6b"
+      "sha256": "54fce7dbef6871fd823abbca827c8e66db80a6659b8d177ecfc19e21b564c779"
     },
     {
       "path": "sanskritologiya-v-rossii.html",
       "size_bytes": 20741,
-      "sha256": "07989adea904e4539b334388333feb32541a5b24ea2f20ce25f6a2a3f8e05fe8"
+      "sha256": "7c4086bf44c0aeb36cf4662941a7489b14435c5254f1ed646a06476c1bc9a64b"
     },
     {
       "path": "search-index.json",
-      "size_bytes": 1189831,
-      "sha256": "0367f67061bcf6ea51032fcb220556bf6cad6980025830c64dbaf005ebf063a2"
+      "size_bytes": 1189591,
+      "sha256": "46351420941668a2c2855c4a565b797c7200e4dcfd592b68bada6f9ca3958ae3"
     },
     {
       "path": "search.html",
@@ -21600,8 +21565,8 @@
     },
     {
       "path": "site_data.json",
-      "size_bytes": 5045572,
-      "sha256": "bbec12e599f274eeb66617ed13ad692bd9d8585e791e667b56d4ce5743904503"
+      "size_bytes": 5040855,
+      "sha256": "345402b5abfc797e118967b422f674681a3bcd1c543c42b7504222a344d713d1"
     },
     {
       "path": "sitemap.xml",
@@ -21715,8 +21680,8 @@
     },
     {
       "path": "themes/unspecified.html",
-      "size_bytes": 30362,
-      "sha256": "3eb4ab78930848cb6c324f46a8e94c06ad187385de342a20d889b7330fcd4290"
+      "size_bytes": 30372,
+      "sha256": "73aaa247a0b71c2f13374318b85232fda1b7c2b6c3c33b815b27a91f32d775a9"
     },
     {
       "path": "topics/index.html",
@@ -21756,7 +21721,7 @@
     {
       "path": "voting.html",
       "size_bytes": 663573,
-      "sha256": "dc182cbc3c07c9d35d380529411fa789f4e703987d7a93c359c3d3572946f155"
+      "sha256": "747ce62b1c5a3e2fa2fa7f8ba8c786dbfd51301cc427ff27a426028ce4aee529"
     }
   ]
 }

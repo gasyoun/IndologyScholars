@@ -9,7 +9,7 @@ ORCID: 0000-0003-4513-884X
 ## Abstract
 
 I present the IndologyScholars corpus: a structured, open-access dataset
-of 1,385 conference presentations, 276 scholar profiles, and 1,411 author
+of 1,385 conference presentations, 274 scholar profiles, and 1,411 author
 participations drawn from published programs of the Zograf Readings (St.
 Petersburg) and Roerich Readings (Moscow) between 2004 and 2026. The dataset
 includes normalized speaker identities, institutional affiliations with
@@ -154,7 +154,7 @@ last stores per-fact provenance for curated assertions). The
 `presentation_person` table supports multi-author presentations with role
 labeling (`speaker`, `coauthor`).
 
-The `person` table carries a `person_kind` discriminator separating the 276
+The `person` table carries a `person_kind` discriminator separating the 274
 conference participants from a curated historical prosopographical layer of
 40 pre-contemporary Russian Indologists (`historical`), seeded from
 `curation/historical_persons.csv` with Wikidata-sourced dates and
@@ -169,7 +169,7 @@ containing:
 
 | Section | Contents |
 |---------|----------|
-| `scholars` | 276 profiles with talks, affiliations, themes, external IDs |
+| `scholars` | 274 profiles with talks, affiliations, themes, external IDs |
 | `timeline` | Year-by-year presentation grids per series |
 | `summary` | Aggregate statistics |
 | `stats` | Year-over-year talk counts |
@@ -190,12 +190,12 @@ where available. The graph is importable into standard triple stores
 Public authority records in `authority_ids.json` carry a per-record
 confidence field (`manual`/`confirmed` vs. `candidate`); machine-suggested
 matches enter the file only as `candidate` and are excluded from verified
-counts until a human confirms them. Coverage over the 276 scholar profiles:
+counts until a human confirms them. Coverage over the 274 scholar profiles:
 
 | Identifier | Coverage (as of 2026-07-11) | Of which unverified `candidate` |
 |------------|------------------------------|---------------------------------|
 | Wikidata | 3 (1.1%) | 2 |
-| ORCID | 7 (2.5%) | 6 |
+| ORCID | 7 (2.6%) | 6 |
 | OpenAlex | 14 (5.1%) | 13 |
 | VIAF | 0 | — |
 | RINC/eLIBRARY | 0 | — |
@@ -214,8 +214,8 @@ follows automatically.
 
 The dataset supports quantitative prosopography of an academic community:
 participation trajectories, institutional mobility, generational cohorts,
-and inter-venue permeability. All 276 scholars have standardized Latin
-transliterations, birth years (84.8% coverage), and talk-level thematic
+and inter-venue permeability. All 274 scholars have standardized Latin
+transliterations, birth years (86.1% coverage), and talk-level thematic
 classification.
 
 ### 4.2 Network analysis
@@ -357,7 +357,7 @@ family; pin the **version DOI** when a specific release must be reproducible.
    cross-dataset linking and international discoverability. A
    candidate-matching pipeline exists and results are under human review.
 
-7. **Birth-year coverage.** 42 of 276 scholars (15.2%) lack a birth year.
+7. **Birth-year coverage.** 38 of 274 scholars (13.9%) lack a birth year.
    This is a genuine source gap, not a name-matching failure: a Wikidata +
    `ru.wikipedia` identity pass and a further hand-curation search over
    institutional/dissertation sources resolved 0 of 34. The gap is
@@ -418,7 +418,7 @@ humanities community for the tools that made this corpus possible.
 *Draft: 2026-06-03. Revised: 2026-07-11 (all derivable figures re-verified
 against the committed data by `article/check_data_paper_numbers.py`);
 2026-10-03 (snapshot re-frozen as 2026-10-03 after the 2005 Roerich-program corpus
-amendment — 276/1385/1411, manual classification `source=manual_program2005`, version
+amendment — 274/1385/1411, manual classification `source=manual_program2005`, version
 2026.10.03 deposited via GitHub release v1.12.19; version DOI 10.5281/zenodo.23123747 backfilled same day);
 2026-07-17 (snapshot re-frozen, cross-model κ re-derived from
 `analytics_output/interrater_crossmodel_claude.csv`, dataset title

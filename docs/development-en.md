@@ -11,10 +11,10 @@ user-facing project page.
 ## Current Published Snapshot
 
 The source for figures published on the site is the `summary` object in
-`site_data.json`. As of 23 July 2026 it reports 276 speaker profiles,
+`site_data.json`. As of 2 December 2026 it reports 274 speaker profiles,
 1385 unique talks, 1411 author participations, and 41 events across 23
-programme years (2004-2026). 42 speakers occur in both series, 162
-occur only in the Zograf Readings, and 72 only in the Roerich Readings.
+programme years (2004-2026). 43 speakers occur in both series, 160
+occur only in the Zograf Readings, and 71 only in the Roerich Readings.
 A separate historical prosopographical layer (26 figures) is stored under
 `person_kind = historical` and does **not** change the speaker counts above.
 
