@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
+# Buffer stdin once so secret-gate does not drain it before the main ref loop.
+_PRE_PUSH_STDIN="$(cat)"
 # >>> secret-gate (managed block) >>>
 # secret-gate: refuses a push whose added lines carry a credential (H8764).
 # Remove this block: run --uninstall from Uprava tools/secret_gate/install_secret_gate.py
 if command -v python3 >/dev/null 2>&1; then
-  python3 "$(dirname "$0")/secret_gate.py" --pushed || exit $?
+  printf '%s\n' "$_PRE_PUSH_STDIN" | python3 "$(dirname "$0")/secret_gate.py" --pushed || exit $?
 else
   echo "secret-gate: python3 not found — push blocked (fail-closed)" >&2
   exit 1
@@ -444,6 +446,6 @@ while read -r local_ref local_sha remote_ref remote_sha; do
             fi
             ;;
     esac
-done
+done <<< "$_PRE_PUSH_STDIN"
 
 exit "$status"
