@@ -163,6 +163,8 @@ BIOGRAPHICAL_DATA = {
     "бросалина л а": ("Бросалина Любовь Александровна", "Brosalina Lyubov Aleksandrovna", 1930, 2021),
     "шохин в к": ("Шохин Владимир Кириллович", "Shokhin Vladimir Kirillovich", 1950, None),
     "железнова н а": ("Железнова Наталья Анатольевна", "Zheleznova Natalia Anatolyevna", 1971, None),
+    "рыбаков р б": ("Рыбаков Ростислав Борисович", "Rybakov Rostislav Borisovich", 1938, 2019),
+    "чехонадская н ю": ("Чехонадская Нина Юрьевна", "Chekhonadskaya Nina Yuryevna", 1972, None),
     "дробышев ю и": ("Дробышев Юлий Игорьевич", "Drobyshev Yuliy Igorevich", 1966, None),
     "аникина е с": ("Аникина Екатерина Сергеевна", "Anikina Ekaterina Sergeevna", 1985, None),
     "семенцов в с": ("Семенцов Всеволод Сергеевич", "Sementsov Vsevolod Sementsov", 1946, 1986),
