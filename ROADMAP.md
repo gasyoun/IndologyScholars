@@ -111,7 +111,7 @@ D. 🅜 ✅ **Runbook для .ru-шагов.** `docs/ru-enrichment-runbook.md` �
    - ✅ Баг соавторов исправлен (`presentation_person_exclusions.csv`)
    - ✅ Bengal taxonomy избыточность устранена
    - ✅ `tools/scrape_birth_years.py` + `tools/apply_birth_years.py` — скрапер дат
-   - [ ] 33 учёных без дат рождения (30 city-only, 3 с институциями) — **unminted agent work** (аудит: [analytics_output/birth_year_gap_audit.csv](analytics_output/birth_year_gap_audit.csv), 65 строк на 24-09-2026)
+   - [ ] Учёные без дат рождения — **unminted agent work** (в `site_data.json` на 02-12-2026 было 42; 2 патр. опечатки `Т. В. Елизаренкова` и `Н. А. Александрова` сведены в `curation/person_aliases.csv`, осталось 40; устаревший аудит: [analytics_output/birth_year_gap_audit.csv](analytics_output/birth_year_gap_audit.csv))
    - ✅ Фильтрация мусорных ключевых слов (`keyword_filtering.py` + keywords pages; stoplist extended 2026-07-23)
 9. 🅳🅜 ⬜ **Публикационная конверсия.** Какие доклады стали статьями/сборниками. — **unminted agent work** (в реестре H### нет, 24-09-2026)
 10. 🅼 🟡 **Перечень ВАК.**
