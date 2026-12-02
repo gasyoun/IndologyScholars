@@ -1,6 +1,6 @@
 # STATE — INDOLOGY daily watch watermark
 
-watermark_message_id: <CAJ3b0o_BDTBUo+xN=f3=TCqgUrMLdcGtNvgDNXB80UFgTKhZoA@mail.gmail.com>
-watermark_date: 2026-11-26T18:49:11-05:00
-watermark_source: pipermail 2026-November.txt (58 сообщений; бэклог-прогон 27-11-2026: прогоны 22–26 отсутствовали)
-last_run: 2026-11-27 09:30 (cron, ZCode GLM-5.3)
+watermark_message_id: <CADKD_zhOSrVq3qUt6ATT1dSuGkq5TymRo+L_RAL32XThjE71Nw@mail.gmail.com>
+watermark_date: 2026-11-27T17:21:27+01:00
+watermark_source: pipermail 2026-November.txt (60 сообщений, утренний прогон 28-11-2026)
+last_run: 2026-11-29 09:30 (cron, ZCode GLM-5.3; 0 новых — mbox без изменений)
