@@ -6,7 +6,7 @@
     "pipeline_version": "2026-05-25",
     "generator": "generate_publication_pages.py"
   },
-  "file_count": 4343,
+  "file_count": 4348,
   "files": [
     {
       "path": "404.html",
@@ -91,7 +91,7 @@
     {
       "path": "analytics_output/cocitation_network_metrics.json",
       "size_bytes": 12196,
-      "sha256": "02644a0ee2b390416d462f998abd56e0a051136482da982c6cc0990b1f8e203f"
+      "sha256": "a88e9203230fb3522a8c265c667fca38d37907c6c28dad8d1b9a269a2ebcae74"
     },
     {
       "path": "analytics_output/cocitation_network_nodes.csv",
@@ -101,7 +101,7 @@
     {
       "path": "analytics_output/cocitation_report.md",
       "size_bytes": 6415,
-      "sha256": "72080a555743f6007c66cff1ed6aba05a5c6f85e0c3a85b3eac8f2d1a2898675"
+      "sha256": "8174bdbe493bef1ac0187eb8e427325c8ec3c798b69ef7672854a61217e1712c"
     },
     {
       "path": "analytics_output/cohort_survival.csv",
@@ -430,8 +430,8 @@
     },
     {
       "path": "analytics_output/id_stability_changed_ids.csv",
-      "size_bytes": 98,
-      "sha256": "ac98105330ccf5925e11b336935d636debe11064166382a9b375f51fd360286f"
+      "size_bytes": 99,
+      "sha256": "d415e5cf3dd0f05b8821395f12e9f7c9e9ff7b0c4b40ff455f130e9bd0f87cb6"
     },
     {
       "path": "analytics_output/identity_alias_candidates.csv",
@@ -442,6 +442,31 @@
       "path": "analytics_output/identity_trend_summary.json",
       "size_bytes": 272,
       "sha256": "61c1a650a3544c89d8fc5b41c00297e7992b410c6d05c8152e4644354f6e21f0"
+    },
+    {
+      "path": "analytics_output/indology_feed/renou_coverage.csv",
+      "size_bytes": 284,
+      "sha256": "d34ea8b5a067805e5515cd96e26b9348e42c074052e43ec36540c3117455837b"
+    },
+    {
+      "path": "analytics_output/indology_feed/renou_export_index.csv",
+      "size_bytes": 6394,
+      "sha256": "3e924af6df2638fa0743e1f814d1863cc9ecdf321922b51cbe3f006755975a3c"
+    },
+    {
+      "path": "analytics_output/indology_feed/renou_message_matches.csv",
+      "size_bytes": 4694451,
+      "sha256": "ca6cbe9d591757ff8bac031e9d8483cf7ce0bdf24f954e16291acf5ab5e97a0a"
+    },
+    {
+      "path": "analytics_output/indology_feed/renou_register_summary.csv",
+      "size_bytes": 76210,
+      "sha256": "8864920e54b0649109a06138f5ce4d1535755a8d7aaaba654bf2d85774444f34"
+    },
+    {
+      "path": "analytics_output/indology_feed/renou_state_summary.csv",
+      "size_bytes": 46301,
+      "sha256": "1df6822ce30dcaace785bfbe597832b6dc1319521984bca475877d09810ff443"
     },
     {
       "path": "analytics_output/inter_rater_reliability_plan.csv",
@@ -520,8 +545,8 @@
     },
     {
       "path": "analytics_output/network_data.json",
-      "size_bytes": 1800193,
-      "sha256": "345a4fec031d324a696cfa0c17ab21beeac97c9c05a15d98c5a4fb234f209f59"
+      "size_bytes": 1799836,
+      "sha256": "f7023ce5ceab174d2d9a4d9556cada6be7e224fc4220e29248ebd2f903a68204"
     },
     {
       "path": "analytics_output/network_edges.csv",
@@ -550,8 +575,8 @@
     },
     {
       "path": "analytics_output/nlp_cache.npz",
-      "size_bytes": 176718,
-      "sha256": "4a6cffa4eb444f0e28ff6ba10591b69d2c1850eca17c0edfcc25f0f881ef3b69"
+      "size_bytes": 176514,
+      "sha256": "33b4eca18b5cce59ae42e36a8fb01e7497b7f6a20d2be80ac9eb01658f27054d"
     },
     {
       "path": "analytics_output/no_affiliation_history.md",
@@ -590,173 +615,173 @@
     },
     {
       "path": "analytics_output/renou_coverage.csv",
-      "size_bytes": 217,
-      "sha256": "df26443b05aff0b0632eea3a25dc8cacdbe9944c59cd5c0c43ac25fe4192977d"
+      "size_bytes": 219,
+      "sha256": "9b3218dd67ad48b074c482eb3db42a5ee781ea8fc3bfa35a42d74a59ee412999"
     },
     {
       "path": "analytics_output/renou_cross_site_register_comparison.csv",
-      "size_bytes": 7751,
-      "sha256": "4f8a1aede01648f2906693bdfa57fbd274f1599c62b1675d9487d35e24b63427"
+      "size_bytes": 7772,
+      "sha256": "5f69d1677030ee3878dc7108b020c68acf904d869ba8f9d807880924a950f7ba"
     },
     {
       "path": "analytics_output/renou_cross_site_state_comparison.csv",
-      "size_bytes": 2731,
-      "sha256": "d73665d05545067d3f232b7f1b8c5f585242a27b83dc9853e113c12611aa3b42"
+      "size_bytes": 2737,
+      "sha256": "03f7f006fe9aaacbc0a5aa35877c7af8374b7680f44e8d72438f8135ab345053"
     },
     {
       "path": "analytics_output/renou_export_index.csv",
-      "size_bytes": 2398,
-      "sha256": "4cbfb647e5dd0394a39a595dfeea7e556aa387d263f70a92a2296d35f5f93e57"
+      "size_bytes": 2423,
+      "sha256": "1e7d375ea7191db489b250177cf0bf1ac2688517083f1d54ed23b9cef18bebbd"
     },
     {
       "path": "analytics_output/renou_presentation_matches.csv",
-      "size_bytes": 616838,
-      "sha256": "479698f479ca0e4af76ef2eb0e9d2794d838e3819e3e0d04fbd9b976593a6404"
+      "size_bytes": 618419,
+      "sha256": "1a959b1bc47646b9c1cbee261d523da919928fd2f59da0cc030e54ea5e7df873"
     },
     {
       "path": "analytics_output/renou_presentations.csv",
-      "size_bytes": 827259,
-      "sha256": "d64142c54c1f97d9d2cf1065bcc11a901462cc63df17c0af838020e4dabd351b"
+      "size_bytes": 828725,
+      "sha256": "92e9f4a18981b791aded867c85c848d85ded5666702975743859cc88953aea9c"
     },
     {
       "path": "analytics_output/renou_register_atharva_presentations.csv",
-      "size_bytes": 2116,
-      "sha256": "8ec2febb17dcdc8fedf2c7c16e5c64d5392068cf0ee180fc89154fbef0fcd750"
+      "size_bytes": 2120,
+      "sha256": "57ec752ba03c0cb2c745788aa95600cfd1802a0271594ce7e352359800591111"
     },
     {
       "path": "analytics_output/renou_register_bauddha_presentations.csv",
-      "size_bytes": 102664,
-      "sha256": "b45f45bab48d4931c100f1087a4f0526a00974675c74f3e7f0741ff7cb634a99"
+      "size_bytes": 102838,
+      "sha256": "c6bd5e435eccbf1cab0c9cc23925ba301bd0282cbb4beb771af0c98a8a22cce3"
     },
     {
       "path": "analytics_output/renou_register_bhasya_presentations.csv",
-      "size_bytes": 17370,
-      "sha256": "fe7c563c283f13a3fc476427bd89c208c7c1bc958343dbd778fcb03250820326"
+      "size_bytes": 17396,
+      "sha256": "20296959a1ce856b69f335cf447c0c7cb6ce1dfcecb1a8cb7fedd2bc45e9584a"
     },
     {
       "path": "analytics_output/renou_register_brahmana_presentations.csv",
-      "size_bytes": 6370,
-      "sha256": "cd6572c5e57f074ad8e0c6eb305fc62c83db3c8d921c503ec6c6375660b2e385"
+      "size_bytes": 6381,
+      "sha256": "19247213a83e18625efb3ba89c6f8f1b81dec2292e129a4dd00e6981c9ec20ff"
     },
     {
       "path": "analytics_output/renou_register_epic_presentations.csv",
-      "size_bytes": 37401,
-      "sha256": "99c8ff35e5387f4fd374765db5ebb9b3bd827860503e9b9b2cde4a3f54fe662b"
+      "size_bytes": 37457,
+      "sha256": "4e1b28a207b5cdda0786069c0e06152a86d45bd0a2248b616107507c0211f991"
     },
     {
       "path": "analytics_output/renou_register_epig_presentations.csv",
-      "size_bytes": 9267,
-      "sha256": "000378136872b9159fd8c84e2e73fb56f4c5af4777ec17e0b37f560d5b552511"
+      "size_bytes": 9283,
+      "sha256": "ae002f93f49d6bf785cec3c13945e14e866381447f339bccba0573e30e3204fb"
     },
     {
       "path": "analytics_output/renou_register_hors_inde_presentations.csv",
-      "size_bytes": 1387,
-      "sha256": "53ab0ecd272aea972e1b72a4715251af296bc92df2c108372863f50414db2f91"
+      "size_bytes": 1390,
+      "sha256": "8be6d52e27907f93e43d50ce1132a05ac8987e016752230cfec74a8f385ba33b"
     },
     {
       "path": "analytics_output/renou_register_jaina_presentations.csv",
-      "size_bytes": 6699,
-      "sha256": "30a88cfbecf1535ab23a2f1a9c1b38ef441bd0f5a8c7f188021d40a95c05d6bc"
+      "size_bytes": 6709,
+      "sha256": "2fee46d0a543a1a9c4c3c4f0a2e8f9ca06139b40c6b37f8135378106613a3eae"
     },
     {
       "path": "analytics_output/renou_register_karika_presentations.csv",
-      "size_bytes": 1163,
-      "sha256": "76b53c59ee01a70fdabaf796d00f8bf796a58e6f2fbfef798a0933b22ade9a28"
+      "size_bytes": 1165,
+      "sha256": "e35a5ce8b4c96ce53046f2663ad52bd48627a253337207344c487d3ea9a43c5e"
     },
     {
       "path": "analytics_output/renou_register_katha_presentations.csv",
-      "size_bytes": 36156,
-      "sha256": "39c7f0b1e7b072ddf65d2e161c1324e0ed4c5f7f1db94630a3564dbe0f7493c8"
+      "size_bytes": 36207,
+      "sha256": "852e613f2ea73b265e64a56ac7b82c72f89f3d3d57bfc528ecc197b5c2b42a4b"
     },
     {
       "path": "analytics_output/renou_register_kavya_presentations.csv",
-      "size_bytes": 183093,
-      "sha256": "0a578ce2d72363286a3b9504142f23c1be2c24abb974a8393aa2a294ce86e4c7"
+      "size_bytes": 183408,
+      "sha256": "f89296aea9959ca25ff719b3f12a8421fdc63482812c897990ea3db8d8311298"
     },
     {
       "path": "analytics_output/renou_register_natya_presentations.csv",
-      "size_bytes": 25059,
-      "sha256": "34e76f9b5aabaafad61b47c0b7f48295f443a4e4405824fc74aa7169c29a1f14"
+      "size_bytes": 25099,
+      "sha256": "dd205346622bf8d2b27c5b3304191c526aa4d602a45bc07d094ba1510fc94a61"
     },
     {
       "path": "analytics_output/renou_register_purana_presentations.csv",
-      "size_bytes": 25042,
-      "sha256": "d177f986adeb3b0352df72276cb1b03f55b2a8003ab6527394f4aab6d8cbd5e8"
+      "size_bytes": 25083,
+      "sha256": "50c7d031a4d7d2c5d7fd960e9173853a41d34b902a2f6a73c7c2e075624e3a53"
     },
     {
       "path": "analytics_output/renou_register_rgveda_presentations.csv",
-      "size_bytes": 9978,
-      "sha256": "9bff6a0d7b368e65ffdfbbb798ab1612fecb0556282e9d34f9e193c3c2ea2ed9"
+      "size_bytes": 10018,
+      "sha256": "213ceb3c2b7f3d29a680c8e23525c7d19247e5417f1701764474799852a34061"
     },
     {
       "path": "analytics_output/renou_register_smrti_presentations.csv",
-      "size_bytes": 2594,
-      "sha256": "e22b20f3d3edd25927f1b7c9d302d15436a9bbde245d749f90725839629ade30"
+      "size_bytes": 2599,
+      "sha256": "cd2dc4e5af1971ed304ee918d564b795ed0a255ebfc13639b4752dbfad11cc17"
     },
     {
       "path": "analytics_output/renou_register_summary.csv",
-      "size_bytes": 1481,
-      "sha256": "4ed97af8261577beee963f57ff61f846377b8f3fe3616242cedf4daa94ccf8e9"
+      "size_bytes": 1501,
+      "sha256": "126d314b8f969fe288ea1e3862b0476e8e84b0939e33907c5d05cee70ddba1bb"
     },
     {
       "path": "analytics_output/renou_register_sutra_presentations.csv",
-      "size_bytes": 16751,
-      "sha256": "e019fa541bd99f96a0e199a501d74877cee210ef9350009923d3435e3eb7f25a"
+      "size_bytes": 16777,
+      "sha256": "58f5dd0f9642e491a0b9b720ca4d2d57a40d86df6950efc965debf078e8ed8a3"
     },
     {
       "path": "analytics_output/renou_register_tantra_presentations.csv",
-      "size_bytes": 30614,
-      "sha256": "196f319907961f2d9da4277daa6fe9813b91f1e4495835a0276b7c33c5a8ac46"
+      "size_bytes": 30662,
+      "sha256": "043db0d4a9ae88673613d5a10682c643108b1628397164df6a394d0d73ac93a0"
     },
     {
       "path": "analytics_output/renou_register_upanisad_presentations.csv",
-      "size_bytes": 7463,
-      "sha256": "0a5ef95d248b5a9f988f7413001d2cd8c4f05e1f50b40906a67506f0028f1ac5"
+      "size_bytes": 7475,
+      "sha256": "9bd216945f75e5144ba74c79ef734d61b3b9fe6c12806c85436bc34db5e87f62"
     },
     {
       "path": "analytics_output/renou_register_vyakarana_presentations.csv",
-      "size_bytes": 13287,
-      "sha256": "5f8f8e3e9835064882149f208180ca9a74d4eaceb7742b7d538399822dff51f8"
+      "size_bytes": 13308,
+      "sha256": "98a3f2791981b91a9b7a3a917949885957b11b7a182bc0f812e6df6017d22193"
     },
     {
       "path": "analytics_output/renou_scholar_summary.csv",
-      "size_bytes": 21321,
-      "sha256": "2077bbd00fee5b7c3823f458e127b84cf1129bb898084917b9c48f7e5667b3f7"
+      "size_bytes": 21501,
+      "sha256": "7a723dbbe4e4aeb4004b67839a911bc9b7c692c5bcf18f9047b6c2fd1be0a5a9"
     },
     {
       "path": "analytics_output/renou_state_i_presentations.csv",
-      "size_bytes": 56457,
-      "sha256": "395ee2df95c0b6ac1adc34013fcd71b7f4992016a019f6d3618ba780570d7ffa"
+      "size_bytes": 56574,
+      "sha256": "150179fbad546ad7e2f40ac736e464b816c7f24b2551006cac44411f59cd2b97"
     },
     {
       "path": "analytics_output/renou_state_ii_presentations.csv",
-      "size_bytes": 14841,
-      "sha256": "0ee4f2a1a5569212c02192ab7ee63dd8100cb6bf41bc729d7ddf5d336957570c"
+      "size_bytes": 14864,
+      "sha256": "409ecf58cf50f1a72ac40b2552bcdf80ca0b4d252d8a6ec03a2cf53f78e74dde"
     },
     {
       "path": "analytics_output/renou_state_iii_presentations.csv",
-      "size_bytes": 86422,
-      "sha256": "36c729180a1c9eeac4da85e1115a69ac2bf9f3e3a5b3fd9c10ab9b3c8fd775d8"
+      "size_bytes": 86556,
+      "sha256": "2c0493ad4de0a008c812b4647991b8d499d6a783025f19bd1b1bc8f683f3b302"
     },
     {
       "path": "analytics_output/renou_state_iv_presentations.csv",
-      "size_bytes": 194500,
-      "sha256": "899eff5d4e045a4af734aa11447370a1274b2eb7bf793dde51536e1df3a893d7"
+      "size_bytes": 194833,
+      "sha256": "05771d9d31acdcfa69f0b3db1fa23b4586ded5de78fcc85c3fdf4a40b1765d73"
     },
     {
       "path": "analytics_output/renou_state_summary.csv",
-      "size_bytes": 459,
-      "sha256": "69d2688f9ff37ef958648608cb924daa98f94e2c997c122c1b801f209f664b64"
+      "size_bytes": 465,
+      "sha256": "c527fd8a06538f8003f0b2331d56d1b2fe26950cbd3a0525e8d68b0ebaaf5f70"
     },
     {
       "path": "analytics_output/renou_state_v_presentations.csv",
-      "size_bytes": 123377,
-      "sha256": "ad66a4d4f114f2a8f04b5e73cc0e8d62f347519f52b0ebe3164e28b2eb7489c3"
+      "size_bytes": 123583,
+      "sha256": "7ff302d0bda9033425a248e56b7c8dfff97ae8c84164c8190e4851a4c683d094"
     },
     {
       "path": "analytics_output/renou_year_summary.csv",
-      "size_bytes": 2686,
-      "sha256": "e37e7c5a5d965443132065ac7aaec7e03f64e005297489e383def493b4a3fb1e"
+      "size_bytes": 2710,
+      "sha256": "90454b32132ac5119e465dbbf951505a0b2227dcc3b53eac54b96974e2b4a73a"
     },
     {
       "path": "analytics_output/rinc_lookup_queue.csv",
@@ -966,7 +991,7 @@
     {
       "path": "assets/img/sociology_generation_lifecycle.svg",
       "size_bytes": 6182,
-      "sha256": "5cbc5e6a4eb57dd3ad627e4475c5fbcbe7bac7d4d5299e83e48bb64a7c26be4e"
+      "sha256": "48f1232ce0a01b7ed339afa4609a3c686be14cadeddc654df004362f129ee32d"
     },
     {
       "path": "assets/img/sociology_review_dashboard.svg",
@@ -1000,8 +1025,8 @@
     },
     {
       "path": "assets/nlp_data.js",
-      "size_bytes": 430811,
-      "sha256": "dfd2ade9a98f9dd349a97259f7d2f69d47a90dab95b2fd506c262f509a92dc86"
+      "size_bytes": 430784,
+      "sha256": "89012aaaba977fcf7131bab9c45cc491bcdf19d1f01edde29eb4276cc99ffb47"
     },
     {
       "path": "assets/og-image.png",
@@ -10470,8 +10495,8 @@
     },
     {
       "path": "download-data.html",
-      "size_bytes": 37530,
-      "sha256": "4ade9b1e89927cd583fb35d5eb11998807d86c721657f6085266e37eecb9febd"
+      "size_bytes": 37531,
+      "sha256": "415a66201ad1ded213197233b28b2d8abfd5e660aa5eca014f67ce7f4b8b0beb"
     },
     {
       "path": "en.html",
@@ -10496,12 +10521,12 @@
     {
       "path": "findings/renou-comparison.html",
       "size_bytes": 19814,
-      "sha256": "fd7bdfa3a0f1eb4292a78fcb861ed44d05206ebe82bcebd3041a4217fde914d2"
+      "sha256": "15aba096fc853dc0e303d3a37e5635873652dcd1f075227ed70ccfce12f056fd"
     },
     {
       "path": "findings/renou.html",
-      "size_bytes": 25327,
-      "sha256": "6c72b45ecef24bbf2a1d0113209c6573a752fcacf27bc9ca506d8c0bc662e6f1"
+      "size_bytes": 25348,
+      "sha256": "f2a3175675a785b6846ac75bf56326963852c100f8ae8339ce9c8270eedd18f3"
     },
     {
       "path": "findings/theme-evolution.html",
@@ -10511,7 +10536,7 @@
     {
       "path": "findings/visualisations.html",
       "size_bytes": 496403,
-      "sha256": "9c60cdd9141f467b20b4f00f065ec2a647f786b8b0bae11be98ca716101e52f5"
+      "sha256": "01cc8ebd02d3ff36d7d4efdccb463788b1b0b89ac32c028031bca477afd7b64c"
     },
     {
       "path": "gatekeeping-en.html",

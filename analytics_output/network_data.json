@@ -662,7 +662,7 @@
       "label": "Александрова Наталия Владимировна",
       "local_id": "PERS_f074f69f",
       "slug": "natalia-alexandrova",
-      "weight": 28.0
+      "weight": 29.0
     },
     {
       "id": "person:PERS_51e0a171",
@@ -1217,20 +1217,12 @@
       "weight": 2.0
     },
     {
-      "id": "person:PERS_dcead901",
-      "type": "person",
-      "label": "Елизаренкова Т. В.",
-      "local_id": "PERS_dcead901",
-      "slug": "elizarenkova",
-      "weight": 1.0
-    },
-    {
       "id": "person:PERS_2f26a47a",
       "type": "person",
       "label": "Елизаренкова Татьяна Яковлевна",
       "local_id": "PERS_2f26a47a",
       "slug": "elizarenkova-tatyana",
-      "weight": 1.0
+      "weight": 2.0
     },
     {
       "id": "person:PERS_06ee047f",
@@ -2001,14 +1993,6 @@
       "weight": 1.0
     },
     {
-      "id": "person:PERS_fa58484d",
-      "type": "person",
-      "label": "Н. А. Александрова",
-      "local_id": "PERS_fa58484d",
-      "slug": "aleksandrova",
-      "weight": 1.0
-    },
-    {
       "id": "person:PERS_0a42bfb2",
       "type": "person",
       "label": "Н. В. Хомутинникова",
@@ -2251,9 +2235,9 @@
     {
       "id": "person:PERS_9d99092c",
       "type": "person",
-      "label": "Рыбаков Р. Б.",
+      "label": "Рыбаков Ростислав Борисович",
       "local_id": "PERS_9d99092c",
-      "slug": "rybakov",
+      "slug": "rybakov-rostislav",
       "weight": 1.0
     },
     {
@@ -2683,9 +2667,9 @@
     {
       "id": "person:PERS_de0a5fd9",
       "type": "person",
-      "label": "Чехонадская Н. Ю.",
+      "label": "Чехонадская Нина Юрьевна",
       "local_id": "PERS_de0a5fd9",
-      "slug": "chekhonadskaya",
+      "slug": "chekhonadskaya-nina",
       "weight": 1.0
     },
     {
@@ -6944,6 +6928,14 @@
       "type": "person_event",
       "year": 2004,
       "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_2f26a47a",
+      "target": "event:ER2005",
+      "type": "person_event",
+      "year": 2005,
+      "series": "Roerich Readings",
       "weight": 1.0
     },
     {
@@ -14035,14 +14027,6 @@
       "weight": 1.0
     },
     {
-      "source": "person:PERS_dcead901",
-      "target": "event:ER2005",
-      "type": "person_event",
-      "year": 2005,
-      "series": "Roerich Readings",
-      "weight": 1.0
-    },
-    {
       "source": "person:PERS_dd17649f",
       "target": "event:E2016",
       "type": "person_event",
@@ -15060,6 +15044,14 @@
     },
     {
       "source": "person:PERS_f074f69f",
+      "target": "event:E2016",
+      "type": "person_event",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_f074f69f",
       "target": "event:E2017",
       "type": "person_event",
       "year": 2017,
@@ -15787,14 +15779,6 @@
       "weight": 1.0
     },
     {
-      "source": "person:PERS_fa58484d",
-      "target": "event:E2016",
-      "type": "person_event",
-      "year": 2016,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
       "source": "person:PERS_fb25c80f",
       "target": "event:E2007",
       "type": "person_event",
@@ -16439,6 +16423,14 @@
       "target": "organization:ГМВ",
       "type": "person_organization",
       "year": 2025,
+      "series": "Roerich Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_2f26a47a",
+      "target": "organization:ИВ РАН",
+      "type": "person_organization",
+      "year": 2005,
       "series": "Roerich Readings",
       "weight": 1.0
     },
@@ -18407,14 +18399,6 @@
       "target": "organization:ИЯ РАН",
       "type": "person_organization",
       "year": 2018,
-      "series": "Roerich Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_dcead901",
-      "target": "organization:ИВ РАН",
-      "type": "person_organization",
-      "year": 2005,
       "series": "Roerich Readings",
       "weight": 1.0
     },
@@ -20452,6 +20436,14 @@
     },
     {
       "source": "person:PERS_003adcfe",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_003adcfe",
       "target": "person:PERS_f19cd8a1",
       "type": "person_person_same_session",
       "year": 2009,
@@ -20495,14 +20487,6 @@
       "target": "person:PERS_f8ab5755",
       "type": "person_person_same_session",
       "year": 2010,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_003adcfe",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -20892,17 +20876,17 @@
     },
     {
       "source": "person:PERS_01aafd44",
-      "target": "person:PERS_f19cd8a1",
+      "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
-      "year": 2018,
+      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
     {
       "source": "person:PERS_01aafd44",
-      "target": "person:PERS_fa58484d",
+      "target": "person:PERS_f19cd8a1",
       "type": "person_person_same_session",
-      "year": 2016,
+      "year": 2018,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -23316,17 +23300,17 @@
     },
     {
       "source": "person:PERS_0c451d76",
-      "target": "person:PERS_f56c5a7e",
+      "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
-      "year": 2024,
+      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
     {
       "source": "person:PERS_0c451d76",
-      "target": "person:PERS_fa58484d",
+      "target": "person:PERS_f56c5a7e",
       "type": "person_person_same_session",
-      "year": 2016,
+      "year": 2024,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -26254,6 +26238,14 @@
       "source": "person:PERS_11da326d",
       "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_11da326d",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
       "year": 2017,
       "series": "Zograf Readings",
       "weight": 1.0
@@ -26375,14 +26367,6 @@
       "target": "person:PERS_f940c5b3",
       "type": "person_person_same_session",
       "year": 2006,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_11da326d",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -27628,6 +27612,14 @@
     },
     {
       "source": "person:PERS_12125da9",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_12125da9",
       "target": "person:PERS_f19cd8a1",
       "type": "person_person_same_session",
       "year": 2010,
@@ -27671,14 +27663,6 @@
       "target": "person:PERS_f8ab5755",
       "type": "person_person_same_session",
       "year": 2010,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_12125da9",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -28636,6 +28620,14 @@
     },
     {
       "source": "person:PERS_1a097e52",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_1a097e52",
       "target": "person:PERS_f19cd8a1",
       "type": "person_person_same_session",
       "year": 2009,
@@ -28663,14 +28655,6 @@
       "target": "person:PERS_f940c5b3",
       "type": "person_person_same_session",
       "year": 2006,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_1a097e52",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -31070,6 +31054,14 @@
       "source": "person:PERS_23215083",
       "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_23215083",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
       "year": 2017,
       "series": "Zograf Readings",
       "weight": 1.0
@@ -31103,14 +31095,6 @@
       "target": "person:PERS_f5b8b340",
       "type": "person_person_same_session",
       "year": 2007,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_23215083",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -33316,6 +33300,14 @@
     },
     {
       "source": "person:PERS_2f26a47a",
+      "target": "person:PERS_5228da95",
+      "type": "person_person_same_session",
+      "year": 2005,
+      "series": "Roerich Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_2f26a47a",
       "target": "person:PERS_5cb1449b",
       "type": "person_person_same_session",
       "year": 2004,
@@ -33356,6 +33348,14 @@
     },
     {
       "source": "person:PERS_2f26a47a",
+      "target": "person:PERS_9d99092c",
+      "type": "person_person_same_session",
+      "year": 2005,
+      "series": "Roerich Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_2f26a47a",
       "target": "person:PERS_ba537782",
       "type": "person_person_same_session",
       "year": 2004,
@@ -33372,10 +33372,26 @@
     },
     {
       "source": "person:PERS_2f26a47a",
+      "target": "person:PERS_db0a826b",
+      "type": "person_person_same_session",
+      "year": 2005,
+      "series": "Roerich Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_2f26a47a",
       "target": "person:PERS_e5a5ac24",
       "type": "person_person_same_session",
       "year": 2004,
       "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_2f26a47a",
+      "target": "person:PERS_e72d4c09",
+      "type": "person_person_same_session",
+      "year": 2005,
+      "series": "Roerich Readings",
       "weight": 1.0
     },
     {
@@ -34398,15 +34414,15 @@
       "source": "person:PERS_3074a8e5",
       "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
-      "year": 2022,
+      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
     {
       "source": "person:PERS_3074a8e5",
-      "target": "person:PERS_fa58484d",
+      "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
-      "year": 2016,
+      "year": 2022,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -35830,15 +35846,15 @@
       "source": "person:PERS_35a30342",
       "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
-      "year": 2017,
+      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
     {
       "source": "person:PERS_35a30342",
-      "target": "person:PERS_fa58484d",
+      "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
-      "year": 2016,
+      "year": 2017,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -41748,14 +41764,6 @@
     },
     {
       "source": "person:PERS_5228da95",
-      "target": "person:PERS_dcead901",
-      "type": "person_person_same_session",
-      "year": 2005,
-      "series": "Roerich Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_5228da95",
       "target": "person:PERS_e1d622e5",
       "type": "person_person_same_session",
       "year": 2012,
@@ -42406,6 +42414,14 @@
       "source": "person:PERS_56508328",
       "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_56508328",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
       "year": 2023,
       "series": "Zograf Readings",
       "weight": 1.0
@@ -42447,14 +42463,6 @@
       "target": "person:PERS_f940c5b3",
       "type": "person_person_same_session",
       "year": 2006,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_56508328",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -43284,17 +43292,17 @@
     },
     {
       "source": "person:PERS_5d34c947",
-      "target": "person:PERS_f19cd8a1",
+      "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
-      "year": 2014,
+      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
     {
       "source": "person:PERS_5d34c947",
-      "target": "person:PERS_fa58484d",
+      "target": "person:PERS_f19cd8a1",
       "type": "person_person_same_session",
-      "year": 2016,
+      "year": 2014,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -46390,6 +46398,14 @@
       "source": "person:PERS_7542d270",
       "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_7542d270",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
       "year": 2023,
       "series": "Zograf Readings",
       "weight": 1.0
@@ -46439,14 +46455,6 @@
       "target": "person:PERS_f8ab5755",
       "type": "person_person_same_session",
       "year": 2026,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_7542d270",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -49038,6 +49046,14 @@
       "source": "person:PERS_88d163c1",
       "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_88d163c1",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
       "year": 2019,
       "series": "Zograf Readings",
       "weight": 1.0
@@ -49079,14 +49095,6 @@
       "target": "person:PERS_f5b8b340",
       "type": "person_person_same_session",
       "year": 2007,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_88d163c1",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -50756,7 +50764,7 @@
     },
     {
       "source": "person:PERS_92f293f8",
-      "target": "person:PERS_fa58484d",
+      "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
       "year": 2016,
       "series": "Zograf Readings",
@@ -51278,6 +51286,14 @@
       "source": "person:PERS_93e2effb",
       "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_93e2effb",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
       "year": 2017,
       "series": "Zograf Readings",
       "weight": 1.0
@@ -51351,14 +51367,6 @@
       "target": "person:PERS_f8ab5755",
       "type": "person_person_same_session",
       "year": 2026,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_93e2effb",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -52396,14 +52404,6 @@
     },
     {
       "source": "person:PERS_9d99092c",
-      "target": "person:PERS_dcead901",
-      "type": "person_person_same_session",
-      "year": 2005,
-      "series": "Roerich Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_9d99092c",
       "target": "person:PERS_e72d4c09",
       "type": "person_person_same_session",
       "year": 2005,
@@ -52766,6 +52766,14 @@
       "source": "person:PERS_a0264ac5",
       "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_a0264ac5",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
       "year": 2018,
       "series": "Zograf Readings",
       "weight": 1.0
@@ -52791,14 +52799,6 @@
       "target": "person:PERS_f8ab5755",
       "type": "person_person_same_session",
       "year": 2025,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_a0264ac5",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -54670,6 +54670,14 @@
       "source": "person:PERS_c48611e0",
       "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_c48611e0",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
       "year": 2017,
       "series": "Zograf Readings",
       "weight": 1.0
@@ -54743,14 +54751,6 @@
       "target": "person:PERS_f5b8b340",
       "type": "person_person_same_session",
       "year": 2007,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_c48611e0",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -55388,6 +55388,14 @@
     },
     {
       "source": "person:PERS_c5677a3f",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_c5677a3f",
       "target": "person:PERS_f2fef030",
       "type": "person_person_same_session",
       "year": 2009,
@@ -55407,14 +55415,6 @@
       "target": "person:PERS_f5b8b340",
       "type": "person_person_same_session",
       "year": 2007,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_c5677a3f",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -56102,6 +56102,14 @@
       "source": "person:PERS_d3c5382c",
       "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_d3c5382c",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
       "year": 2019,
       "series": "Zograf Readings",
       "weight": 1.0
@@ -56143,14 +56151,6 @@
       "target": "person:PERS_f8ab5755",
       "type": "person_person_same_session",
       "year": 2026,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_d3c5382c",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -56628,14 +56628,6 @@
     },
     {
       "source": "person:PERS_db0a826b",
-      "target": "person:PERS_dcead901",
-      "type": "person_person_same_session",
-      "year": 2005,
-      "series": "Roerich Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_db0a826b",
       "target": "person:PERS_de59a2bc",
       "type": "person_person_same_session",
       "year": 2010,
@@ -56715,14 +56707,6 @@
       "weight": 1.0
     },
     {
-      "source": "person:PERS_dcead901",
-      "target": "person:PERS_e72d4c09",
-      "type": "person_person_same_session",
-      "year": 2005,
-      "series": "Roerich Readings",
-      "weight": 1.0
-    },
-    {
       "source": "person:PERS_dd17649f",
       "target": "person:PERS_e31ca12d",
       "type": "person_person_same_session",
@@ -56740,7 +56724,7 @@
     },
     {
       "source": "person:PERS_dd17649f",
-      "target": "person:PERS_fa58484d",
+      "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
       "year": 2016,
       "series": "Zograf Readings",
@@ -57084,6 +57068,14 @@
     },
     {
       "source": "person:PERS_e31ca12d",
+      "target": "person:PERS_f074f69f",
+      "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_e31ca12d",
       "target": "person:PERS_f19cd8a1",
       "type": "person_person_same_session",
       "year": 2014,
@@ -57119,14 +57111,6 @@
       "target": "person:PERS_f56c5a7e",
       "type": "person_person_same_session",
       "year": 2023,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_e31ca12d",
-      "target": "person:PERS_fa58484d",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -57340,7 +57324,7 @@
     },
     {
       "source": "person:PERS_e96139bd",
-      "target": "person:PERS_fa58484d",
+      "target": "person:PERS_f074f69f",
       "type": "person_person_same_session",
       "year": 2016,
       "series": "Zograf Readings",
@@ -57526,6 +57510,14 @@
       "source": "person:PERS_f074f69f",
       "target": "person:PERS_fb25c80f",
       "type": "person_person_same_session",
+      "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_f074f69f",
+      "target": "person:PERS_fb25c80f",
+      "type": "person_person_same_session",
       "year": 2017,
       "series": "Zograf Readings",
       "weight": 1.0
@@ -57639,14 +57631,6 @@
       "target": "person:PERS_f940c5b3",
       "type": "person_person_same_session",
       "year": 2024,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_fa58484d",
-      "target": "person:PERS_fb25c80f",
-      "type": "person_person_same_session",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
@@ -59856,6 +59840,14 @@
       "type": "person_theme",
       "year": 2004,
       "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_2f26a47a",
+      "target": "theme:religion_and_philosophy",
+      "type": "person_theme",
+      "year": 2005,
+      "series": "Roerich Readings",
       "weight": 1.0
     },
     {
@@ -66987,14 +66979,6 @@
       "weight": 1.0
     },
     {
-      "source": "person:PERS_dcead901",
-      "target": "theme:religion_and_philosophy",
-      "type": "person_theme",
-      "year": 2005,
-      "series": "Roerich Readings",
-      "weight": 1.0
-    },
-    {
       "source": "person:PERS_dd17649f",
       "target": "theme:religion_and_philosophy",
       "type": "person_theme",
@@ -68103,6 +68087,14 @@
       "target": "theme:religion_and_philosophy",
       "type": "person_theme",
       "year": 2016,
+      "series": "Zograf Readings",
+      "weight": 1.0
+    },
+    {
+      "source": "person:PERS_f074f69f",
+      "target": "theme:religion_and_philosophy",
+      "type": "person_theme",
+      "year": 2016,
       "series": "Roerich Readings",
       "weight": 1.0
     },
@@ -68735,14 +68727,6 @@
       "target": "theme:literature_and_poetry",
       "type": "person_theme",
       "year": 2024,
-      "series": "Zograf Readings",
-      "weight": 1.0
-    },
-    {
-      "source": "person:PERS_fa58484d",
-      "target": "theme:religion_and_philosophy",
-      "type": "person_theme",
-      "year": 2016,
       "series": "Zograf Readings",
       "weight": 1.0
     },
