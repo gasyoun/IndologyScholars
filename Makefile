@@ -21,6 +21,7 @@ pages:
 	python generate_publication_pages.py
 
 guardrails:
+	python curation/audit_person_identity.py
 	python tools/build_scientometrics_guardrails.py
 	python tools/build_human_review_index.py
 
