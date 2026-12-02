@@ -8,7 +8,7 @@
     "deterministic": true
   },
   "corpus": {
-    "threads_scanned": 2928,
+    "threads_scanned": 2930,
     "db_persons": 314,
     "persons_matched_any_thread": 242,
     "surname_stems_indexed": 651,
