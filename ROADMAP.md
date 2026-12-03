@@ -116,11 +116,11 @@ D. 🅜 ✅ **Runbook для .ru-шагов.** `docs/ru-enrichment-runbook.md` �
 9. 🅳🅜 ⬜ **Публикационная конверсия.** Какие доклады стали статьями/сборниками. — **unminted agent work** (в реестре H### нет, 24-09-2026)
 10. 🅼 🟡 **Перечень ВАК.**
     - ✅ `tools/vak_parser.py` — парсер Excel в CSV + генератор `editors/*.md`
-    - [ ] Загрузить актуальный .xlsx с сайта ВАК и прогнать — **unminted agent work** (парсер shipped, сам прогон не заведён)
-11. 🅼 🟡 **Зрелость модуля агентов.**
+    - [ ] Загрузить актуальный .xlsx с сайта ВАК и прогнать — **unminted agent work** (парсер shipped; проба 02-12-2026: `vak.minobrnauki.gov.ru` timeout с automation-хоста, нужен `.ru` egress; PDF-версия `perechen_2026.pdf` уже распарсена)
+11. 🅼 ✅ **Зрелость модуля агентов.**
     - ✅ `philology-research-agents/SPINOUT_PLAN.md` — 3-фазный план выноса
     - ✅ Python-оркестратор (`orchestrator.py`: Anthropic / OpenModel / DeepSeek) + offline + anti-fabrication tests
-    - [ ] Фаза 2: вынос в отдельный репозиторий — **unminted agent work** (отдельного репо нет, проба 24-09-2026; = LATER-17)
+    - ✅ Фаза 2: вынесено в [`gasyoun/philology-research-agents`](https://github.com/gasyoun/philology-research-agents) (02-12-2026, `git filter-repo` + MIT `LICENSE` + CI `test.yml`; = LATER-17)
 12. 🅢 🟡 **Сайт/UX.**
     - ✅ `positionTooltip()` — tooltip clamp на всех визуализациях
     - ✅ Клик по городу на карте → страница города
@@ -148,7 +148,7 @@ D. 🅜 ✅ **Runbook для .ru-шагов.** `docs/ru-enrichment-runbook.md` �
 
 15. 🅜 **Видеоархив и цифровая доступность.** — **unminted prose work** (LATER; реального триггера/даты в roadmap нет)
 16. 🅳 🟡 **Воспроизводимость и открытые данные.** DOI на датасет — **Zenodo-депозиция shipped** (concept DOI `10.5281/zenodo.21360652`, [PR #281](https://github.com/gasyoun/IndologyScholars/pull/281)); осталась только подача в Research Data Journal (Brill) — **human gate IS-4** (см. NOW-C).
-17. 🅼 **Вынос модуля агентов в отдельный репозиторий.** (План: `SPINOUT_PLAN.md`) — **unminted agent work** (= NEXT-11 Фаза 2; репо нет, 24-09-2026)
+17. 🅼 ✅ **Вынос модуля агентов в отдельный репозиторий.** (План: `SPINOUT_PLAN.md`) — вынесено 02-12-2026 в [`gasyoun/philology-research-agents`](https://github.com/gasyoun/philology-research-agents) (= NEXT-11 Фаза 2)
 18. 🅰️ **Международная версия статьи.** Исходник: `article/ppv_submission_article.md`.
     Целевой журнал: Indo-Iranian Journal (Brill) — профиль `editors/iij.md` готов.
     Задачи: (1) машинный перевод (DeepL/Claude), (2) адаптация References под
