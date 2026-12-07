@@ -575,8 +575,8 @@
     },
     {
       "path": "analytics_output/nlp_cache.npz",
-      "size_bytes": 176514,
-      "sha256": "33b4eca18b5cce59ae42e36a8fb01e7497b7f6a20d2be80ac9eb01658f27054d"
+      "size_bytes": 176082,
+      "sha256": "b7bb0e46d6e0211f424080a72fc3cf53503ab98b390eea7341c90e954798d0b5"
     },
     {
       "path": "analytics_output/no_affiliation_history.md",
@@ -1025,8 +1025,8 @@
     },
     {
       "path": "assets/nlp_data.js",
-      "size_bytes": 430784,
-      "sha256": "89012aaaba977fcf7131bab9c45cc491bcdf19d1f01edde29eb4276cc99ffb47"
+      "size_bytes": 430771,
+      "sha256": "3f66c67870a15d677eca903964dea6502d5866bd4144e903b4932dcb3bd041cd"
     },
     {
       "path": "assets/og-image.png",
@@ -10536,7 +10536,7 @@
     {
       "path": "findings/visualisations.html",
       "size_bytes": 496403,
-      "sha256": "a586ffee1133072e74199ed30d25d2e4dff4f60dcff971a8b98aa4e4bfa882e1"
+      "sha256": "b7ec0b0db5d0bc1adc59485e69ba74d03e4c11d8130e8f5f4c148753cff18276"
     },
     {
       "path": "gatekeeping-en.html",
