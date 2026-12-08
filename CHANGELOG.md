@@ -12,6 +12,10 @@ _Created: 15-08-2026 · Last updated: 29-11-2026_
 
 Три проверяемых правила: `assets/data/geography.json` существует и разбирается как JSON; `normalize_affiliation` определён ровно один раз (в `publication_helpers.py`, без дублей в других модулях); `pipeline/biography.py` остаётся источником истины для годов рождения (`BIOGRAPHICAL_DATA`). Тест спасён из карантина главного дерева (08-12-2026) и проходит на main: `3 passed`.
 
+### secret-scan: узкий allowlist для VK CDN URL в сгенерированной галерее
+
+Новый `.gitleaks.toml` (default-правила + один path-scoped allowlist). Причина: gitleaks-правило `slack-legacy-workspace-token` срабатывает на base64-сегмент пути картинки `sun9-64.userapi.com` в `vk-ors/data/processed/attachments_gallery.csv` — это URL изображения, не креденшл. Allowlist ограничен ровно этим файлом; негативный контроль (фейковый Slack-токен вне его) по-прежнему ловится. Workflow берёт конфиг из base-ветки, поэтому эффект наступает после мержа.
+
 ## 2026-11-29
 
 ### H7242 — slice 4 программы извлечения шаблонов: 15 статических блоков HTML/JS/CSS переехали в `templates/`
