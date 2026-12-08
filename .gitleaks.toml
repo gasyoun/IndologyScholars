@@ -1,0 +1,8 @@
+title = "IndologyScholars gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "VK CDN photo URLs embed token-shaped base64 runs that trip the Slack legacy token rule; they are image paths in generated gallery data, not credentials."
+paths = ['''^vk-ors/data/processed/attachments_gallery\.csv$''']
