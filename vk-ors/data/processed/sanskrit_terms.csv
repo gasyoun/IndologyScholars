@@ -49,12 +49,12 @@ term,count,script
 धर्मः,18,devanagari
 पश्यति,18,devanagari
 के,18,devanagari
+है,17,devanagari
 स्वयम्,16,devanagari
 केवलं,16,devanagari
 पादं,16,devanagari
 यस्य,16,devanagari
 चिता,16,devanagari
-है,16,devanagari
 गच्छति,15,devanagari
 दुर्जनस्य,15,devanagari
 पुनः,15,devanagari
@@ -83,6 +83,7 @@ term,count,script
 कदाचन,12,devanagari
 व्यये,12,devanagari
 यदि,12,devanagari
+हैं,12,devanagari
 चैव,11,devanagari
 शीलं,11,devanagari
 शिष्यः,11,devanagari
@@ -103,7 +104,6 @@ term,count,script
 सर्वं,11,devanagari
 जिनकी,11,devanagari
 जो,11,devanagari
-हैं,11,devanagari
 वर्तमानेषु,10,devanagari
 तिष्ठन्ति,10,devanagari
 सन्ति,10,devanagari
@@ -128,6 +128,7 @@ term,count,script
 मनसा,10,devanagari
 भवेत्॥,10,devanagari
 वि,10,devanagari
+मैं,10,devanagari
 पाठः,10,devanagari
 गते,9,devanagari
 कुर्वीत,9,devanagari
@@ -156,9 +157,9 @@ term,count,script
 तव,9,devanagari
 वात,9,devanagari
 तं,9,devanagari
-मैं,9,devanagari
 प्रणाम,9,devanagari
 करता,9,devanagari
+हूँ।,9,devanagari
 उद्यमेन,8,devanagari
 कालेषु,8,devanagari
 वर्तयन्ति,8,devanagari
@@ -174,6 +175,7 @@ term,count,script
 गजं,8,devanagari
 वर्तते,8,devanagari
 आदत्ते,8,devanagari
+काल,8,devanagari
 शुभाशुभम्,8,devanagari
 सत्यम्,8,devanagari
 पुत्रः,8,devanagari
@@ -197,8 +199,6 @@ term,count,script
 निर्जीवं,8,devanagari
 महात्मनाम्,8,devanagari
 अन्यत्,8,devanagari
-विद्यया,8,devanagari
-कुरुते,8,devanagari
 pratipadārthaḥ,123,iast
 vidyā,103,iast
 padavibhāgaḥ,95,iast
@@ -243,12 +243,12 @@ prāṇa,15,iast
 manasā,15,iast
 bhāryā,14,iast
 ātman,14,iast
+kāla,14,iast
 vidvān,14,iast
 pādaṃ,14,iast
 dadāti,14,iast
 naraḥ,14,iast
 dhāryate,14,iast
-kāla,13,iast
 rājā,13,iast
 anudātta,13,iast
 śam,13,iast
@@ -282,6 +282,7 @@ jīvati,11,iast
 viśvaset,11,iast
 bhā,11,iast
 devā,11,iast
+śāstra,11,iast
 purāṇa,10,iast
 pūrva,10,iast
 siṃhasya,10,iast
@@ -296,7 +297,6 @@ mṛgaiḥ,10,iast
 buddhiḥ,10,iast
 paraṃ,10,iast
 pāṇini,10,iast
-śāstra,10,iast
 rūpa,9,iast
 vāc,9,iast
 dānāya,9,iast
@@ -349,6 +349,7 @@ muhuḥ,8,iast
 prāṇāḥ,8,iast
 āye,8,iast
 pṛthivyām,8,iast
+nāma,8,iast
 ataḥ,8,iast
 grāhyaṃ,8,iast
 saṃrohati,8,iast
@@ -394,8 +395,7 @@ kālakrameṇa,7,iast
 avaśyam,7,iast
 sakhī,7,iast
 putraḥ,7,iast
+yajña,7,iast
 syāt,7,iast
 mātṛvat,7,iast
 ātmavat,7,iast
-paṇḍitaḥ,7,iast
-pārthivāḥ,7,iast

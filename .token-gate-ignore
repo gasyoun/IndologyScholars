@@ -28,3 +28,6 @@ scratch/ia_cache.json
 # exception, not a dated one: it retires only when the file fits the gate without it,
 # never «at the programme's close».
 generate_publication_pages.py
+# 08-12-2026: vk-ors pipeline outputs (fetch->ingest->insights) — generated CSV
+# data regenerated as a whole, never agent-authored prose.
+vk-ors/data/processed/**
