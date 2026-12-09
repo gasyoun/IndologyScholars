@@ -23,6 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 CHECKER = REPO_ROOT / "scripts" / "pre_push_stale_base_check.py"
 HOOK = REPO_ROOT / ".githooks" / "pre-push"
 SECRET_GATE = REPO_ROOT / ".githooks" / "secret_gate.py"
+SECRET_RULES = REPO_ROOT / ".githooks" / "secret_rules.py"
 EOL_CENSUS = REPO_ROOT / "scripts" / "eol_census.py"
 GIT_OPS = REPO_ROOT / "scripts" / "git_ops.py"
 PYFLOOR = REPO_ROOT / "scripts" / "pyfloor.py"
@@ -120,6 +121,10 @@ def world(tmp: Path) -> tuple[Path, Path, Path]:
     )
     (us / ".githooks" / "secret_gate.py").write_text(
         SECRET_GATE.read_text(encoding="utf-8"), encoding="utf-8", newline="\n"
+    )
+    # secret_gate.py imports secret_rules from its own dir (H8764) — ship it too
+    (us / ".githooks" / "secret_rules.py").write_text(
+        SECRET_RULES.read_text(encoding="utf-8"), encoding="utf-8", newline="\n"
     )
     (us / "scripts" / "pre_push_stale_base_check.py").write_text(
         CHECKER.read_text(encoding="utf-8"), encoding="utf-8", newline="\n"
