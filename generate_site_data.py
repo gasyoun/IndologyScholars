@@ -4,6 +4,7 @@ import datetime
 import re
 from collections import defaultdict
 
+from browser_data_payloads import write_browser_payloads
 from classification_overrides import CLASSIFICATION_OVERRIDES, THEME_LABEL_OVERRIDES
 from metadata_normalization import load_verified_affiliation_spans, public_affiliation, split_leading_affiliation
 from publication_helpers import GENERATION_COHORTS, assign_unique_slugs, build_presentation_slug_map, classify_gender, generation_cohort, iso9_transliterate, load_authority_overrides, normalize_affiliation, normalize_time_interval
@@ -1297,44 +1298,7 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(site_data, f, ensure_ascii=False, separators=(",", ":"))
 
-    # Generate optimized chunks for performance
-    scholars_summary = []
-    for s in scholars:
-        s_copy = dict(s)
-        s_copy.pop("talks", None)
-        scholars_summary.append(s_copy)
-
-    site_data_summary = {
-        "schema_version": DATA_SCHEMA_VERSION,
-        "generated": datetime.date.today().isoformat(),
-        "build": site_data["build"],
-        "summary": summary,
-        "stats": stats,
-        "geography_stats": geography_stats,
-        "gender_stats": gender_stats,
-        "age_stats": age_groups,
-        "generation_stats": generation_stats,
-        "institutions_stats": institutions_stats,
-        "word_cloud": word_cloud,
-        "scholars": scholars_summary
-    }
-
-    with open("site_data_summary.json", "w", encoding="utf-8") as f:
-        json.dump(site_data_summary, f, ensure_ascii=False, separators=(",", ":"))
-
-    with open("site_data_scholars.json", "w", encoding="utf-8") as f:
-        json.dump(scholars, f, ensure_ascii=False, separators=(",", ":"))
-
-    with open("site_data_timeline.json", "w", encoding="utf-8") as f:
-        json.dump(timeline, f, ensure_ascii=False, separators=(",", ":"))
-
-    # Write separate timeline files per year
-    for year, year_data in timeline.items():
-        with open(f"site_data_timeline_{year}.json", "w", encoding="utf-8") as f:
-            json.dump(year_data, f, ensure_ascii=False, separators=(",", ":"))
-
-    with open("site_data_network.json", "w", encoding="utf-8") as f:
-        json.dump(site_data["network"], f, ensure_ascii=False, separators=(",", ":"))
+    write_browser_payloads(site_data)
 
     print(f"Successfully generated JSON data payload in {OUTPUT_FILE} and optimized split chunks!")
     conn.close()
