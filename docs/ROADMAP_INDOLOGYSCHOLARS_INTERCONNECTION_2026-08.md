@@ -1,15 +1,15 @@
 # Roadmap — IndologyScholars interconnection, 2026-08
 
-_Created: 26-08-2026 · Last updated: 26-08-2026_
+_Created: 26-08-2026 · Last updated: 16-12-2026_
 
 Index: [PLAN_INDOLOGYSCHOLARS_INTERCONNECTION_2026-08.md](https://github.com/gasyoun/IndologyScholars/blob/main/docs/PLAN_INDOLOGYSCHOLARS_INTERCONNECTION_2026-08.md).
 Programme roadmap: [ROADMAP_SPINE_INTERCONNECTION_2026H2.md](https://github.com/gasyoun/Uprava/blob/main/docs/ROADMAP_SPINE_INTERCONNECTION_2026H2.md).
 
-**Every box is unstarted.** A ticked box before a human launches the handoff is a defect.
+> **Truth-pass 16-12-2026.** Producer-side crosswalk and repository wiring recorded; this does not establish downstream adoption. Evidence: [#258](https://github.com/gasyoun/IndologyScholars/pull/258).
 
 ## Wave 1 — IndologyScholars's wiring change
 
-- [ ] [H3567 (Opus 5)](https://github.com/gasyoun/Uprava/blob/main/handoffs/H3567-Opus_IndologyScholars_interconnect-indology-crosswalk-feed-edge_26.08.26.md) · medium
+- [x] H3567 · medium · [delivery #258](https://github.com/gasyoun/IndologyScholars/pull/258)
 
 ## Order and prerequisites
 
