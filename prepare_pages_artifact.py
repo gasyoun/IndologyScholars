@@ -1,7 +1,10 @@
+import json
 import shutil
 import re
 import sys
 from pathlib import Path
+
+from browser_data_payloads import write_browser_payloads
 
 
 PUBLIC_PATHS = [
@@ -268,6 +271,11 @@ def populate_site(dest: Path) -> None:
 
     for path in PUBLIC_PATHS:
         copy_path(path, dest)
+
+    # Stage chunks from the exact canonical public export we already copied.
+    # Never expose worktree chunks or relax the existing rights gate for this.
+    with (dest / "site_data.json").open(encoding="utf-8") as source:
+        write_browser_payloads(json.load(source), dest)
     for path in PUBLIC_DIRS:
         copy_dir(path, dest)
     for source, public_name in PUBLIC_ALIASED_DIRS.items():
