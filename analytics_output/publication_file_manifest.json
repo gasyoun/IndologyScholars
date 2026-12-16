@@ -10300,8 +10300,8 @@
     },
     {
       "path": "docs/ROADMAP_INDOLOGYSCHOLARS_INTERCONNECTION_2026-08.md",
-      "size_bytes": 1386,
-      "sha256": "bbbb1085f5cf91d2c01432739da344020bde2add1ae845739854fc2c3ae92f83"
+      "size_bytes": 1424,
+      "sha256": "ab09a2cb0d188c813c43f47f6a425540073d30f9a1330c37353898650fb69a94"
     },
     {
       "path": "docs/ROADMAP_IndologyScholars_sanskrit-community-lenses_2026H2.md",
@@ -10536,7 +10536,7 @@
     {
       "path": "findings/visualisations.html",
       "size_bytes": 496403,
-      "sha256": "42b28f9791253c2916fe559b6634c784ea35812b2eb058a774471e7d0fdc132d"
+      "sha256": "4db61fe2ce7478db3b8ac666aaed9df79a95a1d63cff8c4936bc69bef9bd2e45"
     },
     {
       "path": "gatekeeping-en.html",
