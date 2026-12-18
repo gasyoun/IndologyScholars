@@ -1,6 +1,32 @@
 import re
 import csv
 import difflib
+import logging
+from datetime import date
+
+
+_LOGGER = logging.getLogger(__name__)
+_ZOGRAF_TITLE_DATE = re.compile(
+    r"^[IVXLCDM]+ Зографские чтения, (\d{2})\.(\d{2})\.(\d{4})(?=,|\s|$)"
+)
+
+
+def _warn_auto_video_year(status, video_id, video_title, mapping_year):
+    if status != "auto" or not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+        return
+    match = _ZOGRAF_TITLE_DATE.match(video_title)
+    if not match:
+        return
+    day, month, year = map(int, match.groups())
+    try:
+        title_year = date(year, month, day).year
+    except ValueError:
+        return
+    if title_year != mapping_year:
+        _LOGGER.warning(
+            "YouTube %s: title event year %d differs from mapping year %d",
+            video_id, title_year, mapping_year,
+        )
 
 def verify_db(conn):
     cursor = conn.cursor()
@@ -135,6 +161,7 @@ def ingest_video_media(conn):
                 skipped += 1
                 continue
 
+            _warn_auto_video_year(status, video_id, video_title, year)
             target = _norm(title_hint + " " + speaker_hint)
             best_pid = None
             best_ratio = 0.0
