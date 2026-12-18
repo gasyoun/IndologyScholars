@@ -18,6 +18,7 @@
         fetch('search-index.json').then(r => r.json()).then(data => { docs = data; render(input.value); });
         function normalizeSearchText(value) {
             return String(value || '')
+                .normalize('NFC')
                 .toLowerCase()
                 .replace(/ё/g, 'е')
                 .replace(/[^\p{L}\p{N}\s-]/gu, ' ')
