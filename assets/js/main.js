@@ -563,21 +563,25 @@ document.addEventListener('DOMContentLoaded', () => {
             return `conferences/${prefix}-${talk.year}.html`;
         }
 
-        function matchingTalks(query) {
+        function matchingTalks(query, filteredScholars) {
+            const selected = new Set(filteredScholars);
             const matches = new Map();
             CONFERENCE_DATA.scholars.forEach(scholar => {
                 (scholar.talks || []).forEach(talk => {
                     if (!titleMatchesTalkQuery(talk.title, query)) return;
                     if (!matches.has(talk.presentation_id)) {
-                        matches.set(talk.presentation_id, { talk, authors: [] });
+                        matches.set(talk.presentation_id, { talk, authors: [], inSelection: false });
                     }
+                    const item = matches.get(talk.presentation_id);
+                    if (selected.has(scholar)) item.inSelection = true;
+                    // Keep the complete byline for a result that is in the selection.
                     const name = state.currentLang === 'ru' ? scholar.full_name_ru : scholar.full_name_en;
-                    if (name && !matches.get(talk.presentation_id).authors.includes(name)) {
-                        matches.get(talk.presentation_id).authors.push(name);
-                    }
+                    if (name && !item.authors.includes(name)) item.authors.push(name);
                 });
             });
-            return [...matches.values()].sort((left, right) => right.talk.year - left.talk.year || left.talk.title.localeCompare(right.talk.title, state.currentLang === 'ru' ? 'ru' : 'en'));
+            return [...matches.values()]
+                .filter(item => item.inSelection)
+                .sort((left, right) => right.talk.year - left.talk.year || left.talk.title.localeCompare(right.talk.title, state.currentLang === 'ru' ? 'ru' : 'en'));
         }
 
         function syncDashboardUrl() {
@@ -601,7 +605,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
             const t = TRANSLATIONS[state.currentLang];
-            const matches = matchingTalks(query);
+            const matches = matchingTalks(query, state.filteredScholars);
             const url = new URL(window.location.href);
             const topic = namedTopicForQuery(query);
             document.getElementById('talk-query-heading').textContent = t.queryResultsTitle.replace('{query}', query);
