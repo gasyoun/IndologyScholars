@@ -6,7 +6,7 @@
     "pipeline_version": "2026-05-25",
     "generator": "generate_publication_pages.py"
   },
-  "file_count": 4348,
+  "file_count": 4346,
   "files": [
     {
       "path": "404.html",
@@ -454,19 +454,9 @@
       "sha256": "3e924af6df2638fa0743e1f814d1863cc9ecdf321922b51cbe3f006755975a3c"
     },
     {
-      "path": "analytics_output/indology_feed/renou_message_matches.csv",
-      "size_bytes": 4694451,
-      "sha256": "ca6cbe9d591757ff8bac031e9d8483cf7ce0bdf24f954e16291acf5ab5e97a0a"
-    },
-    {
       "path": "analytics_output/indology_feed/renou_register_summary.csv",
       "size_bytes": 76210,
       "sha256": "8864920e54b0649109a06138f5ce4d1535755a8d7aaaba654bf2d85774444f34"
-    },
-    {
-      "path": "analytics_output/indology_feed/renou_state_summary.csv",
-      "size_bytes": 46301,
-      "sha256": "1df6822ce30dcaace785bfbe597832b6dc1319521984bca475877d09810ff443"
     },
     {
       "path": "analytics_output/inter_rater_reliability_plan.csv",
@@ -625,8 +615,8 @@
     },
     {
       "path": "analytics_output/renou_cross_site_state_comparison.csv",
-      "size_bytes": 2737,
-      "sha256": "03f7f006fe9aaacbc0a5aa35877c7af8374b7680f44e8d72438f8135ab345053"
+      "size_bytes": 907,
+      "sha256": "59450004952dd55c4bbb7b31b48279753a618063f31eca71be7061b1f9f2f2dd"
     },
     {
       "path": "analytics_output/renou_export_index.csv",
@@ -10495,8 +10485,8 @@
     },
     {
       "path": "download-data.html",
-      "size_bytes": 37531,
-      "sha256": "f3c040e7972fe88b1a69d2263e2fbd1f7b8762ae23949c0d3314d6debd94a894"
+      "size_bytes": 37530,
+      "sha256": "61a56211ee182206db7b0748a525920c295915a8d283278f040c458b0e09dcf8"
     },
     {
       "path": "en.html",
@@ -10520,8 +10510,8 @@
     },
     {
       "path": "findings/renou-comparison.html",
-      "size_bytes": 19814,
-      "sha256": "15aba096fc853dc0e303d3a37e5635873652dcd1f075227ed70ccfce12f056fd"
+      "size_bytes": 19774,
+      "sha256": "ea897dff0d49c03d511a4705b9c5b7119b84d47e48726c4c3003ff1b9eed63a3"
     },
     {
       "path": "findings/renou.html",
@@ -10536,7 +10526,7 @@
     {
       "path": "findings/visualisations.html",
       "size_bytes": 496403,
-      "sha256": "352b815cba6f45649b924a575f876e3b39fbf4662cadd68fc173062437bb4e0c"
+      "sha256": "46aa9a4f8f105f940cf9a1a5fe6d918dea129d957c8558748cffa0977379de60"
     },
     {
       "path": "gatekeeping-en.html",
